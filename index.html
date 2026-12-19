@@ -1109,7 +1109,7 @@ function resolve17(useCloud){
  if(!confirm(useCloud?'Replace this device’s progress with the cloud save?':'Replace the cloud save with this device’s progress?'))return
  rev17=conflict17.revision;cloudState17=JSON.stringify(conflict17.state)
  if(useCloud){P=publicSave17(conflict17.state);queue17=[];syncBook();openPack=[];packNote=''}
- conflict17=null;L.close();go(1)
+ conflict17=null;L.close();go(0)
 }
 async function login17(){
  if(!local)return alert('Allow local storage to sign in.')
@@ -1154,7 +1154,7 @@ async function connect17(){
  P=publicSave17(cached.state);queue17=cached.queue||[]
  if(row&&cached.rev!==rev17)conflict17=row
  }else if(row)P=publicSave17(row.state)
- syncBook();loading17=false;go(1);if(conflict17)account17()
+ syncBook();loading17=false;go(0);if(conflict17)account17()
  }catch{
  user17='';status17('Guest')
  show('<h2>Cloud unavailable</h2><p>Your cloud save has not been replaced. Continue as a local guest or retry when online.</p>'+btn('Retry','location.reload()','hot'))
@@ -2143,5 +2143,5 @@ function jersey17(){
 }
 matchMedia('(max-width: 900px), (max-height: 560px) and (pointer:coarse)').addEventListener('change',()=>{if(view===4)jersey17();else go(view)})
 
-initBooks(P);syncBook();go(1);init17()
+initBooks(P);syncBook();go(0);init17()
 </script></html>
