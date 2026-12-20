@@ -1,0 +1,16 @@
+LEAGUE OF GOATS   /   ARENA LAB   0.34.5
+
+Stadium audio (stands, roar, rise)
+Work With Sounds / Torsten Nilsson, Football Austria vs. Sweden.
+https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Excerpts trimmed, filtered, mixed to mono, faded and transcoded.
+
+Race audio (pass.mp3)
+Charles Bonnet, How the Formula 1 Blown Exhausts Sound Like - F1 2011.
+https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg
+Edited excerpt 42.84–47.56 seconds, faded and transcoded. This audio adaptation is shared under CC BY-SA 3.0.
+https://creativecommons.org/licenses/by-sa/3.0/
+
+Ball, net and impact sounds synthesized for League of GOATs.
+Three.js r169 · MIT · see vendor/LICENSE.txt.
