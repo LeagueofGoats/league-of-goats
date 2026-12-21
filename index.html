@@ -1478,7 +1478,7 @@ html body #app .pitch8 .lane8 .court16.bond36{outline:1.5px solid #f8ce77;outlin
 .duos39 article{margin:0;padding:12px;background:radial-gradient(ellipse at 50% 25%,#50402b,#111c25 66%);border:1px solid #edd0924a;border-radius:16px}
 .faces39{display:grid;grid-template-columns:1fr 26px 1fr;align-items:center}
 .faces39 button{border:0;background:none;padding:0;display:grid;justify-items:center;gap:6px;align-content:start;height:100%;font-size:14px}
-.faces39 .portrait{position:relative;display:block;inset:auto;width:100%;height:132px;border-radius:10px;box-shadow:0 5px 12px #0007}
+.faces39 .portrait{position:relative;display:block;inset:auto;width:100%;max-width:132px;height:auto;aspect-ratio:1;border-radius:10px;box-shadow:0 5px 12px #0007}
 .faces39 i{text-align:center;color:#ffdf9b;font:bold 25px Georgia}
 .faces39 .lost39 .portrait{filter:grayscale(1);opacity:.46}
 .faces39 small,.duos39 small{font-size:10px;letter-spacing:1px}
@@ -3795,7 +3795,7 @@ function break10(toolbar,field,s,o){
  A.innerHTML='<div id=broadcast class="studio8 break10">'+toolbar+'<section class=swap10><small>Halftime · Bench only</small><h2>'+(limit?'Swap up to '+limit+' '+(limit===1?'card':'cards'):'Ready for round 5')+'</h2><p>'+line+'</p><p>Your field stays in place. Face-up cards stay on your bench. Rest is cleared. Swaps never use substitutions.</p></section><div class=decision10><div role=status><b>'+n+' / '+limit+' selected</b> · '+(limit?status:'No swaps available')+'</div>'+btn(n?'Swap '+n+' & start Round 5':'Keep all & start Round 5','secondHalf()','hot')+'</div>'+hand8(s,o)+'<details><summary>Review the field</summary>'+field+'</details></div>'
 }
 
-function rules(){A.innerHTML='<article><small>Beta · 0.42</small><h2>Win on cumulative points</h2>'+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
+function rules(){A.innerHTML='<article><small>Beta · 0.42.1</small><h2>Win on cumulative points</h2>'+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
 ['Set your roster','Choose 18 unique cards. Start with five and hold up to seven. Include a 1-energy athlete to guarantee an affordable opening option. The blue number is energy cost and gold is Power. Create decks in My decks. Choose Use this deck to keep it selected. Sort by energy, power, sport or name. Coaches occupy a separate slot. Plays resolve once.'],
 ['Deck report','Visit the Locker room and tap Deck report for energy costs, chemistry, strategy and suggested cards. Tap a bar to see cards at that cost. '+btn('Card changes · .33','changes33()','tiny')],
 ['Reveal priority','Higher cumulative score reveals first. On ties, a random starting player gets odd rounds and the other gets even rounds. Look for the diamond on the scoreboard. Locking early does not change priority. All queued actions for one team resolve in order before the other team acts. Field scoring follows. If Jordan is already the strongest unprotected rival, Mayweather can cut 10 to 1 before it doubles. If Mayweather reveals first, he cannot target an incoming Jordan.'],
@@ -4205,6 +4205,7 @@ function icon8(i){
 
 function face8(x){return portrait(x.i,true)||(x.k===10?icon8(x.i):'<i>'+x.n.split(' ').map(w=>w[0]).slice(0,2).join('')+'</i>')}
 function link8(x,ids){return ids.includes(partner(x))?'<span class=link8>∞ +1</span>':''}
+function status421(x,a,ids,can=false){let mate=partner(x);return (mate!=null&&(ids.includes(mate)||a.h.some(y=>y.i===mate))?' chem421':'')+(can?' ready421':'')+(x.kind==='Ongoing'&&!x.silenced14&&ids.includes(x.i)?' ongoing421':'')}
 function lane8(j,pr){
  let a=M.s[j],b=M.s[1-j],end=M.done||M.half,h=M.history[0],rows=end?h.ledger[j]:j?all(pr.b).map(x=>explain(pr.b,pr.a,x)):pr.rows;
  let ids=a.f.map((v,k)=>!j?plan.find(([i,p,act])=>D[i].k<9&&!act&&p===k)?.[0]??v?.i:v?.i).filter(Number.isInteger);
@@ -4220,7 +4221,7 @@ function lane8(j,pr){
  let live=ids.includes(partner(x))
  let note26=end?'':guard26(j?pr.b:pr.a,k)
  let state=can?'can11':tag==='Spent'?'spent26':tag==='Armed'?'armed26':q?'pending8':blocked?'blocked10':target?'dest':''
- let html=tile(x.i,action,'court16 '+state+(live?' paired16':''),n,'',j?0:P.wear[x.i]||0)
+ let html=tile(x.i,action,'court16 '+state+(live?' paired16':'')+status421(x,a,ids,can),n,'',j?0:P.wear[x.i]||0)
  if(chip8(x).length>=9)html=html.replace('class="name"','class="name long35"')
  return html.replace('<button ','<button '+peek8(x,[note26,row?.why].filter(Boolean).join(' · '))+' ').replace('</button>',(end?'':signal27((j?pr.b:pr.a).f[k],row))+shield26(note26)+(live?link8(x,ids):'')+(tag?'<span class=tag8>'+(tag==='Spent'?'✓ Spent':tag)+'</span>':'')+'</button>')
  }).join('')+coachPanel(a,b)+'</div>'
@@ -4697,7 +4698,7 @@ function fx13(h,e,marks,nums,end){
  tie34=h.r>=7&&nums[0]===nums[1]&&marks.some(z=>z?.p),
 
  baseDuration=(end?(M.done?3400:1900):finale?2590:treble?2700:arena?block?2120:1940:tie34?1480:chem?1680:block?1920:edits.length?1530:e?x?.c===8&&/^(Debut|Sub for)/.test(e.tag)?1380:e.notes.length||direct?1190:895:batch?590:assists.length||denials.length?1620:big?1550:x&&m.why!==('Base '+m.p)?1010:590)*(P.speed===1?.65:1),
- duration=end?baseDuration:marks.some(v=>v?.p)?Math.max(baseDuration*1.35,P.speed===1?1650:2550):Math.max(baseDuration*1.25,P.speed===1?950:1550)
+ duration=end?baseDuration:marks.some(v=>v?.p)?Math.max(baseDuration*1.35,P.speed===1?1850:2850):Math.max(baseDuration*1.25,P.speed===1?1100:1750)
  if(!A.querySelector('.replay18')?.classList)return duration
  const root=A.querySelector('.replay18'),motion=P.motion13!==false&&!pb.paused&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches,
  bar=$('turn18'), mint='#91efd1',red='#ffab97',gold='#ffdf99'
@@ -4714,7 +4715,7 @@ function fx13(h,e,marks,nums,end){
  root.querySelectorAll('.deny26').forEach(n=>n.classList.remove('deny26'))
  for(let a of denials)cell(1-j,a)?.classList.add('deny26')
  root.querySelectorAll('.tag21').forEach(t=>t.remove())
- root.querySelectorAll('.livecell').forEach(t=>t.classList.remove('focus21','hit21','dim21','assist21'))
+ root.querySelectorAll('.livecell').forEach(t=>t.classList.remove('focus21','hit21','dim21','assist21','debut421'))
  const badge=(el,str,col=gold,stop=false)=>{
  if(!el)return
  el.style.setProperty('--hit',col);el.classList.add('hit21')
@@ -5012,8 +5013,8 @@ function fx13(h,e,marks,nums,end){
  }
  move35(node,frames,duration*.97)
  }
- if(entry35&&source?.classList.contains('livecell')){mark35(source,gold);arrival40(source,x,duration,j)}else if(!batch&&source?.classList.contains('livecell'))lift35(source,block?'#91d9ff':race35?'#88ffeb':gold,star35,entry35)
- if(chem)lift35(cell(j,e.other),gold)
+ if(entry35&&source?.classList.contains('livecell')){arrival40(source,x,duration,j);const a=source.animate([{outlineColor:'transparent'},{outlineColor:'#91efd1',offset:.2},{outlineColor:'#91efd1',offset:.8},{outlineColor:'transparent'}],{duration:Math.max(350,duration-650),delay:650});moving35.push(a);source.classList.add('debut421')}else if(!batch&&source?.classList.contains('livecell')){if(e)mark35(source,chem?gold:block?red:mint);else mark35(source,m?.p<0?red:mint)}
+ if(chem)mark35(cell(j,e.other),gold)
  for(const [a,bad] of [...assists.map(a=>[a,false]),...denials.map(a=>[a,true])]){
  const node=cell(bad?1-j:j,a)
  mark35(node,bad?red:mint)
@@ -5067,8 +5068,8 @@ function fx13(h,e,marks,nums,end){
  const t=clamp((now-start)/duration),u=clamp((t-delay)/(impact-delay)),post=clamp((t-impact)*5)
  contactStep35(t);g.clearRect(0,0,w,H)
  if(w!==innerWidth||H!==innerHeight){land();clear13();return}
- if(hasPoints411&&t>=impact&&!shown411){shown411=true;points40(root,marks)}
- if(t>=(hasPoints411?.91:impact))land()
+ if(hasPoints411&&t>=Math.min(impact,Math.max(.12,1-1550/duration))&&!shown411){shown411=true;points40(root,marks)}
+ if(t>=(hasPoints411?Math.min(.98,impact+1450/duration):impact))land()
  if(star35&&t>=impact&&t<impact+.21&&from){
  const q=clamp((t-impact)/.205),r=R*(1.1+8*(1-(1-q)**2))
  local(from,()=>{
@@ -5364,7 +5365,7 @@ function menuDeck17(){
 }
 function bench17(s){
  let cards=s.h.filter(x=>!plan.some(q=>q[0]===x.i))
- return '<section class=rack17><div class=rackhead17><button onclick="expand17()">Bench · '+cards.length+'</button><span>'+(selected>=0?chip8(D[selected])+' selected':cards.length?'Drag to play · Tap for details':'All cards queued')+'</span>'+(selected>=0?btn('Cancel','choose(-1)','tiny'):btn('Expand','expand17()','tiny'))+'</div><div class=fan17 style="--fan:'+Math.max(1,cards.length)+'">'+cards.map(x=>tile(x.i,'enlarge12('+x.i+')',(selected===x.i?'sel17 ':'')+(x.ready>M.r||price(x,...M.s)>left()?'low17':''),undefined,x.ready>M.r?'REST':x.k===10?'PLAY':x.k===9?'COACH':x.up?'SHOWN':'').replace('<button ','<button data-card="'+x.i+'" ')).join('')+'</div></section>'
+ return '<section class=rack17><div class=rackhead17><button onclick="expand17()">Bench · '+cards.length+'</button><span>'+(selected>=0?chip8(D[selected])+' selected':cards.length?'Drag to play · Tap for details':'All cards queued')+'</span>'+(selected>=0?btn('Cancel','choose(-1)','tiny'):btn('Expand','expand17()','tiny'))+'</div><div class=fan17 style="--fan:'+Math.max(1,cards.length)+'">'+cards.map(x=>tile(x.i,'enlarge12('+x.i+')',(selected===x.i?'sel17 ':'')+(x.ready>M.r||price(x,...M.s)>left()?'low17':'')+status421(x,s,s.f.filter(Boolean).map(y=>y.i)),undefined,x.ready>M.r?'REST':x.k===10?'PLAY':x.k===9?'COACH':x.up?'SHOWN':'').replace('<button ','<button data-card="'+x.i+'" ')).join('')+'</div></section>'
 }
 function expand17(){
  let cards=M.s[0].h.filter(x=>!plan.some(q=>q[0]===x.i))
@@ -5633,7 +5634,7 @@ function thump40(node,x,ms){
  }},ms)
 }
 function arrival40(node,x,duration,away){
- let t=Math.min(duration*.43,270+30*x.c),r=node.getBoundingClientRect()
+ let t=Math.min(450,350+12*x.c),r=node.getBoundingClientRect()
  if(away){
  overlay40(r,'back40','LG',[{transform:'perspective(500px) translateY(-20%) rotateZ(-5deg) scale(1.14)'},{transform:'perspective(500px) rotateY(90deg) scale(1.1)'}],t*.47)
  hit34('drive',.17,1.6)
@@ -5650,7 +5651,7 @@ function points40(root,marks){
  const k=playback.h.slots[j].indexOf(entry.id),card=k>=0?$('cell'+j+'x'+k):null;
  const anchor=card||(D[entry.id]?.k===9?$('coach'+j):null)||lanes[1-j];if(!anchor)return;
  const r=anchor.getBoundingClientRect(),panel=document.createElement('div');panel.className='float42';panel.setAttribute('role','status');
- panel.style.left=Math.max(28,Math.min(innerWidth-28,r.left+r.width/2))+'px';panel.style.top=(r.top+r.height*.43)+'px';panel.style.color=entry.p<0?'#ff8d91':j?'#ffe1a0':'#a3ffcb';
+ panel.style.left=Math.max(28,Math.min(innerWidth-28,r.left+r.width/2))+'px';panel.style.top=(r.top+r.height*.43)+'px';panel.style.color=entry.p<0?'#ff8d91':'#a3ffcb';
  const points=document.createElement('strong');points.textContent=signed(entry.p);panel.append(points);
  if(!card){const name=document.createElement('small');name.textContent=row.n;panel.append(name)}
  document.body.append(panel);transients40.add(panel);
@@ -6093,7 +6094,7 @@ function locked23(){
  let pitch='<div class="field pitch8 '+['wood','ice','grass','ring'][P.arena]+'">'+side(1)+'<div class=mid42>'+scorestrip([s.score,o.score],label,h?.scores)+line+'</div>'+side(0)+'</div>'
  let head='<div class="mobiletop17"><div class=mbar17>'+btn('Options','options23()','tiny',sending22)+(half?'<span>Private swap</span>':priority31())+btn('Recap','review(0)','tiny',!h)+'</div></div>'
  let info='<div class="control17 sealed23"><b>'+(half?'Swap': 'Your picks')+'</b><span>'+(names.join(' · ')||(half?'Keep bench':'Pass'))+'</span></div>'
- let bench='<section class=rack17><div class=rackhead17><b>Bench</b><span>Tap a card to inspect</span></div><div class=fan17 style="--fan:'+s.h.length+'">'+s.h.map(x=>tile(x.i,'read23('+x.i+')',names.includes(x.n)?'sel17':'')).join('')+'</div></section>'
+ let bench='<section class=rack17><div class=rackhead17><b>Bench</b><span>Tap a card to inspect</span></div><div class=fan17 style="--fan:'+s.h.length+'">'+s.h.map(x=>tile(x.i,'read23('+x.i+')',(names.includes(x.n)?'sel17':'')+status421(x,s,s.f.filter(Boolean).map(y=>y.i)))).join('')+'</div></section>'
  A.innerHTML='<div id=broadcast class="studio8 locked23">'+head+pitch+info+bench+'</div>';if(!half)mark31()
 }
 function options23(){
@@ -6394,4 +6395,16 @@ setInterval(()=>{if(view===0&&user17&&!match&&!document.hidden)pollArena24('puls
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollArena24('pulse')})
 
 initBooks(P);syncBook();go(0);init17()
-</script></html>
+</script><style>/* 0.42.1 visual clarity */
+html body .studio8 .card.chem421{outline:2px solid #eab84f!important;outline-offset:-2px!important}
+html body .studio8 .card.ongoing421{box-shadow:inset 0 0 0 3px #56b9ed!important}
+html body .studio8 .card.ready421{outline:2px solid #bd87f5!important;outline-offset:-2px!important;animation:none!important}
+html body .studio8 .card.ready421.chem421{outline-color:#eab84f!important;box-shadow:inset 0 0 0 4px #bd87f5!important}
+html body .studio8 .card.chem421.ongoing421{box-shadow:inset 0 0 0 4px #56b9ed!important}
+html body .studio8 .lane8 .can11 .tag8{background:#bd87f5!important;color:#171022!important}
+html body .replay18 .burst,html body .replay18 .tag21,html body .replay18 .carry21{display:none!important}
+html body .replay18 .livecell.debut421{outline:2px solid transparent;outline-offset:1px}
+html body .replay18 .livecell.rise35 .court16{outline:2px solid var(--edge35,#91efd1)!important;outline-offset:-2px}
+html body .replay18 .livecell .wire11{display:block;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.debut421{outline:none!important}}
+</style></html>
