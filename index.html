@@ -3795,7 +3795,7 @@ function break10(toolbar,field,s,o){
  A.innerHTML='<div id=broadcast class="studio8 break10">'+toolbar+'<section class=swap10><small>Halftime · Bench only</small><h2>'+(limit?'Swap up to '+limit+' '+(limit===1?'card':'cards'):'Ready for round 5')+'</h2><p>'+line+'</p><p>Your field stays in place. Face-up cards stay on your bench. Rest is cleared. Swaps never use substitutions.</p></section><div class=decision10><div role=status><b>'+n+' / '+limit+' selected</b> · '+(limit?status:'No swaps available')+'</div>'+btn(n?'Swap '+n+' & start Round 5':'Keep all & start Round 5','secondHalf()','hot')+'</div>'+hand8(s,o)+'<details><summary>Review the field</summary>'+field+'</details></div>'
 }
 
-function rules(){A.innerHTML='<article><small>Beta · 0.42.1</small><h2>Win on cumulative points</h2>'+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
+function rules(){A.innerHTML='<article><small>Beta · 0.42.2</small><h2>Win on cumulative points</h2>'+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
 ['Set your roster','Choose 18 unique cards. Start with five and hold up to seven. Include a 1-energy athlete to guarantee an affordable opening option. The blue number is energy cost and gold is Power. Create decks in My decks. Choose Use this deck to keep it selected. Sort by energy, power, sport or name. Coaches occupy a separate slot. Plays resolve once.'],
 ['Deck report','Visit the Locker room and tap Deck report for energy costs, chemistry, strategy and suggested cards. Tap a bar to see cards at that cost. '+btn('Card changes · .33','changes33()','tiny')],
 ['Reveal priority','Higher cumulative score reveals first. On ties, a random starting player gets odd rounds and the other gets even rounds. Look for the diamond on the scoreboard. Locking early does not change priority. All queued actions for one team resolve in order before the other team acts. Field scoring follows. If Jordan is already the strongest unprotected rival, Mayweather can cut 10 to 1 before it doubles. If Mayweather reveals first, he cannot target an incoming Jordan.'],
@@ -3924,14 +3924,14 @@ function drop35(p,x,origin){
  if(x.k>=9||P.motion13===false||matchMedia('(prefers-reduced-motion: reduce)').matches)return
  const node=A.querySelectorAll('.pitch8 .lane8')[1]?.children[p]
  if(!node)return
- const r=node.getBoundingClientRect(),t=240+30*x.c
+ const r=node.getBoundingClientRect(),t=400
  if(origin){
  let dx=origin.left+origin.width/2-r.left-r.width/2,dy=origin.top+origin.height/2-r.top-r.height/2
- overlay40(r,'glide40',face40(x),[pose35(0,dy,Math.min(1.2,origin.width/r.width),5,dx,-4),pose35(.54,dy*.36-18,1.18,-14,dx*.39,3),pose35(1,0,1)],t*.76)
+ overlay40(r,'glide40',face40(x),[pose35(0,dy,Math.min(1.2,origin.width/r.width),0,dx,0),pose35(.7,dy*.12,1,0,dx*.12,0),pose35(1,0,1)],t*.76)
  const a=node.animate([{opacity:0},{opacity:0,offset:.71},{opacity:1,offset:.76},{opacity:1}],{duration:t})
  moving35.push(a)
  }
- move35(node,[pose35(0,-6,1.09),pose35(.38,2,.94),pose35(1,0,1)],t*.36,t*.72)
+ move35(node,[pose35(0,0,1),pose35(1,0,1)],t*.24,t*.76)
  thump40(node,x,t*.78)
  moving35=moving35.filter(a=>a.playState!=='finished')
 }
@@ -4619,7 +4619,9 @@ function sortedDeck(items){
 function sorting(){return '<label>Sort by <select onchange="P.sortBy=+this.value;P.reverseSort=false;go(1)">'+join(['Energy','Power','Sport','Name','Rarity','Mastery','Last name','Card type'].map((n,i)=>'<option value="'+i+'" '+((P.sortBy||0)===i?'selected':'')+'>'+n+'</option>'))+'</select></label>'+btn((([1,4,5].includes(P.sortBy))!==!!P.reverseSort)?'↓ Descending':'↑ Ascending','P.reverseSort=!P.reverseSort;go(1)','tiny')}
 function leadLabel([a,b]){return a===b?'Tied':a>b?'You lead by '+(a-b):''+rival22()+' leads by '+(b-a)}
 function scorestrip(nums,label,delta,caption='Last'){
- return '<div class=scorestrip>'+join(nums.map((n,j)=>(j?'<div class=clock><small>'+label+'</small><b>'+leadLabel(nums)+'</b></div>':'')+'<div class="club team'+j+'"><b>'+(j?rival22():'YOU')+'</b><strong>'+n+'</strong>'+(delta?'<span>'+caption+' '+signed(delta[j])+'</span>':'')+'</div>'))+'</div>'
+ const round=label.match(/(?:Round\s+|R)(\d+)/i),n=round?Number(round[1]):0;
+ const center=n?'<small class=round422>ROUND '+n+(n<=8?' / 8':' · OT')+'</small><div class=quarter422>'+(n<=8?'Q'+Math.ceil(n/2):'OVERTIME')+' '+Array.from({length:4},(_,k)=>'<i class="'+(k===Math.ceil(n/2)-1?'now422':k<Math.ceil(n/2)-1?'past422':'')+'"></i>').join('')+'</div>':'<small>'+label+'</small>';
+ return '<div class=scorestrip>'+join(nums.map((n,j)=>(j?'<div class=clock>'+center+'<b>'+leadLabel(nums)+'</b></div>':'')+'<div class="club team'+j+'"><b>'+(j?rival22():'YOU')+'</b><strong>'+n+'</strong>'+(delta?'<span>'+caption+' '+signed(delta[j])+'</span>':'')+'</div>'))+'</div>'
 }
 function makeSteps(h){
  const steps=[],running=h.totals.map((n,j)=>n-h.scores[j]);
@@ -4639,12 +4641,10 @@ function makeSteps(h){
  }}
 
  const rows=h.ledger.map(a=>a.filter(x=>x.id!=null)),extras=h.ledger.map(a=>a.filter(x=>x.id==null&&!x.direct21));
- let routine=rows.map(a=>a.filter(x=>/^Base -?\d+$/.test(x.why)&&x.p>=0&&x.p<7))
- if(routine.some(a=>a.some(x=>x.p)))add(routine.map(a=>{let scoring=a.filter(x=>x.p);return scoring.length?{n:'Base scoring',batch:scoring,p:scoring.reduce((v,x)=>v+x.p,0),why:scoring.map(x=>chip8(D[x.id])+' +'+x.p).join(' · ')}:null}))
  for(let k=0;k<6;k++){
- let pair=rows.map((a,j)=>a.find(x=>h.slots[j][k]===x.id&&!routine[j].includes(x)));for(let j of [0,1])if(pair[j])add(j?[null,pair[j]]:[pair[j],null])
+ let pair=rows.map((a,j)=>a.find(x=>h.slots[j][k]===x.id));for(let j of [0,1])if(pair[j])add(j?[null,pair[j]]:[pair[j],null])
  }
- for(let i=0;i<Math.max(...extras.map(a=>a.length));i++)add(extras.map(a=>a[i]));
+ for(let i=0;i<Math.max(...extras.map(a=>a.length));i++)for(let j of [0,1])if(extras[j][i])add(j?[null,extras[j][i]]:[extras[j][i],null]);
  for(let e of h.events)if(e.tag==='End of round')add([null,null],e);
  for(let i=0;i<steps.length;i++){
  const step=steps[i],ev=step.event
@@ -4698,7 +4698,8 @@ function fx13(h,e,marks,nums,end){
  tie34=h.r>=7&&nums[0]===nums[1]&&marks.some(z=>z?.p),
 
  baseDuration=(end?(M.done?3400:1900):finale?2590:treble?2700:arena?block?2120:1940:tie34?1480:chem?1680:block?1920:edits.length?1530:e?x?.c===8&&/^(Debut|Sub for)/.test(e.tag)?1380:e.notes.length||direct?1190:895:batch?590:assists.length||denials.length?1620:big?1550:x&&m.why!==('Base '+m.p)?1010:590)*(P.speed===1?.65:1),
- duration=end?baseDuration:marks.some(v=>v?.p)?Math.max(baseDuration*1.35,P.speed===1?1850:2850):Math.max(baseDuration*1.25,P.speed===1?1100:1750)
+ routine422=!e&&!end&&m&&m.p>=0&&m.p<7&&/^Base -?\d+$/.test(m.why), major422=finale||treble||arena||tie34||chem||block||big||edits.length||assists.length||denials.length||Math.abs(m?.p||0)>=7,
+ duration=routine422?(P.speed===1?240:340):end?baseDuration:(marks.some(v=>v?.p)?Math.max(baseDuration*1.35,P.speed===1?1850:2850):Math.max(baseDuration*1.25,P.speed===1?1100:1750))*(major422?1:.82)
  if(!A.querySelector('.replay18')?.classList)return duration
  const root=A.querySelector('.replay18'),motion=P.motion13!==false&&!pb.paused&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches,
  bar=$('turn18'), mint='#91efd1',red='#ffab97',gold='#ffdf99'
@@ -4860,6 +4861,7 @@ function fx13(h,e,marks,nums,end){
  }
  }
  if(!motion){land();return duration}
+ if(routine422){points40(root,marks,duration*.85);land();return duration}
 
  if(score&&h.coaches[j]&&m.why.includes(h.coaches[j]))$('coach'+j)?.classList.add('feed29')
  if(rows.length)setScore(prev)
@@ -5636,14 +5638,14 @@ function thump40(node,x,ms){
 function arrival40(node,x,duration,away){
  let t=Math.min(450,350+12*x.c),r=node.getBoundingClientRect()
  if(away){
- overlay40(r,'back40','LG',[{transform:'perspective(500px) translateY(-20%) rotateZ(-5deg) scale(1.14)'},{transform:'perspective(500px) rotateY(90deg) scale(1.1)'}],t*.47)
+ overlay40(r,'back40','LG',[{transform:'translateY('+(-r.top-r.height*.7)+'px) scale(.72)'},{offset:.8,transform:'translateY(0) scale(1)'},{transform:'perspective(500px) rotateY(90deg)'}],t*.65)
  hit34('drive',.17,1.6)
  }
- const a=node.animate([{transform:away?'perspective(500px) rotateY(-90deg) scale(1.1)':'perspective(500px) translateY(-8px) rotateX(10deg) scale(1.12)',opacity:away?0:1},{offset:.62,transform:'perspective(500px) rotateY(0) scale(1.12)',opacity:1},{offset:.84,transform:'scale(.95)',opacity:1},{transform:'scale(1)',opacity:1}],{duration:t*(away?.53:1),delay:away?t*.47:0,fill:'backwards'})
+ const a=node.animate([{transform:away?'perspective(500px) rotateY(-90deg) scale(1.1)':'translateY('+Math.max(r.height,innerHeight-r.top-r.height/2)+'px) scale(.78)',opacity:away?0:1},{offset:.62,transform:'perspective(500px) rotateY(0) scale(1.12)',opacity:1},{offset:.84,transform:'scale(.95)',opacity:1},{transform:'scale(1)',opacity:1}],{duration:t*(away?.35:1),delay:away?t*.65:0,fill:'backwards'})
  moving35.push(a)
  thump40(node,x,t*.89)
 }
-function points40(root,marks){
+function points40(root,marks,ms=1450){
  const lanes=A.querySelectorAll('.replayPitch .lane8');
  marks.forEach((row,j)=>{if(!row?.p)return;
  const entries=row.batch||[row];
@@ -5655,7 +5657,7 @@ function points40(root,marks){
  const points=document.createElement('strong');points.textContent=signed(entry.p);panel.append(points);
  if(!card){const name=document.createElement('small');name.textContent=row.n;panel.append(name)}
  document.body.append(panel);transients40.add(panel);
- panel.animate?.([{opacity:0,transform:'translate(-50%,-35%) scale(.9)'},{opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:.12},{opacity:1,transform:'translate(-50%,-55%)',offset:.8},{opacity:0,transform:'translate(-50%,-70%)'}],{duration:1450,fill:'both'});
+ panel.animate?.([{opacity:0,transform:'translate(-50%,-35%) scale(.9)'},{opacity:1,transform:'translate(-50%,-50%) scale(1)',offset:.12},{opacity:1,transform:'translate(-50%,-55%)',offset:.8},{opacity:0,transform:'translate(-50%,-70%)'}],{duration:ms,fill:'both'});
  });});
 }
 
@@ -6381,7 +6383,7 @@ function tick24(){
  let n=Math.max(0,Math.ceil((until24-Date.now())/1000)),limit=M.half?90:60
  let el=$('time24')
  if(!el){
- let bar=A.querySelector('.clock small')||A.querySelector('.order8')
+ let bar=A.querySelector('.mid42 .quarter422')||A.querySelector('.clock small')||A.querySelector('.order8')
  if(bar){el=document.createElement('span');el.id='time24';bar.append(el)}
  }
  if(el){el.textContent=' · '+(n>limit?'+'+(n-limit)+'s':n+'s');el.style.color=n<=10?'#ff967e':'#ffe0a0'}
@@ -6407,4 +6409,15 @@ html body .replay18 .livecell.debut421{outline:2px solid transparent;outline-off
 html body .replay18 .livecell.rise35 .court16{outline:2px solid var(--edge35,#91efd1)!important;outline-offset:-2px}
 html body .replay18 .livecell .wire11{display:block;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.debut421{outline:none!important}}
+</style><style>/* 0.42.2 arena display */
+html body .mid42 .scorestrip{background:linear-gradient(180deg,#353b45,#121923 22%,#080d14 88%,#333944)!important;border:1px solid #b69a60!important;box-shadow:inset 0 1px #e4c98b88,0 2px 6px #0008!important;padding:2px 5px!important;gap:3px!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)!important}
+html body .mid42 .club{background:#080e18!important;border-radius:3px;box-shadow:inset 0 2px #559cff99;gap:4px!important;padding:2px!important}
+html body .mid42 .team1{background:#190d12!important;box-shadow:inset 0 2px #ff666699}
+html body .mid42 .club strong{font-variant-numeric:tabular-nums;font-family:monospace!important;text-shadow:0 0 8px currentColor}
+html body .mid42 .clock{line-height:1.05;min-width:0;background:#090c11;border-radius:3px;padding:2px 0;color:#f4d58f}
+html body .mid42 .clock .round422{display:block;font-size:clamp(10px,2vw,15px)!important;font-weight:900;letter-spacing:.025em;color:#ffe2a1;white-space:nowrap}
+html body .mid42 .quarter422{display:flex;align-items:center;justify-content:center;gap:3px;font-size:9px;white-space:nowrap}
+.quarter422 i{width:7px;height:3px;background:#42454b;border-radius:1px}.quarter422 .now422{background:#ffdb84;box-shadow:0 0 4px #ffdb84}.quarter422 .past422{background:#907644}
+html body .mid42 .clock b{font-size:8px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+html body .replay18 .lane8>.entry28{animation:none!important}
 </style></html>
