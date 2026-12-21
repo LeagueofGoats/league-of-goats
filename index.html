@@ -3795,7 +3795,7 @@ function break10(toolbar,field,s,o){
  A.innerHTML='<div id=broadcast class="studio8 break10">'+toolbar+'<section class=swap10><small>Halftime · Bench only</small><h2>'+(limit?'Swap up to '+limit+' '+(limit===1?'card':'cards'):'Ready for round 5')+'</h2><p>'+line+'</p><p>Your field stays in place. Face-up cards stay on your bench. Rest is cleared. Swaps never use substitutions.</p></section><div class=decision10><div role=status><b>'+n+' / '+limit+' selected</b> · '+(limit?status:'No swaps available')+'</div>'+btn(n?'Swap '+n+' & start Round 5':'Keep all & start Round 5','secondHalf()','hot')+'</div>'+hand8(s,o)+'<details><summary>Review the field</summary>'+field+'</details></div>'
 }
 
-function rules(){A.innerHTML='<article><small>Beta · 0.42.4</small><h2>Win on cumulative points</h2>'+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
+function rules(){A.innerHTML='<article><small>Beta · 0.42.5</small><h2>Win on cumulative points</h2>'+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
 ['Set your roster','Choose 18 unique cards. Start with five and hold up to seven. Include a 1-energy athlete to guarantee an affordable opening option. The blue number is energy cost and gold is Power. Create decks in My decks. Choose Use this deck to keep it selected. Sort by energy, power, sport or name. Coaches occupy a separate slot. Plays resolve once.'],
 ['Deck report','Visit the Locker room and tap Deck report for energy costs, chemistry, strategy and suggested cards. Tap a bar to see cards at that cost. '+btn('Card changes · .33','changes33()','tiny')],
 ['Reveal priority','Higher cumulative score reveals first. On ties, a random starting player gets odd rounds and the other gets even rounds. Look for the diamond on the scoreboard. Locking early does not change priority. All queued actions for one team resolve in order before the other team acts. Field scoring follows. If Jordan is already the strongest unprotected rival, Mayweather can cut 10 to 1 before it doubles. If Mayweather reveals first, he cannot target an incoming Jordan.'],
@@ -4699,7 +4699,8 @@ function fx13(h,e,marks,nums,end){
 
  baseDuration=(end?(M.done?3400:1900):finale?2590:treble?2700:arena?block?2120:1940:tie34?1480:chem?1680:block?1920:edits.length?1530:e?x?.c===8&&/^(Debut|Sub for)/.test(e.tag)?1380:e.notes.length||direct?1190:895:batch?590:assists.length||denials.length?1620:big?1550:x&&m.why!==('Base '+m.p)?1010:590)*(P.speed===1?.65:1),
  routine422=!e&&!end&&m&&m.p>=0&&m.p<7&&/^Base -?\d+$/.test(m.why), major422=finale||treble||arena||tie34||chem||block||big||edits.length||assists.length||denials.length||Math.abs(m?.p||0)>=7,
- duration=routine422?600:end?baseDuration:(marks.some(v=>v?.p)?Math.max(baseDuration*1.35,P.speed===1?1850:2850):Math.max(baseDuration*1.25,P.speed===1?1100:1750))*(major422?1:.82)
+ duration0=routine422?800:end?baseDuration:(marks.some(v=>v?.p)?Math.max(baseDuration*1.35,P.speed===1?1850:2850):Math.max(baseDuration*1.25,P.speed===1?1100:1750))*(major422?1:.82),
+ duration=e&&/^(Debut|Sub for)/.test(e.tag)?Math.max(1150,duration0):!e&&!end&&m&&m.p>=0&&m.p<5?Math.max(800,duration0):duration0
  if(!A.querySelector('.replay18')?.classList)return duration
  const root=A.querySelector('.replay18'),motion=P.motion13!==false&&!pb.paused&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches,
  bar=$('turn18'), mint='#91efd1',red='#ffab97',gold='#ffdf99'
@@ -4861,7 +4862,7 @@ function fx13(h,e,marks,nums,end){
  }
  }
  if(!motion){land();return duration}
- if(routine422){points40(root,marks,duration*.92);land();return duration}
+ if(routine422){points40(root,marks,duration-50);land();return duration}
 
  if(score&&h.coaches[j]&&m.why.includes(h.coaches[j]))$('coach'+j)?.classList.add('feed29')
  if(rows.length)setScore(prev)
@@ -4995,7 +4996,7 @@ function fx13(h,e,marks,nums,end){
  if(!node?.classList.contains('livecell'))return
  touched35.add(node);node.classList.remove('dim21','shade35');node.classList.add('rise35');node.style.setProperty('--edge35',color)
  }
- const mid35=impact*duration;let shown411=false;const hasPoints411=marks.some(v=>v?.p)
+ const mid35=impact*duration;let shown411=false;const hasPoints411=marks.some(v=>v&&Number.isFinite(v.p))
  function lift35(node,color,strong=false,entry=false){
  if(!node)return
  mark35(node,color)
@@ -5015,7 +5016,7 @@ function fx13(h,e,marks,nums,end){
  }
  move35(node,frames,duration*.97)
  }
- if(entry35&&source?.classList.contains('livecell')){arrival40(source,x,duration,j);const a=source.animate([{outlineColor:'transparent'},{outlineColor:'#91efd1',offset:.2},{outlineColor:'#91efd1',offset:.8},{outlineColor:'transparent'}],{duration:Math.max(350,duration-650),delay:650});moving35.push(a);source.classList.add('debut421')}else if(!batch&&source?.classList.contains('livecell')){if(e)mark35(source,chem?gold:block?red:mint);else mark35(source,m?.p<0?red:mint)}
+ if(entry35&&source?.classList.contains('livecell')){arrival40(source,x,duration,j);const a=source.animate([{outlineColor:'transparent'},{outlineColor:'#91efd1',offset:.2},{outlineColor:'#91efd1',offset:.8},{outlineColor:'transparent'}],{duration:Math.max(250,duration-800),delay:800});moving35.push(a);source.classList.add('debut421')}else if(!batch&&source?.classList.contains('livecell')){if(e)mark35(source,chem?gold:block?red:mint);else mark35(source,m?.p<0?red:mint)}
  if(chem)mark35(cell(j,e.other),gold)
  for(const [a,bad] of [...assists.map(a=>[a,false]),...denials.map(a=>[a,true])]){
  const node=cell(bad?1-j:j,a)
@@ -5636,7 +5637,7 @@ function thump40(node,x,ms){
  }},ms)
 }
 function arrival40(node,x,duration,away){
- let t=Math.min(550,450+12*x.c),r=node.getBoundingClientRect()
+ let t=Math.min(800,700+12*x.c),r=node.getBoundingClientRect()
  if(away){
  overlay40(r,'back40','LG',[{transform:'translateY('+(-r.top-r.height*.7)+'px) scale(.72)'},{offset:.8,transform:'translateY(0) scale(1)'},{transform:'perspective(500px) rotateY(90deg)'}],t*.65)
  hit34('drive',.17,1.6)
@@ -5647,9 +5648,9 @@ function arrival40(node,x,duration,away){
 }
 function points40(root,marks,ms=1450){
  const lanes=A.querySelectorAll('.replayPitch .lane8');
- marks.forEach((row,j)=>{if(!row?.p)return;
+ marks.forEach((row,j)=>{if(!row||!Number.isFinite(row.p))return;
  const entries=row.batch||[row];
- entries.forEach(entry=>{if(!entry.p)return;
+ entries.forEach(entry=>{if(!Number.isFinite(entry.p))return;
  const k=playback.h.slots[j].indexOf(entry.id),card=k>=0?$('cell'+j+'x'+k):null;
  const anchor=card||(D[entry.id]?.k===9?$('coach'+j):null)||lanes[1-j];if(!anchor)return;
  const r=anchor.getBoundingClientRect(),panel=document.createElement('div');panel.className='float42';panel.setAttribute('role','status');
@@ -6409,7 +6410,7 @@ html body .replay18 .livecell.debut421{outline:2px solid transparent;outline-off
 html body .replay18 .livecell.rise35 .court16{outline:2px solid var(--edge35,#91efd1)!important;outline-offset:-2px}
 html body .replay18 .livecell .wire11{display:block;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.debut421{outline:none!important}}
-</style><style>/* 0.42.4 arena display */
+</style><style>/* 0.42.5 arena display */
 html body .mid42 .scorestrip{background:linear-gradient(180deg,#353b45,#121923 22%,#080d14 88%,#333944)!important;border:1px solid #b69a60!important;box-shadow:inset 0 1px #e4c98b88,0 2px 6px #0008!important;padding:2px 5px!important;gap:3px!important;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr) minmax(0,1fr)!important}
 html body .mid42 .club{background:#080e18!important;border-radius:3px;box-shadow:inset 0 2px #559cff99;gap:4px!important;padding:2px!important}
 html body .mid42 .team1{background:#190d12!important;box-shadow:inset 0 2px #ff666699}
