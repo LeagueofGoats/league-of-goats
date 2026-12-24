@@ -2374,11 +2374,84 @@ function advance(g,plans,observe){
 }
 // Rank complete, legal queues. Keep different combinations alive instead of
 // filling the entire beam with six placements of the same opening athlete.
-function searchC4(options, test, width, budget){
+function openingSearch14(options, test, width, budget){
  let best=[],high=test([]),beam=[[]],used=0
  for(let depth=0;beam.length&&depth<13&&used<budget;depth++){
   const next=[],seen=new Set()
   let allowance=Math.max(1,Math.floor((budget-used)/beam.length))
+  for(let q of beam){
+   let tried=0
+   for(let m of options(q)){
+    if(tried>=allowance||used>=budget)break
+    let line=q.concat([m]),key=JSON.stringify(line)
+    if(seen.has(key))continue
+    seen.add(key)
+    let v=test(line)
+    if(v==null)continue
+    tried++;used++
+    if(v>high+.00001){high=v;best=line}
+    next.push({line,v,ids:line.map(t=>t[0]).sort((a,b)=>a-b).join()})
+   }
+  }
+  next.sort((a,b)=>b.v-a.v)
+  let picked=new Set(),rest=[];beam=[]
+  for(let n of next){
+   if(picked.has(n.ids))rest.push(n.line)
+   else {picked.add(n.ids);beam.push(n.line)}
+   if(beam.length===width)break
+  }
+  beam.push(...rest.slice(0,width-beam.length))
+ }
+ return best
+}
+
+
+
+function opening14(g,j,width=3,limit=62){
+ const s=g.s[j],opp=g.s[1-j],r=g.r
+ const partner=i=>C[i].partner
+ if(g.half){
+  const keep=t=>s.f.some(a=>a?.i===partner(t.i))||s.h.some(a=>a.i===partner(t.i))
+  return s.h.filter(t=>!t.up&&!keep(t)&&(C[t.i].c>6||t.i>=240&&t.i<265&&s.coach!==null)).sort((a,b)=>C[b.i].c-C[a.i].c).slice(0,Math.min(s.deck.length,2)).map(t=>t.i)
+ }
+ // Do not read queued actions, either deck, the shuffle seed, or rival hand identities.
+ const mask=(a,k)=>({...a,deck:[],h:k===j?a.h:Array.from({length:a.h.length},()=>({i:-1})),tot:{}})
+ const base={...g,history:[],seed:0,s:g.s.map(mask)}
+ const slots=[0,1,2,3,4,5],act=s.f.flatMap((t,k)=>t&&!t.used&&t.in<r&&C[t.i].kind==='Activate'?[[t.i,k,true]]:[])
+ const moves=s.h.flatMap(({i})=>(i<240||i===272||i===275?slots:[0]).map(k=>[i,k,false]))
+ const choices=q=>{
+  let ids=new Set(q.map(t=>t[0])),placed=new Set(q.filter(t=>t[0]<240).map(t=>t[1]))
+  return [...act,...moves].filter(([i,k])=>!ids.has(i)&&!(i<240&&placed.has(k))&&!(i>=240&&i<265&&q.some(([a])=>a>=240&&a<265)))
+ }
+ function evaluate(q){
+  try{validate(g,j,q)}catch{return null}
+  let z=structuredClone(base)
+  advance(z,j?[[],q]:[q,[]])
+  const a=z.s[j],h=z.history[0],net=h.scores[j]-h.scores[1-j]
+  if(r>=8)return net
+  const f=a.f.filter(Boolean),next=Math.min(8,r+1),energy=a.budget
+  let future=0
+  for(let t of f){
+   future+=.36*(C[t.i].p+t.b)+.48
+   if(C[t.i].kind==='Activate'&&!t.used)future+=1.25
+   if(a.h.some(y=>y.i===partner(t.i)&&C[y.i].c<=energy))future+=.86
+   if(t.i===21)future+=Math.min(3,a.h.filter(y=>y.i>=265).length)
+   if(C[t.i].kind==='Clutch'&&r===7)future+=1.6
+  }
+  let reach=Math.max(0,...a.h.filter(t=>C[t.i].c>next&&C[t.i].c<=energy).map(t=>C[t.i].p))
+  let utility=q.reduce((n,[i])=>n+Number(/draw/i.test(C[i].body)&&s.deck.length>0)*.58,0)
+  return net+future+utility+.92*(energy-next)+.38*reach+.22*a.h.length+.7*Number(a.coach!=null)-.4*Number(a.spentSub)
+ }
+ return openingSearch14(choices,evaluate,width,limit)
+}
+
+function searchC4(options, test, width, budget){
+ let best=[],high=test([]),beam=[[]],used=0
+ for(let depth=0;beam.length&&depth<13&&used<budget;depth++){
+  const next=[],seen=new Set()
+  // Leave room for follow-ups even on a crowded board.
+  let portion=depth===0?.62:depth===1?.72:1
+  let allowance=Math.max(1,Math.floor((budget-used)*portion/beam.length))
   for(let q of beam){
    let tried=0
    for(let m of options(q)){
@@ -2418,7 +2491,20 @@ function decide(g,j,width=3,limit=62){
  const mask=(a,k)=>({...a,deck:[],h:k===j?a.h:Array.from({length:a.h.length},()=>({i:-1})),tot:{}})
  const base={...g,history:[],seed:0,s:g.s.map(mask)}
  const slots=[0,1,2,3,4,5],act=s.f.flatMap((t,k)=>t&&!t.used&&t.in<r&&C[t.i].kind==='Activate'?[[t.i,k,true]]:[])
- const moves=s.h.flatMap(({i})=>(i<240||i===272||i===275?slots:[0]).map(k=>[i,k,false]))
+ // Compare one placement per card before considering alternative positions.
+ const options=s.h.map(({i})=>{
+  if(i>=240&&i!==272&&i!==275)return [[i,0,false]]
+  const rank=k=>{
+   const t=s.f[k],near=[s.f[k-1],s.f[k+1]].filter(Boolean)
+   if(i>=265)return -(opp.f[k]?C[opp.f[k].i]?.p||0:0)
+   return (t?20+C[t.i].p+t.b+Number(s.f.some(x=>x&&x.i===partner(t.i)))*5:0)
+    -near.filter(x=>[71,15,120].includes(x.i)).length*2
+    -([71,76,120,15,66,137].includes(i)?near.length+(k>0&&k<5?1:0):0)
+    -([0,14,69,123,139].includes(i)&&(k===0||k===5)?3:0)
+  }
+  return slots.slice().sort((a,b)=>rank(a)-rank(b)).map(k=>[i,k,false])
+ })
+ const moves=slots.flatMap(k=>options.flatMap(a=>a[k]?[a[k]]:[]))
  const choices=q=>{
   let ids=new Set(q.map(t=>t[0])),placed=new Set(q.filter(t=>t[0]<240).map(t=>t[1]))
   return [...act,...moves].filter(([i,k])=>!ids.has(i)&&!(i<240&&placed.has(k))&&!(i>=240&&i<265&&q.some(([a])=>a>=240&&a<265)))
@@ -2434,7 +2520,7 @@ function decide(g,j,width=3,limit=62){
   for(let t of f){
    future+=.36*(C[t.i].p+t.b)+.48
    if(C[t.i].kind==='Activate'&&!t.used)future+=1.25
-   if(a.h.some(y=>y.i===partner(t.i)&&C[y.i].c<=energy))future+=.86
+   if(a.h.some(y=>y.i===partner(t.i)&&C[y.i].c<=energy))future+=1.45
    if(t.i===21)future+=Math.min(3,a.h.filter(y=>y.i>=265).length)
    if(C[t.i].kind==='Clutch'&&r===7)future+=1.6
   }
@@ -2518,7 +2604,7 @@ function report(g,plans){
  }))
  return g
 }
-return {VERSION,C,fresh,report,project,validate,resolve,finish,decide,text,row,begin}
+return {VERSION,C,fresh,report,project,validate,resolve,finish,decide,opening14,text,row,begin}
 })();
 const language7=["Gain +3 Power in slot 1 or 6.", "Your weakest other teammate gains +1 permanent Power.", "The rival opposite loses 2 Power if their printed Power is higher.", "Gain +6 Power in Round 8.", "Gain +1 permanent Power after losing a round, up to +3.", "Gain +1 Power per sport among your teammates, up to +3.", "Gain +3 Power in Rounds 7 and 8.", "Sub in to score 2 points and let the outgoing athlete return next round.", "This athlete and the weaker neighbor ignore Power penalties.", "Draw 1 card and gain 1 Energy next round.", "Draw a Play.", "Your first 3 other Base athletes by slot gain +1 Power.", "Score 1 point. Your strongest rival loses 3 Power this round.", "Your strongest rival scores no points this round.", "Gain +2 Power in slot 1 or 6, or +3 Power if unopposed there.", "Neighbors gain +2 Power.", "Other athletes costing 1 or 2 Energy gain +1 Power.", "Rivals with 6 or more printed Power lose 2 Power.", "Scores its Power without an extra ability.", "Your strongest rival loses 5 Power this round. Draw 1 card.", "Double your weakest other teammate’s current Power this round, up to +6 Power.", "Score 2 points per Play you resolve, up to 4 points per round.", "Gain +4 Power in Rounds 7 and 8.", "Teammates in slots 1 and 6 gain +1 permanent Power.", "Scores its Power without an extra ability.", "Gain +1 permanent Power per rival with lower printed Power, up to +4.", "All other fielded teammates gain +1 permanent Power.", "In Round 8, gain bonus Power equal to this card’s printed Power.", "The rival opposite loses 2 Power.", "Score 8 points.", "From Round 5 onward, gain +5 Power if you start the round behind.", "Your strongest teammate gains +4 Power this round.", "Draw a Coach, or a Play if you already have a Coach.", "Gain +3 Power with 2 or fewer cards in hand.", "Score 2 points per empty rival slot, up to 8 points.", "Gain +3 Power if unopposed.", "Gain 2 Energy next round.", "Gain +3 Power opposite an athlete costing at least 4 Energy.", "Score 2 points. Sub in to also gain 1 Energy next round.", "Gain +4 Power if the rival field is full.", "Scores its Power without an extra ability.", "Other teammates costing 2 Energy or less gain +2 Power this round.", "Counts as football and baseball. Gain +3 Power with 3 or more sports on your field.", "Gain +1 Power per consecutive round completed on the field, up to +3.", "Gain +3 Power opposite a rival with higher printed Power.", "Score 4 points if you start the round ahead, otherwise 1 point.", "Score 6 points with a full field, otherwise 2 points.", "Score 3 points if you start the round ahead, otherwise 1 point.", "Score 2 points per other teammate costing at least 5 Energy, up to 6 points.", "Gain +2 Power if you resolve a Play this round.", "Your strongest rival loses 2 Power.", "Counts as football and baseball. Your strongest rival loses 2 Power this round. Score 1 point.", "Gain +3 Power with an active Coach.", "Your strongest rival loses 5 Power this round.", "Rivals entering this round lose 1 Power for the round.", "Gain +3 Power if your rival resolves a Play this round.", "Your strongest rival loses 3 Power this round. Draw a Play.", "Score 4 points if substituted in.", "Score 4 points in Round 8.", "Your left neighbor gains +2 Power, or +3 Power if Base.", "Your 2 weakest other teammates gain +5 Power this round.", "Score 7 points with no neighbors, otherwise 2 points.", "Neighbors gain +3 Power.", "Score 3 points per neighbor.", "Your right neighbor gains +3 Power.", "Scores its Power without an extra ability.", "Neighbors gain +1 permanent Power.", "The rival opposite loses 5 Power this round.", "Gain +4 Power in Round 8.", "Gain +2 Power in slot 1 or 6.", "Every third consecutive scoring round, gain twice this card’s printed Power as a bonus.", "Neighbors gain +1 Power.", "Score 1 point per empty rival slot. Draw 1 card if at least 4 are empty.", "Scores its Power without an extra ability.", "Gain +4 Power if unopposed, otherwise +2 Power.", "Gain +2 Power in slot 1 or 2.", "Neighbors gain +2 permanent Power.", "Draw an athlete costing up to 2 Energy. Your left neighbor gains +2 Power this round.", "Gain +2 Power beside an athlete costing at least 4 Energy.", "Gain +1 Power if you start the round behind.", "The rival opposite loses 2 Power.", "Gain +5 Power in Round 8.", "The rival opposite loses 3 Power if their printed Power is higher.", "Your weaker neighbor gains +2 Power. Both of you ignore Power penalties.", "The rival opposite loses 4 Power this round.", "Block the next rival ability that scores direct points this round.", "Your team ignores Power penalties this round. Score 2 points.", "Your 2 weakest other teammates gain +1 Power this round.", "Score 3 points if you start the round behind, otherwise 1 point.", "Gain +3 Power beside a teammate from another sport.", "Score 8 points.", "Scores its Power without an extra ability.", "Your strongest rival loses 3 Power this round. Your weakest other teammate gains +3 Power this round.", "Score 1 point. Your strongest rival loses 1 Power this round.", "Gain +3 Power with exactly 1 neighbor.", "Gain +1 Power per consecutive round completed on the field, up to +3.", "Gain +4 Power if no rival has higher printed Power.", "Score 5 points if you start the round ahead, otherwise 1 point.", "Gain +3 Power in Rounds 7 and 8.", "Score 1 point per other fielded teammate.", "Draw 2 cards.", "Draw 1 card and gain 1 Energy next round.", "In Rounds 7 and 8, gain +5 Power if you start the round behind.", "Scores its Power without an extra ability.", "Gain +1 Power per consecutive round completed on the field, up to +3. Ignore the first Power penalty each round.", "Score 5 points.", "Draw 2 Plays.", "Gain +3 Power with 2 neighbors.", "Score 5 points if you start the round behind, otherwise 1 point.", "Gain +2 Power if another teammate’s ability scores direct points this round.", "Gain +3 Power if another teammate’s ability scores at least 4 direct points this round.", "Your strongest rival loses 6 Power this round.", "All rivals lose 2 Power this round.", "Your strongest rival loses half their current Power this round, rounded up to a maximum loss of 6 Power.", "All rivals lose 1 Power this round.", "In Rounds 7 and 8, your strongest rival loses 2 Power.", "The rival opposite loses 4 Power this round.", "Rivals in slots 1 and 6 each lose 3 Power this round.", "Draw an athlete costing up to 2 Energy.", "Score 4 points. Your strongest rival loses 4 Power this round.", "With 2 neighbors, both gain +3 Power.", "Gain +4 Power if your rival fields more athletes.", "Your right neighbor gains +4 Power.", "Gain +4 Power in slot 1 or 6.", "Score 5 points if unopposed, otherwise 2 points.", "Scores its Power without an extra ability.", "Score 4 points if you start the round behind, otherwise 1 point.", "Scores its Power without an extra ability.", "Your strongest rival loses 5 Power this round.", "Score 2 points.", "Gain +3 Power beside an athlete costing at least 4 Energy.", "Score 2 points per other teammate entering this round, up to 6 points.", "Score 1 point. Your strongest rival loses 4 Power this round.", "Gain +2 Power with an active Coach.", "Draw an athlete costing at least 4 Energy.", "Gain +2 Power per neighbor.", "The rival opposite loses 3 Power this round.", "Neighbors gain +1 permanent Power.", "Scores its Power without an extra ability.", "Score 7 points in slot 1 or 6, otherwise 3 points.", "Your first 4 other hockey athletes by slot gain +1 Power.", "Your strongest rival loses 3 Power this round.", "The rival opposite loses 2 Power and their neighbors lose 1 Power.", "Gain +5 Power this round if substituted in.", "Rivals with at least 6 printed Power lose 1 Power.", "Your strongest rival scores no points this round if projected to score 8 or fewer.", "Your team ignores Power penalties this round. Score 1 point.", "Score 2 points per teammate with a Power penalty, up to 8 points.", "Your 2 strongest rivals each lose 4 Power this round.", "The rival opposite scores no points this round if their printed Power is 5 or less.", "Ignore Power penalties. Gain +2 Power if you start the round behind.", "The rival opposite loses 4 Power this round. Score 2 points if opposed.", "Cut your strongest rival’s projected score by up to 10 points this round.", "Score 2 points per rival athlete, up to 8 points.", "The rival opposite loses 7 Power this round.", "Scores its Power without an extra ability.", "Score 1 point per rival athlete, up to 4 points.", "Gain +3 Power if you start the round behind.", "Gain +3 Power if your rival resolves a Play this round.", "Score 3 points. Draw 1 card if you start the round ahead.", "Your strongest rival loses 4 Power this round.", "The rival opposite loses 3 Power if their printed Power is no higher than yours.", "The rival opposite loses 4 Power if their printed Power is higher than yours.", "Your strongest rival loses 4 Power this round. Score 1 point.", "The rival opposite loses 2 Power this round. Gain 1 Energy next round.", "The rival opposite scores no points this round if their printed Power is 4 or less.", "The rival opposite loses 8 Power this round.", "The rival opposite loses 2 Power this round if their printed Power is higher.", "Other teammates gain +1 Power this round. Score 2 points.", "Your strongest rival loses 8 Power this round.", "The rival opposite scores no points this round.", "Your team ignores Power penalties this round. Draw 1 card.", "In Rounds 7 and 8, gain +5 Power if you start the round behind.", "Your strongest rival loses 4 Power this round, or 6 Power if you start behind.", "Score 6 points if your rival substitutes this round, otherwise 3 points.", "The rival opposite loses 7 Power this round.", "Score 5 points with a full field, otherwise 2 points.", "Scores its Power without an extra ability.", "Gain +3 Power if any rival has at least 7 printed Power.", "Gain +2 Power while affected by a Power penalty.", "Gain +5 Power in Rounds 7 and 8.", "Scores its Power without an extra ability.", "Your first 3 other athletes by slot costing up to 1 Energy gain +1 Power.", "Your weakest teammate gains +6 Power this round.", "Score 3 points with no neighbors.", "Gain +3 Power if you start the round ahead.", "Scores its Power without an extra ability.", "Score 3 points if either adjacent slot is empty. Draw 1 card.", "Score 3 points if first to enter for your team this round. Otherwise, draw 1 card.", "Gain +1 Power per consecutive round completed on the field, up to +4.", "Gain +3 Power if a rival ability reduces a teammate’s Power this round.", "Score 4 points plus 1 point per point behind at round start, up to 8 points total.", "Score 5 points with another tennis teammate, otherwise 2 points.", "Your strongest rival loses 4 Power this round if your rival resolves a Play, otherwise 2 Power.", "Score 5 points if unopposed, otherwise 2 points.", "Score 2 points if you start the round ahead, otherwise 1 point.", "Your weakest teammate gains +4 Power this round.", "Score 3 points.", "Score 4 points if your rival resolves a Play this round. Otherwise, draw a Play.", "Gain +1 Power per sport among your teammates, up to +4.", "Gain +6 Power this round if substituted in.", "Gain +4 Power in Rounds 7 and 8.", "Gain +3 Power in your first occupied slot.", "Gain +3 Power in odd rounds.", "Gain +3 Power with at least 4 cards in hand.", "Rivals in slots 1 and 6 each lose 2 Power this round.", "Gain +2 Power if your left neighbor has higher printed Power.", "Gain +3 Power if both neighbors play a different sport from you.", "Gain 1 Energy next round if another teammate enters this round.", "Gain 3 Energy next round.", "Gain +6 Power every third consecutive scoring round.", "Gain +2 Power in Round 7 and +5 Power in Round 8.", "If substituted in, score 4 points and gain +2 Power this round.", "Scores its Power without an extra ability.", "Gain +4 Power this round in slot 1 or 6, otherwise +1 Power this round.", "Draw a Play. Score 1 point if substituted in.", "Score 2 points beside a Racing & Extreme athlete, otherwise 1 point.", "Gain +3 Power every third consecutive scoring round.", "Score 3 points opposite a rival with at least 5 printed Power.", "Score 2 points per empty adjacent slot.", "Score 2 points.", "Gain +3 Power beside an Athletics teammate.", "Scores its Power without an extra ability.", "Score 2 points. Gain 1 Energy next round if you start behind.", "Gain +4 Power this round if substituted in.", "Gain +2 Power in even rounds.", "Gain +1 Power per consecutive round completed on the field, up to +5. Ignore Power penalties once the bonus reaches +3.", "Gain +4 Power after 3 consecutive rounds on the field.", "Gain +2 Power in slot 2 or 5.", "Gain +7 Power in Round 7.", "Score 8 points with 2 neighbors, otherwise 4 points.", "Gain +6 Power with 2 neighbors.", "Gain +4 Power in Round 8.", "Score 1 point per other teammate entering this round, up to 3 points.", "Scores its Power without an extra ability.", "The rival opposite loses 4 Power this round. Gain +1 Power this round if opposed.", "If substituted in, score 2 points and gain 1 Energy next round.", "Your right neighbor gains +2 Power.", "Gain +2 Power opposite a rival with higher printed Power.", "Gain +1 Power per sport among teammates, up to +4. Counts as 2 sports for teammates’ diversity bonuses.", "Athletes with 2 neighbors gain +1 Power.", "Replaced athletes can return next round.", "New athletes gain +1 Power on entry. The first each round gains another +1 Power.", "Athletes costing up to 1 Energy gain +1 Power.", "Rivals opposite your first 4 Base athletes by slot lose 1 Power.", "Your athlete with the lowest printed Power gains +2 Power.", "Reduce the Power bonus of each of the first 4 rivals by 1, to a minimum of zero.", "Base athletes gain +1 Power. The one with highest printed Power gains another +1 Power.", "Your rival’s first Play each round costs 1 extra Energy.", "Your first Play each round costs 1 less Energy, minimum 1.", "Score 3 points if you start the round ahead.", "Your athlete with the highest printed Power gains +2 Power.", "Score 4 points if you start the round behind.", "Each round, your first athlete costing at least 4 Energy costs 1 less Energy.", "Score 2 points with at least 4 cards in hand.", "Score 5 points in Rounds 7 and 8.", "If you start ahead, your strongest rival loses 2 Power this round.", "Your first 4 athletes beside a teammate from the same sport gain +1 Power.", "Score 3 points the first time each round a rival reduces a teammate’s Power.", "Your 2 athletes with lowest printed Power gain +2 Power in Rounds 7 and 8.", "Score 2 points if at least 4 athletes stayed on the field from last round.", "Score 3 points if at least 3 fielded athletes share a sport.", "Score 3 points if you substitute this round.", "Score 3 points if your rival fields more athletes.", "If you field just 1 athlete, that athlete gains +3 Power.", "Your athlete with highest printed Power gains +3 Power this round.", "Score 3 points.", "Score 6 points in Round 8, 4 points in Round 7, or 1 point in any other round.", "If starting behind, double your strongest athlete’s Power this round, up to +10 Power. Otherwise, give +3 Power this round.", "Score 5 points if you start the round ahead, otherwise 2 points.", "Score 1 point per empty rival slot.", "All your athletes gain +1 Power this round. Score 2 points if your field is full.", "Choose a rival athlete. Disable their own ability and cut their Power by 3 this round.", "Your strongest rival loses 4 Power this round.", "Your strongest rival scores no points this round.", "Choose a rival slot. Its athlete loses 5 Power this round.", "Disable the rival Coach this round.", "Your next substitute this round costs 2 less Energy, minimum 1.", "Disable all rival Ongoing athlete abilities this round.", "Your athletes’ scoring cannot be completely blocked this round.", "Clear temporary penalties from your most penalized athlete. Draw 1 card.", "Your athletes ignore Power penalties this round.", "End recovery for all benched athletes.", "End bench recovery. Your next substitute this round gains +2 permanent Power.", "Protect your Coach from suppression this round. Draw 1 card.", "Make 1 extra substitution this round at normal Energy cost.", "End bench recovery. Gain 1 Energy next round and draw 1 card.", "Your athletes in slots 1 and 6 gain +3 Power this round.", "Score 2 points. Draw 1 card.", "Athletes entering for your team this round gain +2 Power for the round.", "Draw 2 cards.", "Draw 1 card and gain 2 Energy next round.", "Your Base athletes gain +2 Power this round.", "Draw up to 2 Base athletes.", "Your athlete with lowest printed Power gains +2 permanent Power.", "Draw a Coach. If none remain in your deck, draw 1 card.", "Score 5 points if you start the round behind, otherwise 1 point.", "All your fielded athletes gain +1 permanent Power.", "Athletes on both sides with 2 or less printed Power lose 2 Power this round.", "Score 7 points with exactly 1 fielded athlete, otherwise 2 points."];for(let original7 of R5.C){let c={...original7,body:language7[original7.i]}
  const {i,n,c:cost,p,sig,kind,body}=c
@@ -2552,6 +2638,7 @@ function start(a,b){M=hydrate5(R5.fresh([a,b],crypto.getRandomValues(new Uint32A
 function turn(a,b){let learn=M.lesson7,half=M.half;M=hydrate5(R5.report(raw5(),[a,b]));if(learn){if(half)M.s.forEach((s,j)=>{let order=j?[24,96,8]:[28,27];s.deck.sort((a,b)=>(order.indexOf(a.i)+4)%4-(order.indexOf(b.i)+4)%4)});M.lesson7=learn;learn.moves.push(a.slice());store7(M.done?{skip:true}:learn)}}
 function resume(ids){turn(ids,think12())}
 function think12(){if(M.lesson7)return opponent7()
+ if(M.mode==='campaign'&&M.chapter<2)return R5.opening14(raw5(),1,2,32)
  const level=M.ai37!=null?M.ai37%5:Math.min(4,Math.floor((M.skill||0)/2)+1)
  return R5.decide(raw5(),1,[1,2,3,4,6][level],[16,32,62,92,140][level])
 }
@@ -4011,14 +4098,28 @@ function build36(pool,keep,base=[],improve=false,manual=-1,prev=[]){
  const aim=[quick?5:3,quick?4:2,spell?3:5,ramp?2:3,ramp?3:2]
  const pc=spell?5:quick?3:2
  const importance=(list,i)=>list.includes(i)?1-list.indexOf(i)/list.length*.48:0
+ const identity=[...must].sort((a,b)=>a-b).reduce((h,i)=>Math.imul(h^i,16777619),index+371)
  const traits=D.map(x=>{
  let i=x.i,bucket=x.c<=1?0:x.c<=2?1:x.c<=4?2:x.c<=6?3:4
- let strength=(x.p-x.c)*.45+([120,123,38,71,134,135,13,26,36,209,3,78,228,29,152,27,60,9,164,97,141].includes(i)?1.1:0)
+ let strength=(x.p-x.c)*.38+([120,123,38,71,134,135,13,26,36,209,3,78,228,29,152,27,60,9,164,97,141].includes(i)?.4:0)
  let tag=importance(engines,i)*4.6+importance(finish,i)*(sport!=null?3.3:2.9)
  if(!must.has(i)){
   let affinity=0
   for(let id of must)affinity+=Math.min(5,fitC[id].get(i)?.w||0)
-  tag+=Math.min(4.6,affinity*.76)
+  tag+=Math.min(6,affinity*.82)
+  // Favor the chosen system and sport. Break near ties consistently by anchor.
+  if(i<240&&keep.some(k=>k<240&&same(D[k],x)))tag+=1.75
+  if(i<240&&keep.some(k=>k<240&&D[k].kind===x.kind))tag+=.65
+  if(i<240&&sport!=null&&cat(x).includes(sport))tag+=2
+  let h=Math.imul(identity^(i+97),0x45d9f3b)
+  h=Math.imul(h^(h>>>16),0x45d9f3b)
+  tag+=(h>>>0)/4294967296*2.6
+  if(!ramp&&[38,36,9,209,208,291].includes(i)&&!engines.includes(i))tag-=1.9
+  if(i===21&&!spell&&!keep.some(k=>k>=265))tag-=3.4
+  if(i===26&&![0,3,5].includes(index))tag-=2.7
+  if(i===49&&!spell&&!theme&&!must.has(31))tag-=2.3
+  if([9,36,38,26,208,152,286,291,21,49].includes(i)&&!engines.includes(i)&&!affinity&&(h>>>0)%3)tag-=1.85
+  if(i===152&&!ramp&&index!==6)tag-=1.7
  }
  if(x.k===9)tag+=importance(coaches,i)*6
  if(x.k===10)tag+=importance(plays,i)*5
@@ -4063,7 +4164,7 @@ function build36(pool,keep,base=[],improve=false,manual=-1,prev=[]){
   const row=weights[ids[k]]
   let best=0,next=0
   for(let j=0;j<ids.length;j++){let w=row[ids[j]];if(w>best){next=best;best=w}else if(w>next)next=w}
-  v+=.26*best+.11*next
+  v+=.19*best+.09*next
  }
  return v
  }
