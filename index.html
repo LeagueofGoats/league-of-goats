@@ -7960,4 +7960,38 @@ html body #app .studio8 .fan17 .card.low17.pulseC11>*{filter:grayscale(1) bright
 @media (orientation:portrait) and (max-height:690px){
 #app .studio8 .rack17 .fan17 .card{translate:0 calc(var(--sink6,0px) - 5px)!important}
 }
+/* C12 | keep visual effects inside the playing surface */
+@media(max-width:1010px){
+ html,body{background-color:#080c11;overscroll-behavior-y:none}
+ body:has(#nav .i25):has(#app){--topB:calc(64px + env(safe-area-inset-top));--footB:calc(74px + env(safe-area-inset-bottom))}
+ body:has(#nav .i25):has(#app) header{padding-top:calc(8px + env(safe-area-inset-top))!important;padding-bottom:0!important;overflow:visible!important}
+ body:has(#nav .i25):has(#app) header,body:has(#nav .i25) header #nav{background:#080c11!important;transform:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+ body:has(#nav .i25) header #nav{height:var(--footB)!important;padding:4px max(3px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(3px,env(safe-area-inset-left))!important}
+ body:has(#nav .i25) header #nav button{line-height:1.2!important;overflow:visible!important}
+ body:has(#nav .i25) header #nav button span{padding-block:1px}
+}
+@media(max-width:1010px) and (orientation:portrait){
+ #app .hub25 .stad25{justify-content:flex-start;padding-top:10px;gap:8px}
+ #app .hub25 .display25{height:clamp(164px,calc(92svh - 437px - env(safe-area-inset-bottom)),37svh)}
+ #app .hub25 .display25 .card.premium13{width:min(37%,clamp(81px,calc(47svh - 223px - env(safe-area-inset-bottom)*.5),18.6svh))}
+ #app .hub25 .copy25{margin-block:auto}
+}
+@media(max-width:1010px) and (orientation:landscape){
+ body:has(#nav .i25):has(#app){--topB:calc(48px + env(safe-area-inset-top));--footB:calc(53px + env(safe-area-inset-bottom))}
+ body:has(#nav .i25):has(#app) header{padding-top:calc(4px + env(safe-area-inset-top))!important}
+ body:has(#nav .i25) header #nav{padding-block:0 calc(8px + env(safe-area-inset-bottom))!important}
+}
+#app .studio8 .card.ready421{--ring12:#c58cff}
+#app .studio8 .card.ongoing421{--ring12:#56b9ed}
+@property --halo12{syntax:"<length>";inherits:false;initial-value:6px}
+@property --gold12{syntax:"<color>";inherits:false;initial-value:#ffce5e}
+html body #app .studio8 :is(.pitch8 .lane8,.rack17 .fan17) .card.pulseC11{
+ animation:pulseC11 2.35s ease-in-out infinite!important;outline:2px solid var(--gold12,#ffdc70)!important;outline-offset:-1px!important;
+ box-shadow:inset 0 0 0 3px var(--ring12,transparent),0 0 var(--halo12,6px) 1px var(--gold12,#ffd166),0 5px 9px #000b!important}
+@keyframes pulseC11{0%,100%{--halo12:3px;--gold12:#efae3799}50%{--halo12:11px;--gold12:#fff1a4}}
+html body #app .studio8 .pitch8 .lane8 .card.chem421{outline:2px solid #ffdb74!important;box-shadow:inset 0 0 0 4px var(--ring12,transparent),0 0 0 1px #ffe291,0 0 6px #f9b52388!important}
+@media(prefers-reduced-motion:reduce){html body #app .studio8 :is(.pitch8 .lane8,.rack17 .fan17) .card.pulseC11{animation:none!important;outline:2px dashed #ffe282!important}}
+@media (orientation:portrait) and (max-height:690px){
+html body #app .studio8 .rack17 .fan17 .card{translate:0 calc(var(--sink6,0px) - 9px)!important}
+}
 </style></html>
