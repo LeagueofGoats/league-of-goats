@@ -3164,7 +3164,7 @@ function publicSave17(p){
  p.books=[p.books[0],{active:0,decks:[{name:'Unavailable',cards:[]}]}]
  initBooks(p);return p
 }
-function status17(v){if(!user17){ownC9();clearC9()}
+function status17(v){if(!user17){road18.sync();ownC9();clearC9()}
  state17=v
  let el=$('signin17');if(el)el.textContent=v==='Synced'?'Profile ›':v==='Guest'?'Sign in':v
 }
@@ -3294,7 +3294,7 @@ async function connect17(){
  try{const balance=await call22('draft',{action:'balance16'})
  loading17=false;settleC16(balance)}catch{}
  }
- syncBook();loading17=false;go(0);alpha17.connect();role181();pulseC9();request221();if(conflict17)account17()
+ syncBook();loading17=false;go(0);alpha17.connect();road18.sync();role181();pulseC9();request221();if(conflict17)account17()
  }catch{
  user17='';status17('Guest')
  show('<h2>Cloud unavailable</h2><p>Your cloud save has not been replaced. Continue as a local guest or retry when online.</p>'+btn('Retry','location.reload()','hot'))
@@ -3516,7 +3516,7 @@ function choices6(title,links){
 }
 function modes6(){
  choices6('Game modes',[
- ['cup','Draft Room','openDraft10()','Weekly free entry · AI or head-to-head'],
+ ...(user17?[[ 'cup','Road to GOAT','road18.show()','Ranked AI · Season rewards']]:[]),['cup','Draft Room','openDraft10()','Weekly free entry · AI or head-to-head'],
  ['bolt','Quick Match','arena24()',user17?'Find a rival online':'Sign in for matchmaking'],
  ['team','Play a friend','friends22()','Create or join a private room'],
  ['cup','GOAT Circuit','circuit38()','Play solo against rotating rivals']])
@@ -3627,7 +3627,7 @@ function result7(online=false){document.querySelectorAll('.glide40').forEach(n=>
  const outcome=M.reason==='Abandoned'?'No contest':M.won?'Victory':'Defeat'
  const line=M.reason!=='points'?escapeName(String(M.reason)):M.won&&gap?'Came back from '+gap+' down':Math.abs(margin)+'-point margin'
  const a=online?room22:null,b=a?.draftProgress
- const title=a?.draft10?'Draft Room':a?.friendly9?'Friendly':a?.quick?'Quick Match':a?'Private match':M.mode==='circuit'?'GOAT Circuit':M.mode==='campaign'?'Rookie Season':M.mode==='ladder'?'Road to GOAT':'Exhibition'
+ const title=a?.draft10?'Draft Room':a?.friendly9?'Friendly':a?.quick?'Quick Match':a?'Private match':M.mode==='circuit'?'GOAT Circuit':M.mode==='campaign'?'Rookie Season':M.mode==='ladder'?'Solo ladder':'Exhibition'
  const stat=(v,label)=>v>0?'<span><b>'+v+'</b>'+label+'</span>':''
  let h='<section class="finishC11 '+(M.won?'wonC11':'')+'"><small>'+title+' &nbsp; / &nbsp; '+(M.history.length>8?'Overtime':'Final')+'</small><h1>'+outcome+'</h1><div class=scoreC11><div>You<strong>'+s[0].score+'</strong></div><i>–</i><div>'+rival22()+'<strong>'+s[1].score+'</strong></div></div><p>'+line+'</p>'
  if(best)h+='<div class=mvpC11>'+tile(best.id,'inspect('+best.id+')','',null,'',best.j?0:P.wear[best.id]||0)+'<div><small>Game MVP · '+(best.j?rival22():'You')+'</small><h2>'+escapeName(best.n)+'</h2><div class=statsC11>'+stat(best.pts,'Scored')+stat(best.assist,'Assisted')+stat(best.saved,'Saved')+'</div></div></div>'
@@ -3636,7 +3636,7 @@ function result7(online=false){document.querySelectorAll('.glide40').forEach(n=>
  const next=b.w===7?'Draft champion':b.phase==='end'?'Run complete':b.phase==='buy'?(b.paid?'Buyback · 50 coins':'One free buyback available'):b.phase==='upgrade'?'Choose a reinforcement':b.w>=6?'One win to the title':'Reinforcement at '+(2+2*Math.floor(b.w/2))+' wins'
  h+='<div class=progressC11><strong>'+b.w+' W &nbsp; '+b.l+' L</strong><div class=track10>'+range(7).map(k=>'<i class="'+(b.w>k?'won10':'')+'">'+(k===6?'★':k+1)+'</i>').join('')+'</div>'+next+(b.prize?'<p>+'+b.prize.coins+' coins · +'+b.prize.packs+' packs'+(b.prize.tickets?' · +1 ticket':'')+'</p>':'')+'</div>'
  }
- return h+'</section>'+(M.badges7?.length?'<p class=marks7>★ '+M.badges7.join(' · ')+'</p>':'')
+ return h+((M.rank18||a?.draft10||a?.quick&&!a.direct)?road18.end(alpha17.key18()):'')+'</section>'+(M.badges7?.length?'<p class=marks7>★ '+M.badges7.join(' · ')+'</p>':'')
 }
 // C9. One profile surface. No credentials or economy fields in the social cache.
 let socialC9={},ownerC9='',filterC9=0,busyC9=false,lastC9=0,latestC9=0
@@ -3708,11 +3708,11 @@ async function resumeC9(){
 function shellC9(body){
  L.innerHTML='<button class=x17 aria-label="Close" onclick="L.close()">×</button><section id=profileC9>'+body+'<div role=status id=noteC9></div></section>'
  if(!L.open)L.showModal()
- L.scrollTop=0
+ L.scrollTop=0;fit172();requestAnimationFrame(fit172)
 }
 function identityC9(name,v,own){
  const i=v.face??(own?P.own.find(x=>x<240):null)
- return '<div class=idC9><div class=photoC9>'+(Number.isInteger(i)&&D[i]?portrait(i,true):'LG')+'</div><div><small>'+escapeName(v.title||'Rookie')+(own&&division()!==(v.title||'Rookie')?' · '+division():'')+'</small><h2>'+escapeName(name)+'</h2>'+(v.lineup?'<b>'+escapeName(v.lineup)+'</b>':'')+'</div></div>'
+ return '<div class=idC9><div class=photoC9>'+(Number.isInteger(i)&&D[i]?portrait(i,true):'LG')+'</div><div><small>'+escapeName(v.title||'Rookie')+(own&&division()!==(v.title||'Rookie')?' · '+division():'')+'</small><h2 style="white-space:nowrap!important;display:block!important;max-width:100%;overflow:hidden;text-overflow:ellipsis;overflow-wrap:normal!important">'+escapeName(name)+'</h2>'+road18.who(name)+(v.lineup?'<b>'+escapeName(v.lineup)+'</b>':'')+'</div></div>'
 }
 function cardsC9(v,own){
  const ids=(v.cards??(own?(P.fav||[]).filter(i=>P.own.includes(i)).slice(0,3):[])).filter(i=>D[i]&&(!own||P.own.includes(i)))
@@ -3728,10 +3728,19 @@ function statsC9(){
  const combined=solo.map((n,i)=>i<2?n+all[i]:max(n,all[i]))
  return '<div class=filtersC9>'+['All','PvP','AI','Friends'].map((x,i)=>btn(x,'filterC9='+i+';document.getElementById(\'statsC9\').innerHTML=statsC9()',filterC9===i?'on9':'')).join('')+'</div>'+recordC9([combined,all,solo,m.friendly][filterC9])+'<small>Online stats since C9 · Best streak by mode</small>'
 }
+function fit172(){
+ for(const el of document.querySelectorAll('.idC9 h2,.fit172')){
+ el.style.fontSize=''
+ let px=parseFloat(getComputedStyle(el).fontSize)
+ while(el.clientWidth&&el.scrollWidth>el.clientWidth&&px>13)el.style.setProperty('font-size',--px+'px','important')
+ }
+}
+new MutationObserver(fit172).observe(L,{childList:true,subtree:true})
+window.addEventListener('resize',fit172)
 function profileC9(expand=false){
  const m=socialC9,v=m.prefs||{},p=(m.links||[]).filter(x=>['invited','request'].includes(x.state)).length
  const top=Object.keys(P.xp||{}).filter(i=>D[i]&&P.xp[i]>0&&P.own.includes(+i)).sort((a,b)=>P.xp[b]-P.xp[a])[0]
- shellC9(identityC9(nick17,v,true)+'<div class=barC9>'+btn('Edit profile','editC9()','tiny',!m.code)+btn('Account','account17()','tiny')+btn('Career','menu25()','tiny')+btn('League mail','alpha17.read()','tiny')+btn('Report a bug','alpha17.report()','tiny')+btn('Draft record',"call22('draft',{action:'stats'}).then(a=>{if(panelC9())this.textContent=a.w+' W · '+a.l+' L · '+a.titles+' titles · '+a.perfect+' flawless'}).catch(errC9)",'tiny')+'</div><details id=friendsC9 '+(expand?'open':'')+'><summary>Friends '+(p?' · '+p+' new':'')+'</summary><div class=barC9><input id=queryC9 maxlength=24 placeholder="Username or #code" aria-label="Find player" onkeydown="if(event.key===\'Enter\')findC9()">'+btn('Find','findC9()','tiny')+'</div>'+(m.code?btn('#'+m.code+' ⧉','copyC9()','tiny'):'')+'<div id=rowsC9>'+rowsC9()+'</div></details><div id=statsC9>'+statsC9()+'</div><div class=barC9><b>Collection</b><span>'+P.own.length+' / 300</span></div>'+progress12(P.own.length,300)+cardsC9(v,true)+(top?'<p>★ '+escapeName(D[top].n)+' · '+P.xp[top]+' mastery XP</p>':'')+medals20()+milestones7())
+ shellC9(identityC9(nick17,v,true)+road18.bar()+'<div class=barC9>'+btn('Edit profile','editC9()','tiny',!m.code)+btn('Account','account17()','tiny')+btn('Career','menu25()','tiny')+btn('League mail','alpha17.read()','tiny')+btn('Report a bug','alpha17.report()','tiny')+btn('Draft record',"call22('draft',{action:'stats'}).then(a=>{if(panelC9())this.textContent=a.w+' W · '+a.l+' L · '+a.titles+' titles · '+a.perfect+' flawless'}).catch(errC9)",'tiny')+'</div><details id=friendsC9 '+(expand?'open':'')+'><summary>Friends '+(p?' · '+p+' new':'')+'</summary><div class=barC9><input id=queryC9 maxlength=24 placeholder="Username or #code" aria-label="Find player" onkeydown="if(event.key===\'Enter\')findC9()">'+btn('Find','findC9()','tiny')+'</div>'+(m.code?btn('#'+m.code+' ⧉','copyC9()','tiny'):'')+'<div id=rowsC9>'+rowsC9()+'</div></details><div id=statsC9>'+statsC9()+'</div><div class=barC9><b>Collection</b><span>'+P.own.length+' / 300</span></div>'+progress12(P.own.length,300)+cardsC9(v,true)+(top?'<p>★ '+escapeName(D[top].n)+' · '+P.xp[top]+' mastery XP</p>':'')+medals20()+milestones7())
 }
 function findC9(){let q=$('queryC9').value.trim();if(q)actionC9('find',q)}
 async function copyC9(){try{await navigator.clipboard.writeText('#'+socialC9.code);$('noteC9').textContent='Code copied'}catch{errC9(Error('Your code is #'+socialC9.code))}}
@@ -3741,7 +3750,7 @@ function rowsC9(){
  return (m.room?btn(m.live?'Resume friendly ↗':'Recent friendly · Rematch ↗','resumeC9()','tiny hot'):'')+(m.links||[]).map(({name:n,state:s,online,seconds})=>{
  if(!safeC9(n))return ''
  const b=(l,o)=>callC9(l,o,n)
- return '<div class=barC9>'+callC9((online?'● ':'○ ')+n,'find',n,online?'tiny live9':'tiny')+'<div>'+(s==='request'?b('Accept','accept')+b('Decline','remove'):s==='sent'?b('Cancel request','remove'):s==='waiting'?b('Withdraw · '+seconds+'s','cancel'):s==='invited'?b('Play · '+seconds+'s','find')+b('Decline','cancel'):b('Challenge','find'))+'</div></div>'
+ return '<div class=barC9>'+road18.who(n)+callC9((online?'● ':'○ ')+n,'find',n,online?'tiny live9':'tiny')+'<div>'+(s==='request'?b('Accept','accept')+b('Decline','remove'):s==='sent'?b('Cancel request','remove'):s==='waiting'?b('Withdraw · '+seconds+'s','cancel'):s==='invited'?b('Play · '+seconds+'s','find')+b('Decline','cancel'):b('Challenge','find'))+'</div></div>'
  }).join('')+(!m.links?.length?'<p>Share your code or find a teammate.</p>':'')+(m.blocked||[]).map(n=>callC9('Unblock '+n,'unblock',n)).join('')
 }
 function otherC9(x){
@@ -3950,13 +3959,13 @@ function home(){
  id=r?rewards15[i]:null,unlocked=economy24(),gift=Math.min(P.welcome24||0,P.packs)
  let field=[...new Set([id,...P.fav,...P.deck.slice().sort((a,b)=>(P.xp[b]||0)-(P.xp[a]||0)||D[b].c-D[a].c),...P.own])]
  .filter(j=>j!=null&&D[j]&&(j===id||D[j].k<9)).slice(0,3)
- let title=guide?(saved7()?.moves?'Back to training':'Your first match'):match?'Game in progress':r?chapters[i][0]:done?'GOAT Circuit':'Road to GOAT'
+ let title=guide?(saved7()?.moves?'Back to training':'Your first match'):match?'Game in progress':r?chapters[i][0]:done?'GOAT Circuit':'Solo ladder'
  let reward=guide?'Learn on the field · Loaner deck':r?'Win to recruit <strong>'+rewardName16(i)+'</strong>':done?'Tour '+(1+Math.floor(record38().w/5))+' · '+record38().w%5+'/5 wins · Bonus at five':'Next up · <strong>'+names11[rankDeck12(n)]+'</strong>'
  let modes25=match?'':'<div class=modes6>'+btn(icon25('team')+'Game modes','modes6()')+'<em id=availability24>Online &amp; solo</em></div>'
  let hero='<section class=stad25><button id=alphaNews hidden onclick="alpha17.read()"></button><div class=display25>'+field.map(j=>tile(j)).join('')+'</div><div class=copy25><div class=eyebrow25>'+icon25('cup')+(match?'Resume':r?'Rookie season &nbsp; / &nbsp; '+(i+1)+' of 8':'Solo ladder &nbsp; / &nbsp; '+division())+'</div><h1>'+title+'</h1><p>'+(match?'Return to your match':reward)+'</p><div class=dash25>'+range(r?8:5).map(k=>'<i class="'+(k<(r?i:done?record38().w%5:step)?'lit25':'')+'"></i>').join('')+'</div><div class=cta25>'+btn((guide?(saved7()?.moves?'Resume lesson':'Learn to play'):match?'Resume match':r?'Play game '+(i+1):done?'Play Circuit':'Play ladder')+icon25('arrow'),guide?'introduce7()':match?'go(4)':done?"circuit38()":'launch()','hot',!guide&&!match&&P.deck.length!==18)+btn(guide?'Skip':r?'Rewards':'Ranks',guide?'skip7()':r?'tour12()':'ladder12()','tour25')+'</div>'+modes25+'</div></section>'
  let next=level31(),left25=50-roadValue19()%50
  let road='<button class=path25 onclick="'+(unlocked?'milestones181()':'go(2)')+'"><span>'+(unlocked?'Collection Road':'Shop & crafting')+'</span><b>'+(unlocked?ready31()?ready31()+' to claim':left25+' XP to '+prize19(next):played24()+'/3 matches · win or lose')+'</b>'+progress12(unlocked?50-left25:played24(),unlocked?50:3)+icon25('arrow')+'</button>'
- A.innerHTML='<div class=hub25 data-build=C17>'+(!local?'<b>Storage unavailable. Export your save before leaving.</b>':'')+hero+clubhouse6(c,r,i,done,gift,unlocked,road)+'</div>';alpha17.paint()
+ A.innerHTML='<div class=hub25 data-build=C17>'+(!local?'<b>Storage unavailable. Export your save before leaving.</b>':'')+hero+(user17&&!guide&&!match?'<div class=roadSlot18>'+road18.bar()+'</div>':'')+clubhouse6(c,r,i,done,gift,unlocked,road)+'</div>';alpha17.paint()
 }
 function can20(){return D.filter(x=>!P.own.includes(x.i)&&eligible15(x.i)&&P.dust>=craft(x.i))}
 function craft20(){
@@ -4002,7 +4011,7 @@ function medals20(){
  let a=crests20()
  return a.length?'<p class=medals20>'+a.map(g=>'<span>♛ '+g+'</span>').join('')+'</p>':''
 }
-function ladder12(){show('<small>Monthly ladder · '+P.level+' wins</small><h2>Road to GOAT</h2><p>Wins earn 25 coins. First three completed ladder losses each day earn 10 coins each. No demotions. Only ladder progress resets on the first of each month, local time.</p>'+ranks12.map((v,i)=>'<div class=stat><b>'+v+' · '+Math.max(0,Math.min(5,P.level-i*5))+'/5</b><span>'+original16[i][0]+' · '+prizes12[i]+' packs</span></div>').join('')+'<p>Clear GOAT for a permanent crest.</p><small>Dynasty editions · Ladder rewards</small><p>Exclusive artwork with the same abilities. Earn each once and keep it across seasons.</p><div class=trio201>'+trophies201.map(([n,i])=>'<div>'+tile(i,'inspect('+i+')','',null,'',10)+'<b>'+(P.skins[i]?.includes(10)?'✓ Earned':n+' wins')+'</b></div>').join('')+'</div>')}
+function ladder12(){show('<small>Monthly ladder · '+P.level+' wins</small><h2>Solo ladder</h2><p>Wins earn 25 coins. First three completed ladder losses each day earn 10 coins each. No demotions. Only ladder progress resets on the first of each month, local time.</p>'+ranks12.map((v,i)=>'<div class=stat><b>'+v+' · '+Math.max(0,Math.min(5,P.level-i*5))+'/5</b><span>'+original16[i][0]+' · '+prizes12[i]+' packs</span></div>').join('')+'<p>Clear GOAT for a permanent crest.</p><small>Dynasty editions · Ladder rewards</small><p>Exclusive artwork with the same abilities. Earn each once and keep it across seasons.</p><div class=trio201>'+trophies201.map(([n,i])=>'<div>'+tile(i,'inspect('+i+')','',null,'',10)+'<b>'+(P.skins[i]?.includes(10)?'✓ Earned':n+' wins')+'</b></div>').join('')+'</div>')}
 function tour12(){let c=season12();show('<small>Rookie Season · Win all eight for three packs</small><h2>Recruit your team</h2>'+chapters.map(([n,t,id],i)=>'<div class=stat><div><b>'+n+'</b><div>'+t+'<br>Reward · '+rewardName16(i)+'</div></div>'+btn(i<c.chapter?'Practice':i===c.chapter?'Play':'Locked','L.close();launch(false,\'campaign\','+i+')',i===c.chapter?'hot':'',match||P.deck.length!==18||i>c.chapter)+'</div>').join(''));L.scrollTop=0}
 
 
@@ -4868,6 +4877,7 @@ function launch(replay=false,mode=dev?'practice':'ladder',chapter=0,ai37=null){
 function next12(){
  if(M.lesson7&&P.deck.length!==18)return btn('Complete your deck','go(1)','hot');if(M.lesson7)return btn(rookie15()?'Play Rookie Season':'Play again',rookie15()?"launch()":"introduce7()",'hot',rookie15()&&P.deck.length!==18)
 
+ if(M.rank18)return btn('Play ranked AI','go(0);road18.play()','hot')+btn('Season','road18.show()')
  if(M.mode==='circuit')return (M.quick38?btn('Quick Match','arena24()','hot'):'')+btn('Next rival','circuit38()',M.quick38?'':'hot')
  if(M.ai37!=null)return btn('Rematch','start37('+M.ai37+')','hot')+btn('AI Rivals','lobby37('+M.ai37+')')
  if(M.mode==='campaign')return btn(M.won?(P.career.chapter===8?'Open packs':'Next game'):'Retry chapter',M.won?(P.career.chapter===8?'go(2)':"launch(false,'campaign',"+P.career.chapter+")"):"launch(false,'campaign',"+M.chapter+")",'hot')
@@ -4914,7 +4924,7 @@ function break10(toolbar,field,s,o){
  A.innerHTML='<div id=broadcast class="studio8 break10">'+toolbar+'<section class=swap10><small>Halftime · Bench only</small><h2>'+(limit?'Swap up to '+limit+' '+(limit===1?'card':'cards'):'Ready for round 5')+'</h2><p>'+line+'</p><p>Your field stays in place. Face-up cards stay on your bench. Rest is cleared. Swaps never use substitutions.</p></section><div class=decision10><div role=status><b>'+n+' / '+limit+' selected</b> · '+(limit?status:'No swaps available')+'</div>'+btn(n?'Swap '+n+' & start Round 5':'Keep all & start Round 5','secondHalf()','hot')+'</div>'+hand8(s,o)+'<details><summary>Review the field</summary>'+field+'</details></div>'
 }
 
-function rules(){A.innerHTML='<article><small>Rulebook · C17.1</small><h1>Win on cumulative points</h1>'+(match?'':btn('Guided match','introduce7()','hot'))+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
+function rules(){A.innerHTML='<article><small>Rulebook · C18</small><h1>Win on cumulative points</h1><p>Road to GOAT combines ranked AI and Quick Match. Earn stars for rank and XP for free season rewards. Friendly games and training stay unranked. Draft earns XP. See your profile for standings and season history.</p>'+(match?'':btn('Guided match','introduce7()','hot'))+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
 ['Set your roster','Choose 18 unique cards. Start with five and hold up to seven. Include a 1-energy athlete to guarantee an affordable opening option. The blue number is energy cost and gold is Power. Create decks in My decks. Choose Use this deck to keep it selected. Sort by energy, power, sport or name. Coaches occupy a separate slot. Plays resolve once.'],
 ['Deck report','Visit the Locker room and tap Deck report for Energy costs, chemistry, strategy, and suggested cards. Tap a bar to see cards at that cost. '],
 ['Reveal priority','Higher cumulative score reveals first. On ties, a random starting player gets odd rounds and the other gets even rounds. Look for the diamond on the scoreboard. Locking early does not change priority. All queued actions for one team resolve in order before the other team acts. Field scoring follows. A defensive Play can only target a new rival after that athlete enters.'],
@@ -5058,7 +5068,12 @@ function clean34(){
  for(let s of active34){try{s.stop()}catch{}}
  active34.clear()
 }
+let cheer172=-5000
 function hit34(name,volume=1,rate=1){
+ if(['fans','roar','rise'].includes(name)){
+ if(performance.now()-cheer172<2500)return
+ cheer172=performance.now();volume*=.42
+ }
  if(!P.sound||document.hidden)return
  try{
  if(P.fileAudio){let a=new Audio(wav12(name));a.volume=Math.min(1,volume);a.playbackRate=rate
@@ -5132,7 +5147,13 @@ async function play12(kind){
  }catch{soundFailure=true}
  status12()
 }
-function cues(k){play12(k)}
+function cues(k){
+ if(['swell','goal27','cup27','final27','answer28','lead28','win29','win','chem','bronx'].includes(k)&&audio?.state==='running'){
+ if(['chem','bronx','lead28'].includes(k))play12(k)
+ hit34('fans',k.startsWith('win')?1:k==='chem'?.33:.6);return
+ }
+ play12(k)
+}
 function testSound12(){P.sound=true;save();cues('test');status12()}
 function soundSwitch(){if(P.sound&&!soundFailure){P.sound=false;hush28();save();voices12.forEach(a=>a.pause());voices12.clear();audio?.close().catch(()=>{});audio=null;status12()}else{P.sound=true;soundFailure=false;save();status12()}}
 function soundPanel12(){return '<div class="row sound12">'+method12()+btn('Test stadium audio','testSound12()','tiny')+'<button class=tiny id=toggle12 onclick="soundSwitch()">'+(P.sound?'Sound on':'Sound off')+'</button><b id=audio12>'+audioLabel()+'</b></div>'}
@@ -5243,7 +5264,7 @@ function open26(){
  let team=online22()?room22.names[0]:nick17||'You'
  const intro=document.createElement('div')
  intro.className='opening26'
- intro.innerHTML='<small>'+(online22()?(room22.draft10?'Draft Room':room22.quick?'Quick match':'Private match'):M.ai37!=null?(M.mode==='circuit'?'Circuit AI · ':'AI Rival · ')+tiers37[M.ai37%5]:M.mode==='practice'?'Practice':M.mode==='campaign'?'Rookie season':'Road to GOAT')+' · '+['Hardwood','Ice','Soccer pitch','Ring'][P.arena]+'</small><div><b>'+escapeName(team)+'</b><i>VS</i><b>'+versus22()+'</b></div>'
+ intro.innerHTML='<small>'+(online22()?(room22.draft10?'Draft Room':room22.quick?'Quick match':'Private match'):M.ai37!=null?(M.mode==='circuit'?'Circuit AI · ':'AI Rival · ')+tiers37[M.ai37%5]:M.mode==='practice'?'Practice':M.mode==='campaign'?'Rookie season':'Solo ladder')+' · '+['Hardwood','Ice','Soccer pitch','Ring'][P.arena]+'</small><div><b>'+escapeName(team)+road18.who(team)+'</b><i>VS</i><b>'+versus22()+(online22()?road18.who(room22.names[1]):'')+'</b></div>'
  field.append(intro)
  const drop=()=>intro.remove()
  intro.addEventListener('animationend',drop,{once:true})
@@ -5557,7 +5578,7 @@ function crowd28(h,tight){
  buf.getChannelData(0).set(data)
  const node=ctx.createBufferSource(),vol=ctx.createGain()
  node.buffer=buf;node.loop=true;node.connect(vol);vol.connect(ctx.destination)
- vol.gain.value=0;vol.gain.setTargetAtTime(tight?.16:h.r>=7?.11:.068,ctx.currentTime,.2)
+ vol.gain.value=0;vol.gain.setTargetAtTime(tight?.014:.008,ctx.currentTime,.2)
  node.start();bed28={ctx,node,vol}
  }catch{}
 }
@@ -5652,6 +5673,16 @@ function makeSteps(h){
  step.event={...ev,edits:ev.edits.filter(z=>z!==move)}
  steps[next].event.edits=[move]
  }
+ // Present exact stops immediately before the affected scoring row.
+ for(const step of [...steps]){
+  const e=step.event
+  if(!e||e.id!==13||!e.edits?.some(z=>z.blocked)||step.marks.some(Boolean))continue
+  const z=e.edits.find(z=>z.blocked),at=steps.find(t=>!t.event&&t.marks[z.k]?.id===z.id&&t.marks[z.k].p===0&&t.marks[z.k].why.includes('scoring blocked'))
+  if(!at||steps.indexOf(at)<=steps.indexOf(step))continue
+  steps.splice(steps.indexOf(step),1)
+  step.nums=at.nums.slice()
+  steps.splice(steps.indexOf(at),0,step)
+ }
  add([null,null],null);return steps
 }
 function pointsField(h,j){
@@ -5669,7 +5700,7 @@ function playRound(h){clearC9();
  window.scrollTo(0,0);renderBeat()
 }
 let fxFrame13,fxState13=null
-let holdC11=0;function clear13(){clearTimeout(holdC11);
+let holdC11=0;function clear13(){intro172?.remove();intro172=null;clearTimeout(holdC11);
  reset35()
  if(typeof window==='undefined')return
  cancelAnimationFrame(fxFrame13)
@@ -6335,9 +6366,25 @@ function stopFx13(){
 }
 
 function ticker35(){}
-function renderBeat(){
+var intro172
+function renderBeat(resume=false){
+ intro172?.remove();intro172=null
+
  clearTimeout(timer);if(!playback)return;
  let {h,steps,i,paused}=playback,{marks,event:e,nums}=steps[i],end=i===steps.length-1;
+ if(!resume&&!paused&&e?.tag==='Play'){
+ const pb=playback,card=D[e.id],wrap=intro172=document.createElement('aside')
+ wrap.className='reveal172'
+ wrap.innerHTML='<div>'+tile(e.id,'void(0)')+'</div><section><small></small><strong></strong><p></p></section>'
+ wrap.querySelector('small').textContent=(e.j?rival22():'YOU')+' · PLAY'
+ wrap.querySelector('strong').textContent=card.n
+ wrap.querySelector('p').textContent=language7[e.id]
+ document.body.append(wrap)
+ if(P.motion13!==false&&!matchMedia('(prefers-reduced-motion: reduce)').matches)wrap.animate([{opacity:0,translate:e.j?'0 -25px':'0 25px',scale:.91},{opacity:1,translate:'0 0',scale:1}],{duration:210,easing:'ease-out'})
+ cues('flip181')
+ timer=setTimeout(()=>{if(playback===pb&&pb.i===i)renderBeat(true)},Math.min(3400,1500+language7[e.id].length*20))
+ return
+ }
  let displayNums=end?nums:nums.map((n,j)=>n-(marks[j]?.p||0));
  let delta=displayNums.map((n,j)=>n-h.totals[j]+h.scores[j]);
  $('broadcast').innerHTML=scorestrip(displayNums,'R'+h.r+(end?' · Total':' · Live'),delta,'Rd');
@@ -6400,16 +6447,20 @@ function renderBeat(){
  const cue=document.createElement('span');cue.className='call17'
  cue.textContent=end?leadLabel(nums):e?(e.tag==='Chemistry'?chip8(D[e.id])+'  ∞  '+chip8(D[e.other])+' · +1 each':(D[e.id]?.k===10?e.n:e.n+' · '+(e.tag==='Activation'?D[e.id]?.sig:e.tag.split(' · ')[0]))+(gain?'  ⚡ +'+gain+' next round':'')):marks.filter(Boolean).map(v=>v.n+'  '+signed(v.p)).join('   /   ')
  c.replaceChildren(cue)
+ if(e?.tag==='Play'){
+ const info=[...e.notes,...(e.edits||[]).map(z=>chip8(D[z.id])+' '+z.old+' → '+z.now),...(e.d?['+'+e.d+' pts']:[])]
+ if(info.length)cue.textContent=info.join(' · ')
+ }
  if(!paused&&!(end&&M.done))timer=setTimeout(end?finishShow:advance,span)
 }
-function pauseShow(){hush28();stopFx13();if(!playback)return;playback.paused=!playback.paused;A.querySelector('.transport button').textContent=playback.paused?'Resume':'Pause';clearTimeout(timer);if(!playback.paused)advance()}
+function pauseShow(){if(intro172){intro172.remove();intro172=null;renderBeat(true)}hush28();stopFx13();if(!playback)return;playback.paused=!playback.paused;A.querySelector('.transport button').textContent=playback.paused?'Resume':'Pause';clearTimeout(timer);if(!playback.paused)advance()}
 function advance(){if(playback&&playback.i<playback.steps.length-1){playback.i++;renderBeat()}}
 function skipShow(){clean34();if(playback){playback.i=playback.steps.length-1;renderBeat()}}
-function finishShow(){hush28();if(online22())schedule22(150);clear13();if(!playback)return;clearTimeout(timer);playback=null;board();$('broadcast').scrollIntoView({block:'start'})}
+function finishShow(){intro172?.remove();intro172=null;hush28();if(online22())schedule22(150);clear13();if(!playback)return;clearTimeout(timer);playback=null;board();$('broadcast').scrollIntoView({block:'start'})}
 function lock(){if(online22())return !M.done&&!M.half&&send22('lock');if(playback||M.done||M.half)return;oldLock();if(P.speed!==2)playRound(M.history[0]);else{if(M.done||M.half)cues(M.done?(M.won?'win29':'loss29'):'horn');$('broadcast').scrollIntoView({block:'start'})}}
 original16.forEach(([name,t,id,deck])=>{names11.push(name);opponents11.push(deck)});const phone17=()=>matchMedia('(max-width: 900px), (max-height: 560px) and (orientation:landscape)').matches
 function hero17(){
- if(!rookie15())return '<section class="banner17"><div><small>Monthly ladder · '+division()+'</small><h2>Road to GOAT</h2>'+btn(match?'Resume match':P.level>=40?'GOAT Circuit':'Play ladder',match?'go(4)':P.level>=40?'circuit38()':'launch()','hot',!match&&P.deck.length!==18)+'</div>'+tile(27)+'</section>'
+ if(!rookie15())return '<section class="banner17"><div><small>Monthly ladder · '+division()+'</small><h2>Solo ladder</h2>'+btn(match?'Resume match':P.level>=40?'GOAT Circuit':'Play ladder',match?'go(4)':P.level>=40?'circuit38()':'launch()','hot',!match&&P.deck.length!==18)+'</div>'+tile(27)+'</section>'
  let i=P.career.chapter
  return '<section class="banner17"><div><small>Rookie Season · Tutorial '+(i+1)+' / 8</small><h2>'+chapters[i][0]+'</h2><div class=pips17>'+range(8).map(n=>'<i class="'+(n<i?'past':n===i?'now':'')+'"></i>').join('')+'</div><p>'+(i===2?'Field Jeter + Rivera for chemistry. ':'')+'Win '+rewardName16(i)+'</p>'+btn(match?'Resume match':'Play game '+(i+1)+' &nbsp; →',match?'go(4)':'launch()','hot',!match&&P.deck.length!==18)+btn('Tour','tour12()','tiny')+'</div>'+tile(rewards15[i])+'</section>'
 }
@@ -7419,7 +7470,7 @@ async function pollArena24(action,rival=''){
  const allowed=!cancel38&&(ending38==="manual"||ending38==="auto"&&auto38)&&search38!=null
  ending38=false;search38=null;manual38=false
  if(allowed&&!d.code&&d.since===null&&!d.target&&!document.hidden&&!L.open&&state17==='Synced'&&!conflict17&&P.deck.length===18){
- clearTimeout(queued24);launch38(record38().tier,true);return
+ clearTimeout(queued24);if(user17)road18.play();else launch38(record38().tier,true);return
  }
  }
  if(d.code||d.since==null||d.target){search38=null;manual38=false;retry38=0;cancel38=false}
@@ -7516,7 +7567,7 @@ function compute17(matches){
 }
 function makeOffice17(api,esc,gift){
  let dialog,root,tab='League',people=[],events=[],ops={},active='',busy=false,cursor,filter='',data,player='',search='',sort='played',selected=new Set(),proposed,identity
- const tabs=['League','Players','Matches','Balance','Draft','Experience','Issues','Gifts','Controls','History']
+ const tabs=['League','Players','Matches','Balance','Draft','Experience','Issues','Gifts','Seasons','Controls','History']
  const arr=x=>Array.isArray(x)?x:[],name=id=>people.find(a=>a.id===id)?.name||'AI',card=i=>D[i]?.n||'—'
  const when=t=>t?new Date(t).toLocaleString():'—',rate=(a,b)=>b?Math.round(100*a/b)+'%':'—',avg=(a,b)=>b?(a/b).toFixed(1):'—'
  const button=(s,k,v='',c='')=>'<button class="'+c+'" data-act="'+k+'" data-v="'+esc(v)+'">'+esc(s)+'</button>'
@@ -7598,6 +7649,7 @@ function makeOffice17(api,esc,gift){
     const sum=(a,key)=>{let map=new Map();for(let x of a){let k=key(x);map.set(k,(map.get(k)||0)+1)}return tbl(['Segment','Count'],[...map])}
     const first=new Map();for(let x of ms.slice().reverse())for(let u of [x.who,x.other].filter(Boolean))if(!first.has(u))first.set(u,x)
     h=line('Training games finished / started',ms.filter(x=>x.d.mode==='Tutorial'&&x.d.status==='final').length+' / '+ms.filter(x=>x.d.mode==='Tutorial').length)+line('Sessions / profiles',sessions.length+' / '+new Set(sessions.map(x=>x.who)).size)+line('Earliest observed match finished',[...first.values()].filter(x=>x.d.status==='final').length+' / '+first.size)+sum(ms,x=>x.d.mode+' · '+status(x))+sum(vis,x=>'Rookie wins '+(x.d.chapter??0)+' · training moves '+x.d.training)+details('Repeated screen visits · 4+ in one session',vis.filter(x=>Object.values(x.d.visits||{}).some(n=>n>=4)).map(x=>line(name(x.who),arr(x.d.views).map(i=>['Home','Locker','Packs','Collection','Match','Rooms','Queue'][i]||i).join(' → '))).join(''));break}
+   case 'Seasons':h='<div id=manage18></div>';road18.office(people.map(x=>x.name));break
    case 'Gifts':h='<p>Delivered through league mail. Variants include the base card. Owned items stay unlocked once.</p>'+button('Entire league','all')+button('Clear','clear')+find+select('Reward',['coins','packs','tickets','card','variant','title'].map(x=>[x,x]))+'<div id=offFields></div>'+note;break
    case 'Controls':h=arr(ops.settings).map(x=>line(x.k+' · '+x.v,when(x.until_at))).join('')+'<p>Notices are informational. Pauses apply to new starts. A player hold covers online matches and Draft. Zero hours clears a setting.</p>'+select('Key',[['news','Announcement'],['welcome','Welcome'],['maintenance','Maintenance notice'],['quick','Pause Quick Match'],['private','Pause rooms'],['friends','Pause challenges'],['draft','Pause Draft'],['hold','Player hold']])+'<label id=offTargetLabel hidden>Player '+select('Target',people.map(x=>[x.id,x.name]))+'</label><label>Hours <input id=offHours type=number min=0 max=720 value=24></label>'+note;break
   }
@@ -7687,7 +7739,7 @@ const alpha17=(()=>{
   const u=user17
   if(!u||u!==me)throw Error('Sign in again.')
   const {data,error}=await db17.rpc(admin?'log_office17':'log_alpha17',{op,p})
-  if(me!==u||user17!==u||error)throw Error(error?.code==='P0001'?error.message:'Service unavailable or access denied.')
+  if(!error&&op==='observe'&&p.data?.status==='final'){road18.sync();refresh(true)};if(me!==u||user17!==u||error)throw Error(error?.code==='P0001'?error.message:'Service unavailable or access denied.')
   return data
  }
  const quiet=f=>{try{return f()}catch{}}
@@ -7727,14 +7779,14 @@ const alpha17=(()=>{
   })
  }
  function begin(decks){
-  quiet(()=>{game=uid();meta={mode:M.lesson7?'Tutorial':M.ai37!=null?'Circuit':M.mode,skill:M.ai37!=null?M.ai37%5:M.skill,chapter:M.chapter,seq:0,decks:decks.map(a=>a.slice())};update()})
+  quiet(()=>{game=uid();M.rank18=road18.started()&&M.mode==='circuit';meta={rank18:M.rank18,mode:M.lesson7?'Tutorial':M.ai37!=null?'Circuit':M.mode,skill:M.ai37!=null?M.ai37%5:M.skill,chapter:M.chapter,seq:0,decks:decks.map(a=>a.slice())};update()})
  }
  function visit(n){
   quiet(()=>{
    if(!session||lastView===n)return
    lastView=n;visits[n]=(visits[n]||0)+1;views=views.slice(-9).concat(n)
    clearTimeout(visit.timer);visit.timer=setTimeout(()=>quiet(()=>push('visit',{views,visits,chapter:P.career?.chapter,training:saved7()?.moves?.length||0,skip:!!saved7()?.skip})),2200)
-   if(n===0)refresh()
+   if(n===0){refresh();road18.sync()}
   })
  }
  function paint(){
@@ -7799,7 +7851,110 @@ const alpha17=(()=>{
  function gift(x){return x.reward==='title'?x.title:x.reward==='card'||x.reward==='variant'?(D[x.item]?.n||'Card')+(x.variant?' · '+skins[x.variant]:''):x.amount+' '+x.reward}
  function esc(x){return String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')}
  const office=makeOffice17(api,esc,gift)
- return {open:office.open,portal,claim,read,paint,report,send,connect,begin,update,visit,issue,recaps,trail:()=>quiet(trail),titles:()=>inbox.titles||[],offline:k=>Date.now()-last<45000&&!!inbox.settings&&(k in inbox.settings||('hold:'+user17) in inbox.settings)}
+ return {key18:()=>online22()?roomKey():user17+':'+game,open:office.open,portal,claim,read,paint,report,send,connect,begin,update,visit,issue,recaps,trail:()=>quiet(trail),titles:()=>inbox.titles||[],offline:k=>Date.now()-last<45000&&!!inbox.settings&&(k in inbox.settings||('hold:'+user17) in inbox.settings)}
+})()
+
+const road18=(()=>{
+let state,owner,serial=0,admin,activeKey='',started=false
+const esc=escapeName,level=()=>state?.me?.lvl||1,rank=(v=state?.me)=>1+Math.floor((v?.stars||0)/2)
+const cfg=()=>state.season.settings,tiers=()=>Object.keys(cfg().tiers).map(Number).sort((a,b)=>a-b),tier=r=>tiers().filter(i=>i<=r).pop()
+function badge(r){
+ const i=tiers().indexOf(tier(r)),color=['#cfb298','#daa571','#bbc8ce','#64d5ce','#99b4ff','#f4be63','#f1d18d','#c8acff','#ffe393'][Math.min(i,8)]
+ return '<span class=crest18 style="--metal:'+color+'"><i>'+(r===100?'♛':i>=5?'✦✦✦':i>=3?'✦✦':'✦')+'</i>'+r+'</span>'
+}
+function honors(n){
+ if(!state||owner!==user17)return ''
+ const a=(state.honors||[]).filter(v=>v[0]===n).map(v=>v[1])
+ return (a.includes('Founder')?'<span class=found18 title="Founder" aria-label="Founder">♛ OG</span>':'')+(a.includes('Season Zero Veteran')?'<small title="Season Zero Veteran"> S0 ★</small>':'')
+}
+function who(n){
+ if(!state||owner!==user17)return ''
+ const p=state.board?.find(v=>v.name===n)
+ return honors(n)+(p?' · R'+rank(p):'')
+}
+async function api(op='read',p={}){
+ const u=user17
+ if(!u)throw Error('Sign in to play ranked matches.')
+ const {data,error}=await db17.rpc('log_season18',{op,p})
+ if(u!==user17||error)throw Error(error?.message||'Account changed')
+ return data
+}
+function prize(v){
+ return v[0]==='variant'?esc(skins[v[2]]+' '+D[v[1]].n):v[0]==='title'?esc(v[1]):v[1]+' '+(v[1]===1?v[0].replace(/s$/,''):v[0])
+}
+function name(){return state.season.id==='zero'?'Season Zero':esc(state.season.name)}
+function bar(){
+ if(!state||!user17||owner!==user17)return ''
+ const p=state.me,r=rank(),t=cfg(),next=Object.keys(t.rewards).filter(k=>k[0]==='L'&&+k.slice(1)>level()).sort((a,b)=>a.slice(1)-b.slice(1))[0]
+ return '<button class=road18 onclick="road18.show()">'+badge(r)+'<span><b>Road to GOAT · '+esc(t.tiers[tier(r)])+' · '+(r===100?(p?.prestige||0)+' pts':p?.stars%2?'★ ☆':'☆ ☆')+'</b><small>'+name()+' · Level '+level()+(next?' → '+prize(t.rewards[next]):' · Complete')+'</small></span><b>›</b></button>'
+}
+function paint(){
+ for(const el of document.querySelectorAll('.roadSlot18'))el.innerHTML=bar()
+ const el=$('after18'),a=state?.last
+ if(el&&a&&a.k===el.dataset.key){
+ let up=tier(a.after_rank)>tier(a.before_rank)
+ el.innerHTML='<button class="road18 '+(up?'up18':'')+'" onclick="road18.show()">'+badge(a.after_rank)+'<span><b>'+(up?esc(cfg().tiers[tier(a.after_rank)])+' ↑ ':a.mode.startsWith('Draft')?'Draft ':'Rank '+a.before_rank+' → '+a.after_rank)+' · +'+a.earned+' XP</b><small>'+name()+' · Level '+a.lvl+' · View rewards ›</small></span></button>'
+ }
+}
+async function sync(){
+ const v=++serial,u=user17
+ if(owner!==u){state=null;owner=u;admin=null}
+ if(!u)return
+ try{const a=await api();if(v===serial){state=a;paint()}}catch{}
+}
+function end(k){
+ activeKey=k
+ setTimeout(sync,400);setTimeout(sync,3000)
+ return '<div id=after18 data-key="'+esc(k)+'"></div>'
+}
+function display(){
+ if(!state||owner!==user17)return show('<p>Sign in and reconnect to see your season.</p>')
+ const r=rank(),p=state.me,t=cfg(),xp=p?.xp||0
+ const group=type=>Object.entries(t.rewards).filter(([k])=>k.startsWith(type)).sort(([a],[b])=>a.slice(1)-b.slice(1)).map(([k,v])=>'<div class=prize18><small>'+(state.earned?.includes(k)?'✓ ':'')+(type==='L'?'Level ':'Rank ')+k.slice(1)+'</small><b>'+prize(v)+'</b>'+(v[0]==='variant'?'<div>'+tile(+v[1],'inspect('+v[1]+')','',null,'',+v[2])+'</div>':'')+'</div>').join('')
+ const board=state.board||[]
+ show('<section class="season18 '+t.theme+'"><small>'+name()+' / '+esc(state.season.name)+'</small><h2>Road to GOAT</h2>'+bar()+'<p>Best rank '+(p?.peak||1)+' · '+(r===100?'GOAT secured · Win +2, loss −1 prestige.':(2-(p?.stars||0)%2)+' stars to Rank '+(r+1))+'</p>'+
+ (!match&&t.ai?btn('Ranked AI','road18.play()','hot',P.deck.length!==18)+btn('Quick Match','L.close();arena24()','tiny'):'')+
+ '<details><summary>Climb to 100 · Rank rewards</summary><p>Win +'+t.win+' stars. Lose '+t.loss+' from Rank 10. A third straight win and each after it earns an extra star below Rank '+t.streakUntil+'. Every tier protects its first rank.</p>'+
+ tiers().map(n=>'<div class=prize18>'+badge(n)+'<b>'+esc(t.tiers[n])+'</b><small>'+(r>=n?'✓':'')+'</small></div>').join('')+group('R')+'</details>'+
+ '<h3>Season level '+level()+' / 100</h3><progress max="'+t.step+'" value="'+(level()===100?t.step:Math.max(0,xp-(level()-1)*t.step))+'"></progress><p>'+xp+' XP · Win +'+t.xpWin+' · Loss +'+t.xpLoss+' · Draft +'+t.draft+'</p>'+
+ btn('League mail ↗','alpha17.read()','tiny')+'<details open><summary>Free season rewards</summary>'+group('L')+'</details>'+
+ '<details><summary>Standings · '+board.length+'</summary><p>Rank, stars, then GOAT prestige. Equal scores share a place.</p>'+board.map((v,i)=>'<div class=prize18><small>#'+(board.findIndex(x=>x.stars===v.stars&&x.pts===v.pts)+1)+'</small><b>'+esc(v.name)+honors(v.name)+'</b><strong>'+rank(v)+(rank(v)===100?' · '+v.pts+' pts':'')+'</strong></div>').join('')+'</details>'+
+ '<details><summary>Season history</summary>'+(state.history||[]).map(h=>'<p>'+esc(h.name)+' · Best '+h.peak+' · Final '+h.rank+' · Level '+h.lvl+'<br>'+esc((h.honors||[]).join(' · '))+'</p>').join('')+'</details><p>Ranked AI and Quick Match share one climb. Practice, tutorials, and friendly matches stay separate. Rewards wait in League mail.</p></section>')
+}
+async function play(){
+ await sync()
+ if(!state?.season.settings.ai||!user17||match||P.deck.length!==18)return
+ started=true
+ try{launch38(Math.min(4,Math.floor((rank()-1)/20)))}finally{started=false}
+}
+function manage(){
+ const root=$('manage18')
+ if(!root)return
+ const a=admin
+ root.innerHTML='<h3>'+esc(a.season.name)+'</h3><p>'+a.claims.join(' / ')+' rewards claimed</p><select id=person18></select>'+btn('Grant Founder','road18.founder()')+'<p>'+(a.honors||[]).filter(x=>x[1]==='Founder').map(x=>esc(x[0])).join(', ')+'</p><select id=choose18 onchange="road18.form()">'+a.all.map((x,i)=>'<option value="'+i+'">'+esc(x.name)+' · '+x.status+'</option>').join('')+'<option value="-1">New season</option></select><div id=form18></div><details><summary>Rank / level</summary>'+esc((a.board||[]).map(v=>v.name+' · '+rank(v)+' / '+v.lvl+' · Best '+v.best).join(' | '))+'</details><details><summary>Participation by rank</summary>'+(a.metrics||[]).map(v=>'<p>'+esc(v.mode)+' R'+v.rank+' · '+v.people+' players · '+v.wins+'/'+v.games+' wins · '+v.xp+' XP</p>').join('')+'</details><details><summary>Audit</summary>'+esc((a.audit||[]).map(v=>v.at.slice(0,10)+' '+v.op+' '+(v.player||v.season)).join(' · '))+'</details>'
+ for(const n of admin.names)$('person18').add(new Option(n,n))
+ $('choose18').value=a.all.findIndex(x=>x.status==='active')
+ form()
+}
+let current
+function form(){
+ let a=admin.all[+$('choose18').value]||{...admin.season,name:'',id:'',starts:new Date().toISOString(),ends:null,status:'draft',rev:0,settings:{...admin.season.settings,rewards:{L100:['title','Season Champion']}}}
+ current=a
+ $('form18').innerHTML='<p>Dates use UTC. End is a target only. Schedule first, then confirm activation after the start. Reset is the percent of stars retained.</p><textarea id=config18 rows=16 style="width:100%"></textarea>'+(a.status==='completed'?'':btn('Review changes','road18.save()'))+(a.status==='scheduled'?btn('Start season','road18.activate()'):'')
+ $('config18').value=JSON.stringify(a,null,2)
+}
+async function office(names){
+ try{admin=await api('admin');admin.names=names;manage()}catch(e){alert(e.message)}
+}
+async function submit(op,p,label){
+ if(!confirm(label))return
+ try{alert(await api(op,p));await sync();await office(admin.names)}catch(e){alert(e.message)}
+}
+function save(){
+ try{let p=JSON.parse($('config18').value);if(current.id&&current.id!==p.id||!current.id&&admin.all.some(x=>x.id===p.id))throw Error('Use a unique season ID.')
+ submit('save',p,'Save '+p.name+' · '+p.status+'?\n'+JSON.stringify(p.settings)+'\nEnds '+p.ends)}catch(e){alert(e.message)}
+}
+return {sync,bar,who,end,office,save,form,show:display,play,started:()=>started,founder:()=>submit('founder',{name:$('person18').value},'Permanently recognize '+$('person18').value+' as a Founder?'),activate:()=>submit('activate',{id:current.id,rev:current.rev,from:admin.season.id,previous:admin.season.rev},'Archive '+admin.season.name+' and start '+current.name+'? Retain '+current.settings.reset+'% of stars. Finish all matches first.')}
 })()
 
 initBooks(P);syncBook();go(0);init17().then(()=>alpha17.portal())
@@ -8642,4 +8797,20 @@ html body #app .studio8 .pitch8 .lane8 .livecell>.paired16~.link8{font-size:10px
 @media(min-width:1100px) and (min-height:610px){
 html body #app .studio8.replay18 .field.pitch8:has(.mid42) .lane8{grid-template-columns:repeat(6,minmax(0,18dvh)) minmax(142px,18dvh)!important}
 }
+</style><style>
+.idC9>div:last-child{min-width:0;flex:1}#profileC9 .idC9 h2,.fit172,.mbar17 span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.reveal172{position:fixed;inset:0;margin:auto;height:fit-content;display:flex;width:min(94vw,460px);background:linear-gradient(125deg,#1c2b38,#080e15);box-shadow:0 16px 50px #000b;border:1px solid #d9b577;border-radius:16px;align-items:center;gap:15px;padding:14px;z-index:500;pointer-events:none}
+.reveal172>div{width:min(32vw,28dvh,145px);flex:none}.reveal172 .card{width:100%!important}.reveal172 strong{display:block;color:#ffe19a;font-size:20px}.reveal172 p{font:500 16px/1.35 system-ui;margin:6px 0;color:white}
+html body #app .studio8 :is(.mobiletop17,.mbar17,.mbar17>*,.energy6),#nav .i25,header .brand{filter:none!important;backdrop-filter:none!important;transform:none!important;will-change:auto!important;text-shadow:none!important;letter-spacing:0!important}
+html body #app .studio8 .mbar17{background:#09111b!important;padding:0 5px!important;font-size:12px!important;line-height:16px!important}
+</style><style>
+.roadSlot18{margin:6px var(--sideB,14px) 10px}
+button.road18{display:flex!important;align-items:center;text-align:left;gap:12px;margin:4px auto;width:100%;max-width:680px;background:linear-gradient(105deg,#302517,#181e26 50%,#0b1019);border:1px solid #caa55761;padding:5px 12px;border-radius:10px;color:#ffdc91;line-height:1.18;font-size:15px}
+.road18>span:nth-child(2){flex:1}.road18 small{display:block;font:12px system-ui;color:#dae3ec;text-transform:none;letter-spacing:0}
+.crest18,.found18{display:inline-grid;place-items:center;align-content:center;width:40px;height:43px;flex:none;background:linear-gradient(132deg,#141c25,#000);color:var(--metal,#ffe893);font:bold 17px/1 system-ui;clip-path:polygon(0 10%,50% 0,100% 10%,95% 76%,50% 100%,5% 76%);box-shadow:inset 0 0 12px var(--metal,#bd8734)}
+.crest18 i{font:10px/1 system-ui}.found18{width:42px;height:30px;font-size:12px}
+.prize18{display:flex;align-items:center;gap:12px;border-bottom:1px solid #ffffff20;padding:7px 0}.prize18>b{flex:1}.prize18 .card{width:108px!important}
+.season18{--accent:#ffdc91;text-align:left}.season18.Ice{--accent:#89dfff}.season18.Copper{--accent:#ffab78}.season18 summary{color:var(--accent);padding:14px 0;cursor:pointer}.season18 progress{width:100%;accent-color:var(--accent)}
+#manage18 textarea{background:#0b1119;color:white;padding:12px;max-width:100%;font:14px monospace}
+@media(prefers-reduced-motion:no-preference){.up18 .crest18{animation:up18 .65s ease-out}@keyframes up18{from{scale:1.55;opacity:.2}to{scale:1;opacity:1}}}
 </style></html>
