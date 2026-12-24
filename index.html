@@ -3419,7 +3419,7 @@ function choices6(title,links){
 }
 function modes6(){
  choices6('Game modes',[
- ['cup','Draft Room','openDraft10()','Free playtest · AI or head-to-head'],
+ ['cup','Draft Room','openDraft10()','Free entry · AI or head-to-head'],
  ['bolt','Quick Match','arena24()',user17?'Find a rival online':'Sign in for matchmaking'],
  ['team','Play a friend','friends22()','Create or join a private room'],
  ['cup','GOAT Circuit','circuit38()','Play solo against rotating rivals']])
@@ -3524,15 +3524,23 @@ function milestones7(){
  rows.push(['Centennial',Math.min(100,P.own.length)+' / 100 cards',P.own.length>=100],['Full roster','Collect every athlete in a sport',groups.slice(0,9).some((_,k)=>D.filter(x=>x.k===k).every(x=>P.own.includes(x.i)))])
  return '<details class=honors7><summary>Career milestones · '+rows.filter(t=>t[2]).length+' / '+rows.length+'</summary><p>Match honors track completed career games. Earlier feats appear when recorded.</p>'+rows.map(([a,b,ok])=>'<div><b>'+(ok?'★ ':'◇ ')+a+'</b> '+b+'</div>').join('')+'</details>'
 }
-function result7(online=false){
+function result7(online=false){document.querySelectorAll('.glide40').forEach(n=>n.remove())
  const {best,top}=totals32(),s=M.s,margin=s[0].score-s[1].score
  const gap=Math.max(0,...M.history.map(h=>h.totals[1]-h.totals[0]))
- let outcome=M.reason==='Abandoned'?'No contest':M.won?'Victory':'Defeat'
+ const outcome=M.reason==='Abandoned'?'No contest':M.won?'Victory':'Defeat'
  const line=M.reason!=='points'?escapeName(String(M.reason)):M.won&&gap?'Came back from '+gap+' down':Math.abs(margin)+'-point margin'
- const mvp=best?tile(best.id,'inspect('+best.id+')','',null,'',best.j?0:P.wear[best.id]||0):''
- return '<section class="podium7 '+(M.won?'win7':'')+'">'+mvp+'<div><small>'+(M.history.length>8?'Overtime':'Final')+' · '+line+'</small><h2>'+outcome+'</h2><strong>'+s[0].score+' – '+s[1].score+'</strong>'+(best?'<p>Game MVP · '+best.n+'<br>'+(best.j?rival22():'You')+' · '+best.pts+' scored, '+best.assist+' assisted, and '+best.saved+' saved</p>':'')+(top?'<span>Biggest play · '+top.n+' · Round '+top.r+'</span>':'')+'</div></section>'+(M.badges7?.length?'<p class=marks7>★ '+M.badges7.join(' · ')+'</p>':'')
+ const a=online?room22:null,b=a?.draftProgress
+ const title=a?.draft10?'Draft Room':a?.friendly9?'Friendly':a?.quick?'Quick Match':a?'Private match':M.mode==='circuit'?'GOAT Circuit':M.mode==='campaign'?'Rookie Season':M.mode==='ladder'?'Road to GOAT':'Exhibition'
+ const stat=(v,label)=>v>0?'<span><b>'+v+'</b>'+label+'</span>':''
+ let h='<section class="finishC11 '+(M.won?'wonC11':'')+'"><small>'+title+' &nbsp; / &nbsp; '+(M.history.length>8?'Overtime':'Final')+'</small><h1>'+outcome+'</h1><div class=scoreC11><div>You<strong>'+s[0].score+'</strong></div><i>–</i><div>'+rival22()+'<strong>'+s[1].score+'</strong></div></div><p>'+line+'</p>'
+ if(best)h+='<div class=mvpC11>'+tile(best.id,'inspect('+best.id+')','',null,'',best.j?0:P.wear[best.id]||0)+'<div><small>Game MVP · '+(best.j?rival22():'You')+'</small><h2>'+escapeName(best.n)+'</h2><div class=statsC11>'+stat(best.pts,'Scored')+stat(best.assist,'Assisted')+stat(best.saved,'Saved')+'</div></div></div>'
+ if(top?.d>=10)h+='<p>Round '+top.r+' · '+escapeName(top.n)+'</p>'
+ if(b){
+ const next=b.w===7?'Draft champion':b.phase==='end'?'Run complete':b.phase==='buy'?'One free buyback available':b.phase==='upgrade'?'Choose a reinforcement':b.w>=6?'One win to the title':'Reinforcement at '+(2+2*Math.floor(b.w/2))+' wins'
+ h+='<div class=progressC11><strong>'+b.w+' W &nbsp; '+b.l+' L</strong><div class=track10>'+range(7).map(k=>'<i class="'+(b.w>k?'won10':'')+'">'+(k===6?'★':k+1)+'</i>').join('')+'</div>'+next+'</div>'
+ }
+ return h+'</section>'+(M.badges7?.length?'<p class=marks7>★ '+M.badges7.join(' · ')+'</p>':'')
 }
-
 // C9. One profile surface. No credentials or economy fields in the social cache.
 let socialC9={},ownerC9='',filterC9=0,busyC9=false,lastC9=0,latestC9=0
 const safeC9=n=>/^[A-Za-z0-9_]{3,24}$/.test(n), panelC9=()=>L.open&&$('profileC9')
@@ -3746,7 +3754,7 @@ function draw10(){
  const duo=i=>d.concat(picks10).includes(partner(D[i]))&&partner(D[i])!=null
  const button=(label,act,c='hot',off=false)=>btn(label,msg10(act),c,off)
  const record=s.w+' W &nbsp; '+s.l+' L'
- let h='<small>League of GOATs &nbsp; / &nbsp; Free playtest</small>',foot=''
+ let h='<small>League of GOATs &nbsp; / &nbsp; Free entry</small>',foot=''
  const stats='<p>'+a.runs+' runs finished · '+a.titles+' titles · '+a.perfect+' flawless</p>'
  if(zoom10!=null){
  let i=zoom10,x=D[i],j=partner(x)
@@ -3754,7 +3762,7 @@ function draw10(){
  }else if(p==='idle'||p==='end'){
  h+='<h2>'+(p==='idle'?'Draft Room':s.w===7?s.l?'Champion':'Flawless champion':'Run complete')+'</h2>'
  if(p==='end')h+='<strong>'+record+'</strong>'
- h+='<div class=trio10>'+[...D.filter(x=>x.k<9&&x.c===8)].slice(0,3).map(x=>tile(x.i,'zoom10='+x.i+';draw10()','',null,'',0)).join('')+'</div><p>10 picks · 18 temporary cards · Race to 7 wins</p>'+button('Start free draft','start')+'<p>Three losses end your run. At four wins or more, get one free extra chance. No coins, tickets, packs, or collection changes.</p>'+stats
+ h+='<div class=trio10>'+[...D.filter(x=>x.k<9&&x.c===8)].slice(0,3).map(x=>tile(x.i,'zoom10='+x.i+';draw10()','',null,'',0)).join('')+'</div><p>10 picks · 18 temporary cards · Race to 7 wins</p>'+button('Start free draft','start')+'<p>One free buyback after three losses. Matches count toward your Draft record. Your collection and coins stay unchanged.</p>'+stats
  }else{
  if(selected){
  h+='<h2>'+(up?'Reinforcement':s.pick===0?'Franchise athlete':s.pick===9?'Pick your coach':s.pick>=7?'Pick a Play':'Pick '+(s.count===2?'two athletes':'an athlete'))+'</h2><small>'+(up?record:'Selection '+(s.pick+1)+' / 10')+' · Tap artwork to inspect</small>'
@@ -3827,7 +3835,7 @@ function home(){
  let hero='<section class=stad25><div class=display25>'+field.map(j=>tile(j)).join('')+'</div><div class=copy25><div class=eyebrow25>'+icon25('cup')+(match?'Resume':r?'Rookie season &nbsp; / &nbsp; '+(i+1)+' of 8':'Solo ladder &nbsp; / &nbsp; '+division())+'</div><h1>'+title+'</h1><p>'+(match?'Return to your match':reward)+'</p><div class=dash25>'+range(r?8:5).map(k=>'<i class="'+(k<(r?i:done?record38().w%5:step)?'lit25':'')+'"></i>').join('')+'</div><div class=cta25>'+btn((guide?(saved7()?.moves?'Resume lesson':'Learn to play'):match?'Resume match':r?'Play game '+(i+1):done?'Play Circuit':'Play ladder')+icon25('arrow'),guide?'introduce7()':match?'go(4)':done?"circuit38()":'launch()','hot',!guide&&!match&&P.deck.length!==18)+btn(guide?'Skip':r?'Rewards':'Ranks',guide?'skip7()':r?'tour12()':'ladder12()','tour25')+'</div>'+modes25+'</div></section>'
  let next=level31(),left25=50-roadValue19()%50
  let road='<button class=path25 onclick="'+(unlocked?'milestones181()':'go(2)')+'"><span>'+(unlocked?'Collection Road':'Shop & crafting')+'</span><b>'+(unlocked?ready31()?ready31()+' to claim':left25+' XP to '+prize19(next):played24()+'/3 matches · win or lose')+'</b>'+progress12(unlocked?50-left25:played24(),unlocked?50:3)+icon25('arrow')+'</button>'
- A.innerHTML='<div class=hub25 data-build=C10>'+(!local?'<b>Storage unavailable. Export your save before leaving.</b>':'')+hero+clubhouse6(c,r,i,done,gift,unlocked,road)+'</div>'
+ A.innerHTML='<div class=hub25 data-build=C11>'+(!local?'<b>Storage unavailable. Export your save before leaving.</b>':'')+hero+clubhouse6(c,r,i,done,gift,unlocked,road)+'</div>'
 }
 function can20(){return D.filter(x=>!P.own.includes(x.i)&&eligible15(x.i)&&P.dust>=craft(x.i))}
 function craft20(){
@@ -4262,7 +4270,9 @@ function thread36(a,b){
  let path='M'+l+' '+h+' Q'+(l+k)/2+' '+(h-Math.min(y.height*.74,Math.abs(k-l)*.4))+' '+k+' '+h
  host.insertAdjacentHTML('beforeend','<svg class=thread36 aria-hidden="true"><path d="'+path+'" stroke="#3b280c" stroke-width="4"/><path d="'+path+'" stroke="#ffdf82" stroke-width="2"/><path d="'+path+'" pathLength="100" stroke="white" stroke-width="2.5" stroke-dasharray="15 85"/></svg>')
 }
-function guide36(pr){arrange6()}
+function guide36(pr){arrange6()
+ for(const el of A.querySelectorAll('.pulseC11'))for(const anim of el.getAnimations())if(anim.animationName==='pulseC11')anim.startTime=0
+}
 function builder(){
  let b=book(),n=draft().cards.length;
  return (phone17()?"":btn("Auto Build","auto36()","hot",match))+'<div class=deckbar>'+picker(false)+'<div class=row>'+btn('+ New deck',"deckForm(\'new\')",'',match)+btn('Duplicate',"deckForm(\'copy\')",'',match)+btn('Rename',"deckForm(\'rename\')",'',match)+(editing!==b.active?btn('Delete','dropDeck()','',match):'')+'</div></div><div class=spread><h2>'+n+' / 18 cards</h2>'+btn(editing===b.active?'Back to play':'Use this deck','switchDeck(editing,true)','hot',match||n!==18)+'</div><p>'+(match?'Finish your match to edit decks.':(dev?'All 300 cards available':P.own.length+' cards owned')+' · '+(local?'Edits save automatically. ':'Storage unavailable. Export to keep changes. ')+(n<18?'Add '+(18-n)+' more to play. ':'')+'Tap a card to inspect or remove it.')+'</p>'
@@ -4562,7 +4572,7 @@ function recap11(){
  let stat=(title,t)=>'<div><small>'+title+'</small><b>'+t+'</b></div>'
  let line=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
  let game='<table>'+line(['Team',...q.map((v,i)=>i===4?'OT':'Q'+(i+1)),'Final'])+M.s.map((s,j)=>line([j?rival22():'You',...q.map(v=>v[j]),s.score])).join('')+'</table>'
- return '<section class="recap11 final7">'+result7()+(msg?'<div class=notice20 role=status>'+msg+'</div>':'')+'<div class="row actions7">'+next12()+btn('Clubhouse','go()')+btn('Box score','show(box())')+btn('Locker Room','go(1)')+'</div>'+(M.prize13!=null?prize15():'')+(M.progress||'')+post32()+'<details class=analysis7><summary>Match analysis and round replays</summary>'+result26()+game+'<div class="awards11">'+stat('Game MVP · impact',best?who(best)+' · '+best.total:'—')+stat('Biggest play',top?'R'+top.r+' · '+who(top):'—')+stat('Most prevented',def?.saved?who(def)+' · '+def.saved:'—')+'</div><h3>Athlete impact</h3><p>Impact adds scoring, points prevented, and assists. Assists also appear in teammates’ scores. These ratings never change the result. Includes direct athlete effects, excludes indirect effects like energy and positioning.</p><div class="grid">'+[0,1].map(j=>'<div><b>'+(j?rival22():'You')+'</b><table>'+line(['Athlete','Pts','Saved','Ast','Impact'])+rows.filter(x=>x.j===j).map(x=>line([x.n,x.pts,x.saved,x.assist,x.total])).join('')+'</table></div>').join('')+'</div><h3>Review a round</h3><div class=row>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).reverse().join('')+'</div></details></section>'
+ return '<section class="recap11 final7">'+result7()+(msg?'<div class=notice20 role=status>'+msg+'</div>':'')+(M.prize13!=null?prize15():'')+(M.progress||'')+post32()+'<div class="row actions7">'+next12()+btn('Clubhouse','go()')+btn('Box score','show(box())')+btn('Locker Room','go(1)')+'</div>'+'<details class=analysis7><summary>Match analysis and round replays</summary>'+result26()+game+'<div class="awards11">'+stat('Game MVP · impact',best?who(best)+' · '+best.total:'—')+stat('Biggest play',top?'R'+top.r+' · '+who(top):'—')+stat('Most prevented',def?.saved?who(def)+' · '+def.saved:'—')+'</div><h3>Athlete impact</h3><p>Impact adds scoring, points prevented, and assists. Assists also appear in teammates’ scores. These ratings never change the result. Includes direct athlete effects, excludes indirect effects like energy and positioning.</p><div class="grid">'+[0,1].map(j=>'<div><b>'+(j?rival22():'You')+'</b><table>'+line(['Athlete','Pts','Saved','Ast','Impact'])+rows.filter(x=>x.j===j).map(x=>line([x.n,x.pts,x.saved,x.assist,x.total])).join('')+'</table></div>').join('')+'</div><h3>Review a round</h3><div class=row>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).reverse().join('')+'</div></details></section>'
 }
 const [styles37,clubs37]=[[["Fast Break", "Cheap starters fill the field early. Save a way to slow the opening rush.", "Tempo"], ["Lockdown", "Cuts power and stops big scorers. Spread your points across several athletes.", "Defense"], ["Overdrive", "Banks energy to field expensive finishers early. Keep an answer for a giant.", "Energy"], ["Double Act", "Builds around chemistry pairs. Breaking one partnership can cost two points.", "Pairs"], ["Closing Time", "Saves a burst for rounds seven and eight. Build an early lead.", "Clutch"], ["Sixth Man", "Cycles debut bonuses with substitutions. Watch the returning bench.", "Subs"], ["Playbook", "Uses one-shot plays to swing close rounds. Watch for a full field and spare energy.", "Plays"], ["Home Court", "Stacks athletes from one sport. Watch for same-sport bonuses.", "Sport"], ["Connectors", "Uses neighboring slots to multiply support. Target the center of a cluster.", "Assist"], ["Heavyweight", "Leans on raw power and lead bonuses. Hold a defensive play for a big target.", "Power"]], [["Boston Sparks", [243, 270, 271, 228, 88, 233, 224, 218, 87, 31, 200, 38, 212, 77, 147, 46, 5, 189]], ["Austin Flight", [253, 270, 271, 218, 6, 87, 134, 220, 0, 33, 100, 200, 140, 203, 55, 42, 120, 89]], ["Miami Blaze", [260, 271, 270, 87, 88, 1, 57, 93, 6, 138, 49, 238, 210, 235, 48, 102, 181, 64]], ["Lagos Flash", [243, 271, 297, 87, 88, 78, 47, 228, 6, 220, 71, 70, 14, 38, 97, 131, 135, 134]], ["Seoul Rush", [240, 271, 289, 0, 78, 87, 88, 47, 134, 135, 71, 70, 123, 120, 38, 97, 36, 26]], ["Detroit Iron", [246, 274, 272, 145, 50, 2, 84, 17, 80, 106, 218, 33, 70, 38, 232, 178, 135, 151]], ["Oslo Frost", [244, 272, 273, 2, 54, 56, 93, 47, 6, 53, 17, 55, 52, 13, 98, 115, 141, 67]], ["Baltimore Watch", [248, 274, 273, 2, 54, 56, 93, 47, 6, 53, 17, 55, 52, 13, 38, 164, 155, 152]], ["Berlin Wall", [246, 272, 275, 17, 52, 54, 13, 56, 80, 2, 36, 57, 209, 55, 53, 61, 60, 123]], ["Chicago Steel", [256, 278, 274, 152, 13, 36, 17, 56, 54, 2, 78, 141, 123, 9, 55, 52, 53, 38]], ["Monza Red", [251, 291, 292, 38, 9, 164, 208, 36, 60, 29, 96, 10, 193, 4, 238, 42, 230, 32]], ["Tokyo Shift", [254, 291, 292, 209, 9, 208, 38, 164, 27, 152, 96, 233, 167, 75, 56, 161, 39, 10]], ["Dubai Velocity", [245, 292, 288, 208, 38, 9, 209, 36, 152, 29, 90, 10, 234, 216, 153, 231, 50, 185]], ["Indy Apex", [251, 288, 292, 236, 38, 9, 209, 164, 152, 60, 90, 2, 208, 87, 88, 110, 97, 150]], ["Monaco Gold", [241, 288, 292, 38, 209, 236, 164, 36, 60, 152, 90, 0, 93, 75, 157, 97, 67, 198]], ["Madrid Union", [247, 271, 294, 160, 161, 87, 88, 193, 194, 11, 27, 218, 208, 174, 125, 146, 219, 41]], ["Queens Twins", [257, 271, 288, 52, 55, 151, 157, 70, 71, 60, 61, 118, 218, 208, 178, 222, 82, 108]], ["Rio Samba", [260, 271, 294, 31, 49, 7, 18, 87, 88, 21, 26, 220, 167, 15, 34, 234, 99, 200]], ["Lisbon Echo", [245, 294, 293, 52, 55, 15, 23, 42, 51, 90, 95, 228, 195, 218, 234, 164, 187, 215]], ["Paris Alliance", [257, 271, 288, 134, 135, 188, 189, 193, 194, 22, 28, 224, 1, 138, 9, 168, 2, 122]], ["Dallas Dusk", [255, 265, 274, 3, 11, 27, 98, 195, 136, 109, 84, 70, 205, 164, 18, 114, 21, 204]], ["Vegas Aces", [259, 296, 267, 3, 30, 98, 115, 123, 1, 36, 58, 92, 222, 132, 45, 131, 4, 161]], ["London Midnight", [252, 296, 274, 3, 11, 27, 204, 79, 78, 51, 37, 128, 192, 32, 97, 82, 64, 74]], ["Bronx October", [255, 274, 267, 3, 30, 98, 115, 27, 118, 1, 149, 117, 143, 235, 175, 166, 107, 141]], ["LA Encore", [255, 267, 296, 3, 11, 27, 203, 218, 195, 56, 217, 80, 212, 13, 230, 131, 199, 99]], ["Toronto Relay", [241, 286, 289, 7, 88, 38, 114, 87, 48, 93, 78, 197, 124, 199, 105, 227, 35, 71]], ["Denver Switch", [242, 289, 288, 126, 38, 48, 47, 87, 32, 215, 62, 8, 104, 103, 67, 33, 7, 194]], ["Milan Rotation", [262, 286, 289, 114, 223, 187, 48, 88, 97, 78, 79, 233, 130, 203, 124, 108, 162, 31]], ["Sydney Surge", [241, 289, 282, 223, 87, 38, 63, 126, 9, 2, 129, 204, 184, 83, 181, 135, 53, 134]], ["Memphis Motion", [262, 286, 289, 7, 18, 38, 9, 36, 224, 47, 53, 87, 88, 131, 97, 119, 29, 164]], ["Austin Audibles", [249, 291, 266, 271, 297, 273, 21, 59, 71, 167, 57, 10, 45, 16, 70, 169, 19, 92]], ["KC Arrows", [248, 294, 266, 273, 271, 288, 21, 59, 3, 167, 10, 179, 68, 9, 7, 110, 230, 211]], ["Philly Special", [249, 291, 266, 271, 288, 267, 21, 49, 78, 218, 3, 236, 176, 140, 171, 50, 105, 224]], ["Seattle Signal", [258, 288, 266, 294, 267, 271, 21, 31, 3, 79, 233, 59, 171, 174, 49, 181, 170, 234]], ["Green Bay Gold", [249, 294, 273, 288, 266, 297, 21, 26, 9, 31, 49, 134, 135, 78, 36, 123, 121, 38]], ["Brooklyn Hoops", [261, 271, 294, 3, 1, 0, 20, 16, 8, 7, 17, 156, 182, 159, 131, 150, 233, 238]], ["Denver Huddle", [257, 266, 271, 33, 41, 57, 53, 50, 49, 52, 46, 215, 167, 159, 81, 116, 34, 80]], ["Buenos Aires FC", [261, 297, 271, 75, 87, 84, 61, 85, 86, 76, 73, 57, 220, 163, 160, 189, 7, 137]], ["Tokyo Nine", [257, 294, 266, 118, 115, 109, 103, 114, 98, 111, 91, 101, 198, 49, 128, 225, 39, 2]], ["Montreal Ice", [261, 271, 297, 120, 121, 123, 122, 134, 135, 136, 138, 141, 131, 129, 36, 71, 54, 164]], ["Portland Links", [240, 265, 271, 62, 18, 122, 78, 59, 107, 215, 106, 225, 183, 174, 70, 67, 92, 167]], ["Naples Wave", [245, 271, 297, 62, 61, 94, 76, 64, 8, 79, 134, 208, 109, 44, 235, 119, 117, 85]], ["Amsterdam Flow", [257, 265, 271, 142, 62, 8, 83, 64, 15, 0, 93, 228, 178, 212, 152, 146, 189, 211]], ["Barcelona Pulse", [260, 294, 271, 15, 61, 18, 137, 78, 76, 3, 129, 56, 174, 204, 128, 46, 66, 211]], ["Bay Area Bridge", [240, 294, 297, 24, 122, 63, 62, 18, 78, 106, 129, 37, 38, 5, 171, 209, 72, 141]], ["Houston Force", [250, 279, 281, 96, 177, 60, 215, 167, 6, 31, 58, 221, 43, 104, 66, 122, 19, 23]], ["Cape Town Pride", [251, 269, 265, 60, 177, 96, 10, 36, 215, 196, 206, 45, 38, 82, 160, 201, 17, 101]], ["Munich Titan", [256, 265, 281, 60, 177, 96, 233, 36, 220, 176, 33, 98, 80, 222, 53, 202, 166, 208]], ["Atlanta Empire", [250, 265, 269, 60, 90, 28, 224, 78, 218, 51, 232, 124, 210, 43, 212, 94, 229, 74]], ["New York Kings", [251, 265, 279, 29, 28, 22, 36, 78, 3, 209, 38, 123, 71, 62, 201, 202, 9, 47]]]],tiers37=['Rookie','Club','Pro','Elite','Legend']
 const palette37=['#76e6d3','#91c3ff','#ffa773','#f8cf74','#d5afff','#fa9fa9','#9de3b8','#89daf3','#f4abda','#edd9a0']
@@ -4769,7 +4779,7 @@ function break10(toolbar,field,s,o){
  A.innerHTML='<div id=broadcast class="studio8 break10">'+toolbar+'<section class=swap10><small>Halftime · Bench only</small><h2>'+(limit?'Swap up to '+limit+' '+(limit===1?'card':'cards'):'Ready for round 5')+'</h2><p>'+line+'</p><p>Your field stays in place. Face-up cards stay on your bench. Rest is cleared. Swaps never use substitutions.</p></section><div class=decision10><div role=status><b>'+n+' / '+limit+' selected</b> · '+(limit?status:'No swaps available')+'</div>'+btn(n?'Swap '+n+' & start Round 5':'Keep all & start Round 5','secondHalf()','hot')+'</div>'+hand8(s,o)+'<details><summary>Review the field</summary>'+field+'</details></div>'
 }
 
-function rules(){A.innerHTML='<article><small>Rulebook · C10 · Playtest</small><h1>Win on cumulative points</h1>'+(match?'':btn('Guided match','introduce7()','hot'))+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
+function rules(){A.innerHTML='<article><small>Rulebook · C11</small><h1>Win on cumulative points</h1>'+(match?'':btn('Guided match','introduce7()','hot'))+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
 ['Set your roster','Choose 18 unique cards. Start with five and hold up to seven. Include a 1-energy athlete to guarantee an affordable opening option. The blue number is energy cost and gold is Power. Create decks in My decks. Choose Use this deck to keep it selected. Sort by energy, power, sport or name. Coaches occupy a separate slot. Plays resolve once.'],
 ['Deck report','Visit the Locker room and tap Deck report for Energy costs, chemistry, strategy, and suggested cards. Tap a bar to see cards at that cost. '],
 ['Reveal priority','Higher cumulative score reveals first. On ties, a random starting player gets odd rounds and the other gets even rounds. Look for the diamond on the scoreboard. Locking early does not change priority. All queued actions for one team resolve in order before the other team acts. Field scoring follows. A defensive Play can only target a new rival after that athlete enters.'],
@@ -5141,7 +5151,8 @@ function icon8(i){
 
 function face8(x){return portrait(x.i,true)||(x.k===10?icon8(x.i):'<i>'+x.n.split(' ').map(w=>w[0]).slice(0,2).join('')+'</i>')}
 function link8(x,ids){return partner(x)!=null&&ids.includes(partner(x))?'<span class=link8>∞ +1</span>':''}
-function status421(x,a,ids,can=false){let mate=partner(x);return (mate!=null&&(ids.includes(mate)||a.h.some(y=>y.i===mate))?' chem421':'')+(can?' ready421':'')+(x.kind==='Ongoing'&&!x.silenced14&&ids.includes(x.i)?' ongoing421':'')}
+function prIdsC11(s){return s.f.map((v,k)=>plan.find(([i,p,a])=>D[i].k<9&&!a&&p===k)?.[0]??v?.i).filter(Number.isInteger)}
+function status421(x,a,ids,can=false){let mate=partner(x);return (mate==null?'':ids.includes(x.i)&&ids.includes(mate)?' chem421':a===M.s[0]&&!M.done&&!M.half&&((ids.includes(x.i)&&a.h.some(y=>y.i===mate)&&!plan.some(z=>z[0]===mate&&!z[2]))||(!ids.includes(x.i)&&ids.includes(mate)))?' pulseC11':'')+(can?' ready421':'')+(x.kind==='Ongoing'&&!x.silenced14&&ids.includes(x.i)?' ongoing421':'')}
 function lane8(j,pr){
  let a=M.s[j],b=M.s[1-j],end=M.done||M.half,h=M.history[0],rows=end?h.ledger[j]:j?all(pr.b).map(x=>explain(pr.b,pr.a,x)):pr.rows;
  let ids=a.f.map((v,k)=>!j?plan.find(([i,p,act])=>D[i].k<9&&!act&&p===k)?.[0]??v?.i:v?.i).filter(Number.isInteger);
@@ -5175,7 +5186,7 @@ function hand8(s,o){
  let label=rest5(x)?'Resting':x.up?'Face up':x.k===9?'Coach · own slot':x.k===10?'Play · no slot':mate!=null&&all(s).some(y=>y.i===mate)?'+1 link':groups[x.k];
  if(!half&&mate!=null&&!rest5(x)&&!x.up)label=all(s).some(y=>y.i===mate)?'∞ +1 with '+chip8(D[mate]):(room22?.draft10?false:P.deck.includes(mate))?'∞ '+chip8(D[mate]):groups[x.k]
  if(half)label=x.up?'Face up · stays':pick?'✓ Undo swap':locked?'Keep':'Swap'
- return '<button data-card="'+x.i+'" '+(half?'aria-pressed="'+pick+'" '+(locked?'disabled ':''):'')+peek8(x,'')+' onclick="'+(half?x.up?'void(0)':'mark('+x.i+')':'tap12('+x.i+')')+'" class="bench8 '+(pick?'chosen8':'')+(locked?' dim8':'')+'" style="'+style13(x,P.wear[x.i]||0)+'"><span class=art8>'+(x.k===10?icon8(x.i):portrait(x.i,true,P.wear[x.i]))+edition13(x.i)+'<em>'+cost+'</em><strong>'+(x.k===9?'C':x.k===10?'P':x.p)+'</strong></span><b>'+x.n+'</b><small>'+label+'</small><span class=desc8>'+(x.k<9?'<b>'+x.sig+'</b> · '+x.kind+' · '+x.body:rulesText(x))+'</span></button>'
+ return '<button data-card="'+x.i+'" '+(half?'aria-pressed="'+pick+'" '+(locked?'disabled ':''):'')+peek8(x,'')+' onclick="'+(half?x.up?'void(0)':'mark('+x.i+')':'tap12('+x.i+')')+'" class="bench8 '+(!half?status421(x,s,prIdsC11(s))+" ":"")+(pick?'chosen8':'')+(locked?' dim8':'')+'" style="'+style13(x,P.wear[x.i]||0)+'"><span class=art8>'+(x.k===10?icon8(x.i):portrait(x.i,true,P.wear[x.i]))+edition13(x.i)+'<em>'+cost+'</em><strong>'+(x.k===9?'C':x.k===10?'P':x.p)+'</strong></span><b>'+x.n+'</b><small>'+label+'</small><span class=desc8>'+(x.k<9?'<b>'+x.sig+'</b> · '+x.kind+' · '+x.body:rulesText(x))+'</span></button>'
  }).join('')+'</div>'
 }
 // Presentation uses only resolved, public match data. No network or save state.
@@ -5611,7 +5622,7 @@ function playRound(h){clearC9();
  window.scrollTo(0,0);renderBeat()
 }
 let fxFrame13,fxState13=null
-function clear13(){
+let holdC11=0;function clear13(){clearTimeout(holdC11);
  reset35()
  if(typeof window==='undefined')return
  cancelAnimationFrame(fxFrame13)
@@ -5635,7 +5646,7 @@ function fx13(h,e,marks,nums,end){
 
  baseDuration=(end?(M.done?3400:1900):finale?2590:treble?2700:arena?block?2120:1940:tie34?1480:chem?1680:block?1920:edits.length?1530:e?x?.c===8&&/^(Debut|Sub for)/.test(e.tag)?1380:e.notes.length||direct?1190:895:batch?590:assists.length||denials.length?1620:big?1550:x&&m.why!==('Base '+m.p)?1010:590)*(P.speed===1?.65:1),
  routine422=!e&&!end&&m&&m.p>=0&&m.p<7&&/^Base -?\d+$/.test(m.why), major422=finale||treble||arena||tie34||chem||block||big||edits.length||assists.length||denials.length||Math.abs(m?.p||0)>=7,
- duration0=routine422?800:end?baseDuration:(marks.some(v=>v?.p)?Math.max(baseDuration*1.35,P.speed===1?1850:2850):Math.max(baseDuration*1.25,P.speed===1?1100:1750))*(major422?1:.82),
+ duration0=routine422?(P.speed===1?800:1080):end?baseDuration:(marks.some(v=>v?.p)?Math.max(baseDuration*1.35,P.speed===1?1850:2850):Math.max(baseDuration*1.25,P.speed===1?1100:1750))*(major422?1:.82),
  duration=e&&/^(Debut|Sub for)/.test(e.tag)?Math.max(1150,duration0):!e&&!end&&m&&m.p>=0&&m.p<5?Math.max(800,duration0):duration0
  if(!A.querySelector('.replay18')?.classList)return duration
  const root=A.querySelector('.replay18'),motion=P.motion13!==false&&!pb.paused&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches,
@@ -5731,7 +5742,7 @@ function fx13(h,e,marks,nums,end){
  bar.textContent=chip8(x)+(active?'  ·  '+x.sig:'')+'  '+signed(m.p)
  let why=m.why.replace('scoring blocked','Blocked').replace('Chemistry with','with').replace('this round','round').replace('temporary penalty','penalty')
  for(let a of h.slots.flat())if(a!=null)why=why.replace(D[a].n,chip8(D[a]))
- if(denials.length)why='Defense · '+denials.map(a=>chip8(D[a])).join(' + ')+' · '+why
+ if(denials.length)why='Defense · '+why.split(' · ').filter(t=>t.startsWith('-')).join(' · ')
  sub(why)
  }
  const fit=()=>{
@@ -5751,7 +5762,7 @@ function fx13(h,e,marks,nums,end){
  const original=bar.innerHTML
  announce35=()=>{bar.innerHTML=original}
  bar.textContent=chip8(x)+' · '+(denials.length?'Defended by '+denials.map(a=>chip8(D[a])).join(' + '):x.sig&&m.why.includes(x.sig)?x.sig:'Scoring')
- sub(m.why)
+ sub(denials.length?'Final contribution · '+signed(m.p):m.why)
  fit()
  }
  const answer28=finale&&pb.steps.slice(0,idx).some(s=>s.marks[1-j]?.id===27&&s.marks[1-j].why.includes(D[27].sig))
@@ -5811,7 +5822,10 @@ function fx13(h,e,marks,nums,end){
  if(score&&m.why.includes('Chemistry with'))for(const k of h.slots[j])if(k!=null&&m.why.includes('Chemistry with '+D[k].n))pulse8(cell(j,k),gold)
  if(direct)pulse8(root.querySelector('.scorestrip .team'+j),gold,duration*.36)
 
- if(routine422){points40(root,marks,duration-50);land();return duration}
+ if(routine422){
+ holdC11=setTimeout(()=>{if(pb!==playback||pb.i!==idx)return;points40(root,marks,duration*.58);holdC11=setTimeout(land,duration*.40)},duration*.2)
+ return duration
+ }
 
  if(score&&h.coaches[j]&&m.why.includes(h.coaches[j]))$('coach'+j)?.classList.add('feed29')
  if(rows.length)setScore(prev)
@@ -6022,8 +6036,8 @@ function fx13(h,e,marks,nums,end){
  const t=clamp((now-start)/duration),u=clamp((t-delay)/(impact-delay)),post=clamp((t-impact)*5)
  contactStep35(t);g.clearRect(0,0,w,H)
  if(w!==innerWidth||H!==innerHeight){land();clear13();return}
- if(hasPoints411&&t>=Math.min(impact,Math.max(.12,1-1550/duration))&&!shown411){shown411=true;if(score)tally(j,id,m.p);points40(root,marks)}
- if(t>=(hasPoints411?Math.min(.98,impact+1450/duration):impact))land()
+ if(hasPoints411&&t>=impact&&!shown411){shown411=true;if(score)tally(j,id,m.p);points40(root,marks,Math.min(980,(1-impact)*duration*.95))}
+ if(t>=(hasPoints411?impact+(1-impact)*.54:impact))land()
  if(star35&&t>=impact&&t<impact+.21&&from){
  const q=clamp((t-impact)/.205),r=R*(1.1+8*(1-(1-q)**2))
  local(from,()=>{
@@ -6209,7 +6223,7 @@ function renderBeat(){
  c.innerHTML=join(marks.map((x,j)=>{
  if(!x)return '';
  if(x.batch)for(let row of x.batch)$('cell'+j+'x'+h.slots[j].indexOf(row.id))?.classList.add('lit')
- if(h.coaches[j]&&x.why.includes(h.coaches[j]))$('coach'+j)?.classList.add('reveal')
+ 
  
  let k=h.slots[j].indexOf(x.id);
  if(k>=0)$('cell'+j+'x'+k).classList.add('lit');
@@ -6225,6 +6239,7 @@ function renderBeat(){
  if(!end&&!e)ticker35(playback,i)
  A.querySelectorAll('.court16 .name').forEach(n=>{if((n.querySelector('.last13')?.textContent||'').length>=9)n.classList.add('long35')})
  let span=fx13(h,e,marks,nums,end)
+ if(!end&&P.speed!==1)span+=e||marks.some(x=>x&&(!/^Base -?\d+$/.test(x.why)||x.p>=7))?400:100
  const gain=e?.gain6
  if(gain){
  const bar=$('turn18');bar.textContent=(D[e.id].k===10?D[e.id].n:chip8(D[e.id]))+' · ⚡ +'+gain+' Energy'
@@ -6251,7 +6266,7 @@ function menuDeck17(){
 }
 function bench17(s){
  let cards=s.h.filter(x=>!plan.some(q=>q[0]===x.i))
- return '<section class=rack17><div class=rackhead17><button onclick="expand17()">Bench · '+cards.length+'</button><span>'+(selected>=0?chip8(D[selected])+' selected':cards.length?'Drag to play · Tap for details':'All cards queued')+'</span>'+(selected>=0?btn('Cancel','choose(-1)','tiny'):btn('Expand','expand17()','tiny'))+'</div><div class=fan17 style="--fan:'+Math.max(1,cards.length)+'">'+cards.map(x=>tile(x.i,'enlarge12('+x.i+')',(selected===x.i?'sel17 ':'')+(rest5(x)||price(x,...M.s)>left()?'low17':'')+status421(x,s,s.f.filter(Boolean).map(y=>y.i)),undefined,rest5(x)?'REST':x.k===10?'PLAY':x.k===9?'COACH':x.up?'SHOWN':'').replace('<button ','<button data-card="'+x.i+'" ')).join('')+'</div></section>'
+ return '<section class=rack17><div class=rackhead17><button onclick="expand17()">Bench · '+cards.length+'</button><span>'+(selected>=0?chip8(D[selected])+' selected':cards.length?'Drag to play · Tap for details':'All cards queued')+'</span>'+(selected>=0?btn('Cancel','choose(-1)','tiny'):btn('Expand','expand17()','tiny'))+'</div><div class=fan17 style="--fan:'+Math.max(1,cards.length)+'">'+cards.map(x=>tile(x.i,'enlarge12('+x.i+')',(selected===x.i?'sel17 ':'')+(rest5(x)||price(x,...M.s)>left()?'low17':'')+status421(x,s,prIdsC11(s)),undefined,rest5(x)?'REST':x.k===10?'PLAY':x.k===9?'COACH':x.up?'SHOWN':'').replace('<button ','<button data-card="'+x.i+'" ')).join('')+'</div></section>'
 }
 function expand17(){unfold6()}
 function enlarge12(i){
@@ -6981,7 +6996,7 @@ function locked23(){
  let pitch='<div class="field pitch8 '+['wood','ice','grass','ring'][P.arena]+'">'+side(1)+'<div class=mid42>'+scorestrip([s.score,o.score],label,h?.scores)+line+'</div>'+side(0)+'</div>'
  let head='<div class="mobiletop17"><div class=mbar17>'+btn('Options','options23()','tiny',sending22)+react10()+(half?'<span>Private swap</span>':priority31())+btn('Recap','review(0)','tiny',!h)+'</div></div>'
  let info='<div class="control17 sealed23"><b>'+(half?'Swap': 'Your picks')+'</b><span>'+(names.join(' · ')||(half?'Keep bench':'Pass'))+'</span></div>'
- let bench='<section class=rack17><div class=rackhead17><b>Bench</b><span>Tap a card to inspect</span></div><div class=fan17 style="--fan:'+s.h.length+'">'+s.h.map(x=>tile(x.i,'read23('+x.i+')',(names.includes(x.n)?'sel17':'')+status421(x,s,s.f.filter(Boolean).map(y=>y.i)))).join('')+'</div></section>'
+ let bench='<section class=rack17><div class=rackhead17><b>Bench</b><span>Tap a card to inspect</span></div><div class=fan17 style="--fan:'+s.h.length+'">'+s.h.map(x=>tile(x.i,'read23('+x.i+')',(names.includes(x.n)?'sel17':'')+status421(x,s,prIdsC11(s)))).join('')+'</div></section>'
  A.innerHTML='<div id=broadcast class="studio8 locked23">'+head+pitch+info+bench+'</div>';if(!half)mark31()
 }
 function options23(){
@@ -7098,9 +7113,9 @@ async function send22(op){
  }
 }
 function final22(){
- if(room22.draft10)return '<section class="hall22 end22" id=broadcast><small>Draft Room</small>'+result7(true)+btn('Continue draft','nextRun10()','hot')+btn('Box score','show(box())')+'</section>'
+ if(room22.draft10)return '<section class="hall22 end22" id=broadcast>'+result7(true)+'<div class=row>'+btn('Continue draft','nextRun10()','hot')+btn('Box score','show(box())')+'</div>'+'</section>'
  let a=room22
- return '<section class="hall22 end22" id=broadcast><small>Final · Game '+a.gameNo+'</small>'+result7(true)+'<p>'+escapeName(a.names[0])+' &nbsp; '+a.wins.join(' – ')+' &nbsp; '+escapeName(a.names[1])+' · Series</p><p class=notice20 id=reward221 role=status>'+rewardText221(a)+'</p><div class=row>'+btn('Rematch','send22(\'rematch\')','hot')+btn('Clubhouse','leave22()')+'</div><p>Both players must accept. Same decks, fresh draw.</p>'+(M.earned31?'<section class=road181><b>+'+M.earned31+' Collector XP · Level '+level31()+'</b>'+progress12(roadValue19()%50,50)+(ready31()?btn('View rewards','leave22();milestones181()','tiny'):'')+'</section>':'')+post32()+result26()+(M.history.length?'<details><summary>Scoring by round</summary>'+M.history.map(h=>'<h3>Round '+h.r+'</h3>'+totals(h)).join('')+'</details>'+box():'')+'</section>'
+ return '<section class="hall22 end22" id=broadcast>'+result7(true)+'<p>'+escapeName(a.names[0])+' &nbsp; '+a.wins.join(' – ')+' &nbsp; '+escapeName(a.names[1])+' · Series</p><p class=notice20 id=reward221 role=status>'+rewardText221(a)+'</p><div class=row>'+btn('Rematch','send22(\'rematch\')','hot')+btn('Clubhouse','leave22()')+'</div><p>Both players must accept. Same decks, fresh draw.</p>'+(M.earned31?'<section class=road181><b>+'+M.earned31+' Collector XP · Level '+level31()+'</b>'+progress12(roadValue19()%50,50)+(ready31()?btn('View rewards','leave22();milestones181()','tiny'):'')+'</section>':'')+post32()+(M.history.length?'<details><summary>Scoring by round</summary>'+result26()+M.history.map(h=>'<h3>Round '+h.r+'</h3>'+totals(h)).join('')+'</details>'+box():'')+'</section>'
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active22()&&view===4)schedule22(150)})
 
@@ -7904,5 +7919,45 @@ body:has(#app .end22,#app .end7){overflow-y:auto!important}
 #draft10:has(.offers10)>p:has(+.curve10){grid-row:1/3;margin-right:30px}
 #draft10:has(.offers10)>.tiny{grid-row:7}
 #draft10:has(.offers10) .offers10>div{width:min(14vw,29dvh)}
+}
+#app #broadcast .finishC11{display:block;text-align:center;padding:clamp(16px,3dvh,32px) 12px 14px;color:#f8f6eb;background:radial-gradient(ellipse at 50% 0%,#63809133,transparent 70%),linear-gradient(#070a0e44,#080b11ed),var(--stands28) center/cover;border-radius:14px 14px 0 0;border-bottom:1px solid #ffe8a635}
+#app #broadcast .finishC11.wonC11{background-image:radial-gradient(ellipse at 50% -10%,#ffcb614d,transparent 63%),linear-gradient(#070a0e66,#080b11ef),var(--stands28)}
+#app #broadcast .finishC11 small{text-transform:uppercase;letter-spacing:.16em;font:800 11px system-ui;color:#ffdb91}
+#app #broadcast .finishC11 h1{font:italic 1000 clamp(35px,7dvh,74px)/1.1 system-ui;letter-spacing:-.055em;text-transform:uppercase;color:#fff;margin:4px 0 12px;text-shadow:0 4px 18px #000}
+#app #broadcast .wonC11 h1{color:#ffe2a0}
+.scoreC11{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;font:800 12px system-ui;text-transform:uppercase;letter-spacing:.13em}
+#app #broadcast .scoreC11 strong{display:block;color:#fff;font:900 clamp(32px,6dvh,62px)/1.12 system-ui;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
+.scoreC11>div:first-child{color:#94f7da}
+.scoreC11>div:last-child{color:#ffafa2}
+#app #broadcast .finishC11 p{font-size:14px;color:#d8e2eb;margin:7px auto}
+.mvpC11{max-width:460px;margin:16px auto 6px;padding:16px 0 4px;border-top:1px solid #ffdb912e;display:grid;grid-template-columns:min(32vw,19dvh,148px) 1fr;gap:clamp(12px,4vw,28px);align-items:center;text-align:left}
+#app #broadcast .mvpC11 button.card{width:100%!important;max-width:none!important;height:auto!important;aspect-ratio:3/5!important;margin:0!important;box-shadow:0 8px 24px #0009;transform:rotate(-3deg)}
+#app #broadcast .mvpC11 h2{font:850 clamp(19px,5.6vw,30px)/1.1 system-ui;letter-spacing:-.04em;margin:6px 0 14px;color:white}
+.statsC11{display:flex;gap:10px;flex-wrap:wrap;font-size:11px;color:#ccd5e3}
+.statsC11 b{display:block;font:800 23px system-ui;color:#fff}
+.progressC11{margin-top:14px;font-size:14px}
+.progressC11 .track10{margin:8px auto;gap:5px}
+.progressC11 i{font-style:normal}
+html body #app #broadcast:is(.end22,.end7){background:#0b1119!important;min-height:0!important;max-width:650px;padding:calc(5px + env(safe-area-inset-top)) 8px calc(44px + env(safe-area-inset-bottom))!important}
+#app #broadcast.end7 .final7{display:block!important;padding:0!important}
+#app #broadcast:is(.end7,.end22) .row{justify-content:center;margin:10px 0}
+#app #broadcast:is(.end7,.end22) .row .hot{border-radius:32px;min-height:49px;min-width:min(80%,290px);font-size:17px}
+#app #broadcast.end22>p{text-align:center}
+#app .studio8 .card.pulseC11{outline:2px solid #eacc7b!important;outline-offset:-2px!important;animation:pulseC11 2.7s ease-in-out infinite!important}
+@keyframes pulseC11{0%,100%{outline-color:#efc57066}50%{outline-color:#ffe092}}
+html body #app .studio8 .fan17 .card.low17.pulseC11{filter:none!important;opacity:1!important}
+html body #app .studio8 .fan17 .card.low17.pulseC11>*{filter:grayscale(1) brightness(.64)}
+@media(prefers-reduced-motion:reduce){#app .studio8 .card.pulseC11{animation:none!important;outline-style:dashed!important}}
+@media(orientation:portrait){
+#app .studio8 .rack17 .fan17{width:calc(100% - 18px)!important;margin-inline:auto!important}
+#app .studio8 .rack17 .fan17 .card{width:min(21vw,47cqh,calc(98cqw / var(--n6) + 2px))!important}
+}
+#app .studio8:not(.break10) .mobiletop17 .mbar17{transform:none!important;filter:none!important;backdrop-filter:none!important;min-height:29px;overflow:visible!important;padding:0 4px!important}
+#app .studio8:not(.break10){padding-inline:max(5px,env(safe-area-inset-left)) max(5px,env(safe-area-inset-right))!important}
+#app .replay18 .livecell.focus21{outline:2px solid #ffdb89;outline-offset:-2px}
+#app .replay18 .livecell.deny26{outline:2px solid #fa9682;outline-offset:-2px}
+#app .studio8:not(.break10,.replay18){margin-top:env(safe-area-inset-top,0px)!important}
+@media (orientation:portrait) and (max-height:690px){
+#app .studio8 .rack17 .fan17 .card{translate:0 calc(var(--sink6,0px) - 5px)!important}
 }
 </style></html>
