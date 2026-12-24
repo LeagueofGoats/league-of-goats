@@ -2520,7 +2520,7 @@ function report(g,plans){
 }
 return {VERSION,C,fresh,report,project,validate,resolve,finish,decide,text,row,begin}
 })();
-for(let c of R5.C){
+const language7=["Gain +3 Power in slot 1 or 6.", "Your weakest other teammate gains +1 permanent Power.", "The rival opposite loses 2 Power if their printed Power is higher.", "Gain +6 Power in Round 8.", "Gain +1 permanent Power after losing a round, up to +3.", "Gain +1 Power per sport among your teammates, up to +3.", "Gain +3 Power in Rounds 7 and 8.", "Sub in to score 2 points and let the outgoing athlete return next round.", "This athlete and the weaker neighbor ignore Power penalties.", "Draw 1 card and gain 1 Energy next round.", "Draw a Play.", "Your first 3 other Base athletes by slot gain +1 Power.", "Score 1 point. Your strongest rival loses 3 Power this round.", "Your strongest rival scores no points this round.", "Gain +2 Power in slot 1 or 6, or +3 Power if unopposed there.", "Neighbors gain +2 Power.", "Other athletes costing 1 or 2 Energy gain +1 Power.", "Rivals with 6 or more printed Power lose 2 Power.", "Scores its Power without an extra ability.", "Your strongest rival loses 5 Power this round. Draw 1 card.", "Double your weakest other teammate’s current Power this round, up to +6 Power.", "Score 2 points per Play you resolve, up to 4 points per round.", "Gain +4 Power in Rounds 7 and 8.", "Teammates in slots 1 and 6 gain +1 permanent Power.", "Scores its Power without an extra ability.", "Gain +1 permanent Power per rival with lower printed Power, up to +4.", "All other fielded teammates gain +1 permanent Power.", "In Round 8, gain bonus Power equal to this card’s printed Power.", "The rival opposite loses 2 Power.", "Score 8 points.", "From Round 5 onward, gain +5 Power if you start the round behind.", "Your strongest teammate gains +4 Power this round.", "Draw a Coach, or a Play if you already have a Coach.", "Gain +3 Power with 2 or fewer cards in hand.", "Score 2 points per empty rival slot, up to 8 points.", "Gain +3 Power if unopposed.", "Gain 2 Energy next round.", "Gain +3 Power opposite an athlete costing at least 4 Energy.", "Score 2 points. Sub in to also gain 1 Energy next round.", "Gain +4 Power if the rival field is full.", "Scores its Power without an extra ability.", "Other teammates costing 2 Energy or less gain +2 Power this round.", "Counts as football and baseball. Gain +3 Power with 3 or more sports on your field.", "Gain +1 Power per consecutive round completed on the field, up to +3.", "Gain +3 Power opposite a rival with higher printed Power.", "Score 4 points if you start the round ahead, otherwise 1 point.", "Score 6 points with a full field, otherwise 2 points.", "Score 3 points if you start the round ahead, otherwise 1 point.", "Score 2 points per other teammate costing at least 5 Energy, up to 6 points.", "Gain +2 Power if you resolve a Play this round.", "Your strongest rival loses 2 Power.", "Counts as football and baseball. Your strongest rival loses 2 Power this round. Score 1 point.", "Gain +3 Power with an active Coach.", "Your strongest rival loses 5 Power this round.", "Rivals entering this round lose 1 Power for the round.", "Gain +3 Power if your rival resolves a Play this round.", "Your strongest rival loses 3 Power this round. Draw a Play.", "Score 4 points if substituted in.", "Score 4 points in Round 8.", "Your left neighbor gains +2 Power, or +3 Power if Base.", "Your 2 weakest other teammates gain +5 Power this round.", "Score 7 points with no neighbors, otherwise 2 points.", "Neighbors gain +3 Power.", "Score 3 points per neighbor.", "Your right neighbor gains +3 Power.", "Scores its Power without an extra ability.", "Neighbors gain +1 permanent Power.", "The rival opposite loses 5 Power this round.", "Gain +4 Power in Round 8.", "Gain +2 Power in slot 1 or 6.", "Every third consecutive scoring round, gain twice this card’s printed Power as a bonus.", "Neighbors gain +1 Power.", "Score 1 point per empty rival slot. Draw 1 card if at least 4 are empty.", "Scores its Power without an extra ability.", "Gain +4 Power if unopposed, otherwise +2 Power.", "Gain +2 Power in slot 1 or 2.", "Neighbors gain +2 permanent Power.", "Draw an athlete costing up to 2 Energy. Your left neighbor gains +2 Power this round.", "Gain +2 Power beside an athlete costing at least 4 Energy.", "Gain +1 Power if you start the round behind.", "The rival opposite loses 2 Power.", "Gain +5 Power in Round 8.", "The rival opposite loses 3 Power if their printed Power is higher.", "Your weaker neighbor gains +2 Power. Both of you ignore Power penalties.", "The rival opposite loses 4 Power this round.", "Block the next rival ability that scores direct points this round.", "Your team ignores Power penalties this round. Score 2 points.", "Your 2 weakest other teammates gain +1 Power this round.", "Score 3 points if you start the round behind, otherwise 1 point.", "Gain +3 Power beside a teammate from another sport.", "Score 8 points.", "Scores its Power without an extra ability.", "Your strongest rival loses 3 Power this round. Your weakest other teammate gains +3 Power this round.", "Score 1 point. Your strongest rival loses 1 Power this round.", "Gain +3 Power with exactly 1 neighbor.", "Gain +1 Power per consecutive round completed on the field, up to +3.", "Gain +4 Power if no rival has higher printed Power.", "Score 5 points if you start the round ahead, otherwise 1 point.", "Gain +3 Power in Rounds 7 and 8.", "Score 1 point per other fielded teammate.", "Draw 2 cards.", "Draw 1 card and gain 1 Energy next round.", "In Rounds 7 and 8, gain +5 Power if you start the round behind.", "Scores its Power without an extra ability.", "Gain +1 Power per consecutive round completed on the field, up to +3. Ignore the first Power penalty each round.", "Score 5 points.", "Draw 2 Plays.", "Gain +3 Power with 2 neighbors.", "Score 5 points if you start the round behind, otherwise 1 point.", "Gain +2 Power if another teammate’s ability scores direct points this round.", "Gain +3 Power if another teammate’s ability scores at least 4 direct points this round.", "Your strongest rival loses 6 Power this round.", "All rivals lose 2 Power this round.", "Your strongest rival loses half their current Power this round, rounded up to a maximum loss of 6 Power.", "All rivals lose 1 Power this round.", "In Rounds 7 and 8, your strongest rival loses 2 Power.", "The rival opposite loses 4 Power this round.", "Rivals in slots 1 and 6 each lose 3 Power this round.", "Draw an athlete costing up to 2 Energy.", "Score 4 points. Your strongest rival loses 4 Power this round.", "With 2 neighbors, both gain +3 Power.", "Gain +4 Power if your rival fields more athletes.", "Your right neighbor gains +4 Power.", "Gain +4 Power in slot 1 or 6.", "Score 5 points if unopposed, otherwise 2 points.", "Scores its Power without an extra ability.", "Score 4 points if you start the round behind, otherwise 1 point.", "Scores its Power without an extra ability.", "Your strongest rival loses 5 Power this round.", "Score 2 points.", "Gain +3 Power beside an athlete costing at least 4 Energy.", "Score 2 points per other teammate entering this round, up to 6 points.", "Score 1 point. Your strongest rival loses 4 Power this round.", "Gain +2 Power with an active Coach.", "Draw an athlete costing at least 4 Energy.", "Gain +2 Power per neighbor.", "The rival opposite loses 3 Power this round.", "Neighbors gain +1 permanent Power.", "Scores its Power without an extra ability.", "Score 7 points in slot 1 or 6, otherwise 3 points.", "Your first 4 other hockey athletes by slot gain +1 Power.", "Your strongest rival loses 3 Power this round.", "The rival opposite loses 2 Power and their neighbors lose 1 Power.", "Gain +5 Power this round if substituted in.", "Rivals with at least 6 printed Power lose 1 Power.", "Your strongest rival scores no points this round if projected to score 8 or fewer.", "Your team ignores Power penalties this round. Score 1 point.", "Score 2 points per teammate with a Power penalty, up to 8 points.", "Your 2 strongest rivals each lose 4 Power this round.", "The rival opposite scores no points this round if their printed Power is 5 or less.", "Ignore Power penalties. Gain +2 Power if you start the round behind.", "The rival opposite loses 4 Power this round. Score 2 points if opposed.", "Cut your strongest rival’s projected score by up to 10 points this round.", "Score 2 points per rival athlete, up to 8 points.", "The rival opposite loses 7 Power this round.", "Scores its Power without an extra ability.", "Score 1 point per rival athlete, up to 4 points.", "Gain +3 Power if you start the round behind.", "Gain +3 Power if your rival resolves a Play this round.", "Score 3 points. Draw 1 card if you start the round ahead.", "Your strongest rival loses 4 Power this round.", "The rival opposite loses 3 Power if their printed Power is no higher than yours.", "The rival opposite loses 4 Power if their printed Power is higher than yours.", "Your strongest rival loses 4 Power this round. Score 1 point.", "The rival opposite loses 2 Power this round. Gain 1 Energy next round.", "The rival opposite scores no points this round if their printed Power is 4 or less.", "The rival opposite loses 8 Power this round.", "The rival opposite loses 2 Power this round if their printed Power is higher.", "Other teammates gain +1 Power this round. Score 2 points.", "Your strongest rival loses 8 Power this round.", "The rival opposite scores no points this round.", "Your team ignores Power penalties this round. Draw 1 card.", "In Rounds 7 and 8, gain +5 Power if you start the round behind.", "Your strongest rival loses 4 Power this round, or 6 Power if you start behind.", "Score 6 points if your rival substitutes this round, otherwise 3 points.", "The rival opposite loses 7 Power this round.", "Score 5 points with a full field, otherwise 2 points.", "Scores its Power without an extra ability.", "Gain +3 Power if any rival has at least 7 printed Power.", "Gain +2 Power while affected by a Power penalty.", "Gain +5 Power in Rounds 7 and 8.", "Scores its Power without an extra ability.", "Your first 3 other athletes by slot costing up to 1 Energy gain +1 Power.", "Your weakest teammate gains +6 Power this round.", "Score 3 points with no neighbors.", "Gain +3 Power if you start the round ahead.", "Scores its Power without an extra ability.", "Score 3 points if either adjacent slot is empty. Draw 1 card.", "Score 3 points if first to enter for your team this round. Otherwise, draw 1 card.", "Gain +1 Power per consecutive round completed on the field, up to +4.", "Gain +3 Power if a rival ability reduces a teammate’s Power this round.", "Score 4 points plus 1 point per point behind at round start, up to 8 points total.", "Score 5 points with another tennis teammate, otherwise 2 points.", "Your strongest rival loses 4 Power this round if your rival resolves a Play, otherwise 2 Power.", "Score 5 points if unopposed, otherwise 2 points.", "Score 2 points if you start the round ahead, otherwise 1 point.", "Your weakest teammate gains +4 Power this round.", "Score 3 points.", "Score 4 points if your rival resolves a Play this round. Otherwise, draw a Play.", "Gain +1 Power per sport among your teammates, up to +4.", "Gain +6 Power this round if substituted in.", "Gain +4 Power in Rounds 7 and 8.", "Gain +3 Power in your first occupied slot.", "Gain +3 Power in odd rounds.", "Gain +3 Power with at least 4 cards in hand.", "Rivals in slots 1 and 6 each lose 2 Power this round.", "Gain +2 Power if your left neighbor has higher printed Power.", "Gain +3 Power if both neighbors play a different sport from you.", "Gain 1 Energy next round if another teammate enters this round.", "Gain 3 Energy next round.", "Gain +6 Power every third consecutive scoring round.", "Gain +2 Power in Round 7 and +5 Power in Round 8.", "If substituted in, score 4 points and gain +2 Power this round.", "Scores its Power without an extra ability.", "Gain +4 Power this round in slot 1 or 6, otherwise +1 Power this round.", "Draw a Play. Score 1 point if substituted in.", "Score 2 points beside a Racing & Extreme athlete, otherwise 1 point.", "Gain +3 Power every third consecutive scoring round.", "Score 3 points opposite a rival with at least 5 printed Power.", "Score 2 points per empty adjacent slot.", "Score 2 points.", "Gain +3 Power beside an Athletics teammate.", "Scores its Power without an extra ability.", "Score 2 points. Gain 1 Energy next round if you start behind.", "Gain +4 Power this round if substituted in.", "Gain +2 Power in even rounds.", "Gain +1 Power per consecutive round completed on the field, up to +5. Ignore Power penalties once the bonus reaches +3.", "Gain +4 Power after 3 consecutive rounds on the field.", "Gain +2 Power in slot 2 or 5.", "Gain +7 Power in Round 7.", "Score 8 points with 2 neighbors, otherwise 4 points.", "Gain +6 Power with 2 neighbors.", "Gain +4 Power in Round 8.", "Score 1 point per other teammate entering this round, up to 3 points.", "Scores its Power without an extra ability.", "The rival opposite loses 4 Power this round. Gain +1 Power this round if opposed.", "If substituted in, score 2 points and gain 1 Energy next round.", "Your right neighbor gains +2 Power.", "Gain +2 Power opposite a rival with higher printed Power.", "Gain +1 Power per sport among teammates, up to +4. Counts as 2 sports for teammates’ diversity bonuses.", "Athletes with 2 neighbors gain +1 Power.", "Replaced athletes can return next round.", "New athletes gain +1 Power on entry. The first each round gains another +1 Power.", "Athletes costing up to 1 Energy gain +1 Power.", "Rivals opposite your first 4 Base athletes by slot lose 1 Power.", "Your athlete with the lowest printed Power gains +2 Power.", "Reduce the Power bonus of each of the first 4 rivals by 1, to a minimum of zero.", "Base athletes gain +1 Power. The one with highest printed Power gains another +1 Power.", "Your rival’s first Play each round costs 1 extra Energy.", "Your first Play each round costs 1 less Energy, minimum 1.", "Score 3 points if you start the round ahead.", "Your athlete with the highest printed Power gains +2 Power.", "Score 4 points if you start the round behind.", "Each round, your first athlete costing at least 4 Energy costs 1 less Energy.", "Score 2 points with at least 4 cards in hand.", "Score 5 points in Rounds 7 and 8.", "If you start ahead, your strongest rival loses 2 Power this round.", "Your first 4 athletes beside a teammate from the same sport gain +1 Power.", "Score 3 points the first time each round a rival reduces a teammate’s Power.", "Your 2 athletes with lowest printed Power gain +2 Power in Rounds 7 and 8.", "Score 2 points if at least 4 athletes stayed on the field from last round.", "Score 3 points if at least 3 fielded athletes share a sport.", "Score 3 points if you substitute this round.", "Score 3 points if your rival fields more athletes.", "If you field just 1 athlete, that athlete gains +3 Power.", "Your athlete with highest printed Power gains +3 Power this round.", "Score 3 points.", "Score 6 points in Round 8, 4 points in Round 7, or 1 point in any other round.", "If starting behind, double your strongest athlete’s Power this round, up to +10 Power. Otherwise, give +3 Power this round.", "Score 5 points if you start the round ahead, otherwise 2 points.", "Score 1 point per empty rival slot.", "All your athletes gain +1 Power this round. Score 2 points if your field is full.", "Choose a rival athlete. Disable their own ability and cut their Power by 3 this round.", "Your strongest rival loses 4 Power this round.", "Your strongest rival scores no points this round.", "Choose a rival slot. Its athlete loses 5 Power this round.", "Disable the rival Coach this round.", "Your next substitute this round costs 2 less Energy, minimum 1.", "Disable all rival Ongoing athlete abilities this round.", "Your athletes’ scoring cannot be completely blocked this round.", "Clear temporary penalties from your most penalized athlete. Draw 1 card.", "Your athletes ignore Power penalties this round.", "End recovery for all benched athletes.", "End bench recovery. Your next substitute this round gains +2 permanent Power.", "Protect your Coach from suppression this round. Draw 1 card.", "Make 1 extra substitution this round at normal Energy cost.", "End bench recovery. Gain 1 Energy next round and draw 1 card.", "Your athletes in slots 1 and 6 gain +3 Power this round.", "Score 2 points. Draw 1 card.", "Athletes entering for your team this round gain +2 Power for the round.", "Draw 2 cards.", "Draw 1 card and gain 2 Energy next round.", "Your Base athletes gain +2 Power this round.", "Draw up to 2 Base athletes.", "Your athlete with lowest printed Power gains +2 permanent Power.", "Draw a Coach. If none remain in your deck, draw 1 card.", "Score 5 points if you start the round behind, otherwise 1 point.", "All your fielded athletes gain +1 permanent Power.", "Athletes on both sides with 2 or less printed Power lose 2 Power this round.", "Score 7 points with exactly 1 fielded athlete, otherwise 2 points."];for(let original7 of R5.C){let c={...original7,body:language7[original7.i]}
  const {i,n,c:cost,p,sig,kind,body}=c
  Object.assign(D[i],{n,c:cost,p,sig,kind,body,t:R5.text(c),e:i===70?30:1000+i})
 }
@@ -2539,9 +2539,9 @@ function raw5(game=M){
  return {...game,s:game.s.map(s=>({...s,coach:s.coach?.i??s.coach}))}
 }
 function start(a,b){M=hydrate5(R5.fresh([a,b],crypto.getRandomValues(new Uint32Array(1))[0]))}
-function turn(a,b){M=hydrate5(R5.report(raw5(),[a,b]))}
+function turn(a,b){let learn=M.lesson7,half=M.half;M=hydrate5(R5.report(raw5(),[a,b]));if(learn){if(half)M.s.forEach((s,j)=>{let order=j?[24,96,8]:[28,27];s.deck.sort((a,b)=>(order.indexOf(a.i)+4)%4-(order.indexOf(b.i)+4)%4)});M.lesson7=learn;learn.moves.push(a.slice());store7(M.done?{skip:true}:learn)}}
 function resume(ids){turn(ids,think12())}
-function think12(){
+function think12(){if(M.lesson7)return opponent7()
  const level=M.ai37!=null?M.ai37%5:Math.min(4,Math.floor((M.skill||0)/2)+1)
  return R5.decide(raw5(),1,[1,2,3,4,6][level],[16,32,62,92,140][level])
 }
@@ -2772,8 +2772,8 @@ function self14(s,o,x,a,near,i){
 }
 
 const tileRules14=x=>{
- let label=x.k<9?x.sig:x.k===9?'Coach': 'Play',body=x.k<9?x.body:x.t,kind=x.k<9?x.kind:x.k===9?'Ongoing':rulesText(x).split(' · ')[0]
- return '<span class="rule14 '+(body.length>39||label.length>21?'long14':'')+'"><b>'+label+'</b><span><em>'+kind+'</em> '+body+'</span></span>'
+ let label=x.k<9?x.sig:x.k===9?'Coach': 'Play',body=x.body,kind=x.k<9?x.kind:x.k===9?'Ongoing':'One use'
+ return '<span class="rule14 '+(body.length>73?"wide7 ":"")+(body.length>39||label.length>21?'long14':'')+'"><b>'+label+'</b><span><em>'+kind+'</em> '+body+'</span></span>'
 }
 let M;
 function draw(s,test=()=>true){let i=s.deck.findIndex(test);if(i>=0&&s.h.length<7){let x=s.deck.splice(i,1)[0];x.drawAt=!s.budget?0:M.half?"at halftime":"in R"+M.r;s.h.push(x)}}
@@ -2936,7 +2936,7 @@ function budget6(){
  show('<small>Round '+M.r+' · Energy</small><h2>'+left()+' available</h2>'+table([{n:'Round budget',p:base,why:'Refills every round.'},...gains.map(e=>({n:e.n,p:e.gain6,why:'Earned last round'})),...plan.map(([id,k,act],i)=>({n:D[id].n,p:left5(plan.slice(0,i+1))-left5(plan.slice(0,i)),why:act?'Activation':'Queued'}))])+'<p>Unused Energy expires. '+(M.r===9?'This is overtime.':(M.r===8?'If tied, overtime starts':'Next round starts')+' with '+Math.min(8,M.r+1)+' Energy'+(pr.a.extra?' plus a projected '+pr.a.extra+' bonus':'')+'.')+'</p>')
 }
 function metering6(p){
- return '<button class=project6 onclick="forecast()"><span>This round</span><b>'+signed(p.sum)+'</b><i>if rival passes</i><strong>'+M.s[0].score+' + '+p.sum+' = '+(M.s[0].score+p.sum)+' ›</strong></button>'
+ return '<button class=project6 onclick="forecast()"><span>Projected</span><b>'+signed(p.sum)+'</b><i>if rival passes</i><strong>'+M.s[0].score+' + '+p.sum+' = '+(M.s[0].score+p.sum)+' ›</strong></button>'
 }
 function forecast(){
  const p=preview8(),s=M.s[0],field=p.rows.reduce((n,w)=>n+w.p,0)
@@ -2944,13 +2944,19 @@ function forecast(){
  show('<small>Forecast · If your rival passes</small><h2>'+s.score+' + '+p.sum+' = '+(s.score+p.sum)+'</h2><p>Field '+field+' · Coach points '+p.team+' · Direct '+p.instant+'</p>'+table([...p.rows,...direct])+'<p>Power bonuses from coaches and chemistry are already included on each athlete. Your rival’s moves can change this forecast.</p>'+btn('How scoring works','scoring41()','tiny'))
 }
 function teach16(s){
+ if(M.mode==='campaign'&&get17(namespace17()+'-quiet7'))return ''
+
  if(M.mode!=='campaign'||M.done||M.half)return ''
- if(M.r===1&&M.chapter===0)return 'Blue costs Energy. Drag a card to +.'
+ if(M.r===1&&M.chapter===0)return 'Spend Energy to play. Drag a card to +.'
  const f=all(s),mate=f.find(x=>s.h.some(y=>partner(x)===y.i))
  if(mate)return chip8(D[partner(mate)])+' + '+chip8(mate)+' · +1 Power each'
  if(f.some(x=>act(x)&&!x.used&&x.in<M.r))return 'Tap a purple Ready card to activate.'
- if(M.r===2)return 'Your field scores again. Tap This round.'
- if(M.r===3&&f.length)return 'Drop on a starter to substitute.'
+ if(M.r===2)return 'Your field scores again. Tap Projected.'
+ if(M.r===3&&f.length)return 'Replace a starter. They rest next round.'
+ if(M.r===4)return 'Halftime swaps change your hand only.'
+ if(M.r>=7)return 'Check Clutch timing before you lock in.'
+ if(f.length===6)return 'Full field? Drag onto a starter to sub.'
+ if(s.h.some(t=>t.kind==='Debut'&&t.c<=left()))return 'Debut triggers when the athlete enters.'
  if(!s.coach&&s.h.some(t=>t.k===9))return 'Drag a coach to your coach slot.'
  if(s.h.some(t=>t.k===10))return 'Plays work once and use no slot.'
  return 'Highest total after 8 rounds wins.'
@@ -3307,11 +3313,12 @@ function grade12(c,notes){
 function settle12(){
  if(M.paid||!M.done)return
  M.paid=true
+ if(M.lesson7){msg='Training complete · MVP includes points, assists, and stops. Biggest play highlights a single contribution.';return}
  if(M.mode==='circuit')return award38()
  if(M.ai37!=null){msg=finish37();return}
  if(M.sandbox||M.mode==='practice'){msg='Practice complete · No career rewards';return}
  let c=season12(),notes=[],s=M.s[0],campaign=M.mode==='campaign'
- const before31=roadValue19();let wasOpen=economy24();P.games++;c.played++;if(!wasOpen&&economy24())notes.push('Shop, crafting, missions and Collection Road unlocked!');c.wins+=+M.won;c.best=Math.max(c.best,s.score)
+ const before31=roadValue19();let wasOpen=economy24();P.games++;c.played++;if(!wasOpen&&economy24())notes.push('Shop, crafting, missions, and Collection Road unlocked!');c.wins+=+M.won;c.best=Math.max(c.best,s.score)
  if(M.won)c.comeback=Math.max(c.comeback,...M.history.map(h=>h.totals[1]-h.totals[0]))
  let appeared=new Set(M.history.flatMap(h=>[...h.slots[0],...h.events.filter(e=>!e.j&&e.tag!=='End of round').map(e=>e.id)]).filter(Number.isInteger))
  for(let i of appeared){let n=P.xp[i]=(P.xp[i]||0)+1;if(steps12.includes(n))notes.push(D[i].n+' · '+skins[foils12[steps12.indexOf(n)]])}
@@ -3333,7 +3340,7 @@ function settle12(){
  else if(economy24()){c.road19??=0;grade12(c,notes);notes.push(collect12())}
 
  M.earned31=roadValue19()-before31;notes.push('+'+M.earned31+' Collector XP');msg=notes.filter(Boolean).join(' · ')
- M.progress='<details class=progress12 open><summary>'+appeared.size+' cards gained mastery · '+(campaign?c.chapter+'/8 chapters':P.level+'/40 wins · '+(P.level===40?'Champion':5-P.level%5+' to next reward'))+'</summary>'+progress12(campaign?c.chapter:P.level,campaign?8:40)+(campaign?'':'<div class=jobs12>'+goals12(c.daily)+'</div>')+'</details>'
+ M.progress='<details class=progress12><summary>'+appeared.size+' cards gained mastery · '+(campaign?c.chapter+'/8 chapters':P.level+'/40 wins · '+(P.level===40?'Champion':5-P.level%5+' to next reward'))+'</summary>'+progress12(campaign?c.chapter:P.level,campaign?8:40)+(campaign?'':'<div class=jobs12>'+goals12(c.daily)+'</div>')+'</details>'
  history17();save()
 }
 function rip(mode=0){
@@ -3415,7 +3422,7 @@ function progress6(){
 }
 function help6(){
  choices6('Settings & help',[
- ['book','Rules','go(3)','Scoring, abilities, and game flow'],
+ !match&&['cup','Guided match','introduce7()','Learn with a loaner deck'],['book','Rules','go(3)','Scoring, abilities, and game flow'],
  ['sound','Sound','sound20()',P.sound?'On':'Off'],
  ['team','Account','account17()','Sign-in and cloud saves']])
 }
@@ -3425,18 +3432,110 @@ function clubhouse6(c,r,i,done,gift,unlocked,road){
  return '<div class=rail6>'+deck+prize+'</div>'
 }
 
+function favorites7(){
+ if(!gm36||match)return
+ gm36.locks=new Set(P.fav.filter(i=>pool36().includes(i)))
+ generate36('build')
+}
+function saved7(){return get17(namespace17()+'-lesson7')}
+function store7(v){put17(namespace17()+'-lesson7',v)}
+function skip7(){store7({...saved7(),skip:true});L.close();go()}
+function exit7(){if(!M.lesson7||online22())return;match=false;plan=[];selected=-1;exchange=[];M=null;L.close();go()}
+function introduce7(){
+ if(match||active22())return
+ const resume=saved7()?.moves
+ show('<small>Training camp · 8 rounds</small><h2>Learn by playing</h2><p>Try a loaner lineup against the CPU. Practice leaves your cards and record untouched.</p><div class=row>'+(resume?btn('Resume','lesson7(2)','hot'):'')+btn('Coach me','lesson7(0)',resume?'':'hot')+btn('Quick tips','lesson7(1)')+'</div><p>Save and exit from Menu. Replay from Rules.</p>')
+}
+function lesson7(mode){
+ if(match||active22())return
+ L.close()
+ const ids=[[79,71,88,87,12,243,266,11,0,28,27,24,1,18,65,16,69,83],[78,65,2,11,50,24,96,8,0,4,18,59,16,27,44,83,14,91]]
+ const g=R5.fresh(ids,72841)
+ g.s.forEach((s,j)=>{
+ const pool=[...s.h,...s.deck],stack=ids[j].map(i=>pool.find(t=>t.i===i))
+ s.h=stack.slice(0,5);s.deck=stack.slice(5)
+ })
+ const old=mode===2?saved7():null
+ M=hydrate5(g);Object.assign(M,{mode:'practice',chapter:0,opponent:0,skill:0,sandbox:true,lesson7:{moves:[],quick:old?old.quick:mode===1}})
+ match=true;plan=[];exchange=[];selected=-1;msg=''
+ if(old)try{for(const a of old.moves){R5.validate(raw5(),0,a);turn(a,opponent7())}}catch{match=false;return lesson7(0)}
+ store7(M.lesson7);go(4)
+}
+function opponent7(){
+ if(M.half||M.r>8)return []
+ const a=[[[78,0,false]],[[65,1,false]],[[2,2,false]],[[11,5,false]],[[50,4,false]],[[24,3,false]],[[96,1,false]],[[8,3,false]]][M.r-1]
+ try{R5.validate(raw5(),1,a);return a}catch{return []}
+}
+function coach7(pr){
+ const s=M.s[0],r=M.r
+ const steps=[[],[79,'Play Pulisic for 1 Energy','Drag Pulisic onto an empty +. His Power scores each round he stays.'],[71,'Place Messi next to Pulisic','Messi gives each neighbor +1 Power. This round adds to your previous total.'],[88,'Play Morgan for her Debut','Debut happens on entry. Direct points go straight to your score.'],[87,'Pair Hamm with Morgan','Both gain +1 Power while fielded. The gold ∞ marks active chemistry.'],[243,'Hire Kerr as Coach','Select Kerr and hire him. Coaches use a separate slot and help each round.'],[266,'Queue Fast Break','This Play scores 3 direct points without taking a slot.'],[null,'Your call · try a substitution','Drag onto a starter to replace them. The outgoing athlete normally rests one round.'],[27,'Finish strong with Jordan','Clutch adds Power in Round 8. MVP counts impact across the entire game.'],[null,'Overtime · make your last play','A tied overtime goes to the game tiebreak.']]
+ let [id,cue,why]=steps[r]
+ const placed=i=>plan.some(a=>a[0]===i),can=i=>s.h.some(t=>t.i===i&&!rest5(t)&&price(t,...M.s)<=left())
+ if(r===4&&placed(87)&&can(12)){id=12;cue='Now field Iverson';why='Leave him in play. Activate becomes available after his entry round.'}
+ if(r===6&&placed(266)&&pr.a.f.some(t=>t?.i===12&&!t.used)&&!placed(12)){id=12;cue='Tap Iverson on the field to Activate';why='Activate is optional. Use it once after the entry round.'}
+ else if(id!=null&&!placed(id)&&!can(id)){id=null;cue='Choose an affordable card';why='Check the blue Energy cost. Tap Projected to see this round’s estimated points.'}
+ if(id!=null&&placed(id)){cue='Lock in · projected '+pr.sum+' points';id=null}
+ if(selected>=0)cue=selected===243?'Tap Hire coach':selected===266?'Tap Queue play':D[selected].k<9?'Pick a + or replace a starter':'Choose your action'
+ const meter=A.querySelector('.project6')
+ if(!meter)return
+ if(id!=null)A.querySelectorAll('[data-card="'+id+'"]').forEach(el=>el.classList.add('focus7'))
+ let hint=A.querySelector('#hint8')
+ if(!hint||!hint.offsetHeight||!hint.parentElement.offsetHeight){hint=A.querySelector('.rackhead17 span')||meter;hint.onclick=tips7}
+ hint.classList.add('help7');hint.textContent=cue+'  ›';hint.onclick=tips7;hint.setAttribute('role','button');hint.tabIndex=0
+ if(hint!==meter)hint.onkeydown=e=>{if(e.key==='Enter')tips7()}
+ function tips7(){show('<small>Round '+r+' · Coach</small><h2>'+cue+'</h2><p>'+why+'</p>'+btn('See projection','forecast()')+btn('Save and exit','exit7()'))}
+ const board7=M;queueMicrotask(()=>{if(M===board7&&view===4&&!M.lesson7.quick&&!selected7()&&r<=6&&M.lesson7.tip!==r){M.lesson7.tip=r;tips7()}})
+ function selected7(){return selected>=0||plan.length>0||L.open||playback}
+}
+let album7=0,order7=0
+function albums7(){
+ return '<div class=routes7>'+['Themes','Duos','Series'].map((t,k)=>btn(t,'album7='+k+';go(7)',k===album7?'hot':'')).join('')+'</div>'+(album7===0?albumsView32():album7===1?duos39():track15()+groups.map((g,k)=>{
+ let ids=D.filter(x=>x.k===k),n=ids.filter(x=>P.own.includes(x.i)).length
+ return '<button class=sport7 onclick="sport31('+k+')">'+g+'<b>'+n+' / '+ids.length+' ›</b>'+progress12(n,ids.length)+'</button>'
+ }).join(''))
+}
+function title7(n){
+ const k=[1,10,25,75,200].filter(v=>n>=v).length
+ return ['Unranked','Rookie','Starter','All-Star','Hall of Famer','GOAT'][k]+' · '+n+(k===5?' games':' / '+[1,10,25,75,200][k]+' games')
+}
+function feats7(db,best){
+ const at=M.history.find(h=>h.r===4),last=M.history[0].slots[0].filter(Number.isInteger)
+ let flags=db.highlights7??={}
+ let tests={rally:M.won&&at&&at.totals[1]-at.totals[0]>=20,world:new Set(last.map(i=>D[i]?.k)).size===6,pair:M.history.some(h=>pairs.some(p=>p.every(i=>h.slots[0].includes(i)))),century:M.s[0].score>=100,first:M.won,
+ sub:best&&!best.j&&M.history.some(h=>{let prev=M.history.find(v=>v.r===h.r-1);return prev&&h.slots[0].some((i,k)=>i===best.id&&prev.slots[0][k]!=null&&prev.slots[0][k]!==i)})}
+ M.badges7=[]
+ for(const k in tests)if(tests[k]&&!flags[k]){flags[k]=true;M.badges7.push(labels7[k][0])}
+}
+const labels7={first:['First whistle','Win a match'],century:['Triple digits','Score 100 points in a match'],pair:['In sync','Field a chemistry pair'],world:['World stage','Finish with six sports on the field'],sub:['Off the bench','Have a substitute win game MVP'],rally:['Comeback','Win after trailing by 20 or more at halftime']}
+function milestones7(){
+ const f=catalog32().highlights7||{},c=P.career
+ const rows=Object.entries(labels7).map(([k,[title,desc]])=>[title,desc,f[k]||k==='first'&&c.wins>0||k==='century'&&c.best>=100||k==='pair'&&pairs.some(p=>rounds39(p)>0)])
+ rows.push(['Centennial',Math.min(100,P.own.length)+' / 100 cards',P.own.length>=100],['Full roster','Collect every athlete in a sport',groups.slice(0,9).some((_,k)=>D.filter(x=>x.k===k).every(x=>P.own.includes(x.i)))])
+ return '<details class=honors7><summary>Career milestones · '+rows.filter(t=>t[2]).length+' / '+rows.length+'</summary><p>Match honors track completed career games. Earlier feats appear when recorded.</p>'+rows.map(([a,b,ok])=>'<div><b>'+(ok?'★ ':'◇ ')+a+'</b> '+b+'</div>').join('')+'</details>'
+}
+function result7(online=false){
+ const {best,top}=totals32(),s=M.s,margin=s[0].score-s[1].score
+ const gap=Math.max(0,...M.history.map(h=>h.totals[1]-h.totals[0]))
+ let outcome=M.reason==='Abandoned'?'No contest':M.won?'Victory':'Defeat'
+ const line=M.reason!=='points'?escapeName(String(M.reason)):M.won&&gap?'Came back from '+gap+' down':Math.abs(margin)+'-point margin'
+ const mvp=best?tile(best.id,'inspect('+best.id+')','',null,'',best.j?0:P.wear[best.id]||0):''
+ return '<section class="podium7 '+(M.won?'win7':'')+'">'+mvp+'<div><small>'+(M.history.length>8?'Overtime':'Final')+' · '+line+'</small><h2>'+outcome+'</h2><strong>'+s[0].score+' – '+s[1].score+'</strong>'+(best?'<p>Game MVP · '+best.n+'<br>'+(best.j?rival22():'You')+' · '+best.pts+' scored, '+best.assist+' assisted, and '+best.saved+' saved</p>':'')+(top?'<span>Biggest play · '+top.n+' · Round '+top.r+'</span>':'')+'</div></section>'+(M.badges7?.length?'<p class=marks7>★ '+M.badges7.join(' · ')+'</p>':'')
+}
+
 function home(){
+ const guide=!match&&!!(!saved7()?.skip&&saved7()?.moves||rookie15()&&!P.career?.chapter&&!saved7()?.skip&&!played24())
+
  let c=season12(),r=rookie15(),i=c.chapter,n=P.level,done=n>=40,step=n%5,
  id=r?rewards15[i]:null,unlocked=economy24(),gift=Math.min(P.welcome24||0,P.packs)
  let field=[...new Set([id,...P.fav,...P.deck.slice().sort((a,b)=>(P.xp[b]||0)-(P.xp[a]||0)||D[b].c-D[a].c),...P.own])]
  .filter(j=>j!=null&&D[j]&&(j===id||D[j].k<9)).slice(0,3)
- let title=match?'Game in progress':r?chapters[i][0]:done?'GOAT Circuit':'Road to GOAT'
- let reward=r?'Win to recruit <strong>'+rewardName16(i)+'</strong>':done?'Tour '+(1+Math.floor(record38().w/5))+' · '+record38().w%5+'/5 wins · Bonus at five':'Next up · <strong>'+names11[rankDeck12(n)]+'</strong>'
+ let title=guide?(saved7()?.moves?'Back to training':'Your first match'):match?'Game in progress':r?chapters[i][0]:done?'GOAT Circuit':'Road to GOAT'
+ let reward=guide?'Learn on the field · Loaner deck':r?'Win to recruit <strong>'+rewardName16(i)+'</strong>':done?'Tour '+(1+Math.floor(record38().w/5))+' · '+record38().w%5+'/5 wins · Bonus at five':'Next up · <strong>'+names11[rankDeck12(n)]+'</strong>'
  let modes25=match?'':'<div class=modes6>'+btn(icon25('team')+'Game modes','modes6()')+'<em id=availability24>Online &amp; solo</em></div>'
- let hero='<section class=stad25><div class=display25>'+field.map(j=>tile(j)).join('')+'</div><div class=copy25><div class=eyebrow25>'+icon25('cup')+(match?'Resume':r?'Rookie season &nbsp; / &nbsp; '+(i+1)+' of 8':'Solo ladder &nbsp; / &nbsp; '+division())+'</div><h1>'+title+'</h1><p>'+(match?'Return to your match':reward)+'</p><div class=dash25>'+range(r?8:5).map(k=>'<i class="'+(k<(r?i:done?record38().w%5:step)?'lit25':'')+'"></i>').join('')+'</div><div class=cta25>'+btn((match?'Resume match':r?'Play game '+(i+1):done?'Play Circuit':'Play ladder')+icon25('arrow'),match?'go(4)':done?"circuit38()":'launch()','hot',!match&&P.deck.length!==18)+btn(r?'Rewards':'Ranks',r?'tour12()':'ladder12()','tour25')+'</div>'+modes25+'</div></section>'
+ let hero='<section class=stad25><div class=display25>'+field.map(j=>tile(j)).join('')+'</div><div class=copy25><div class=eyebrow25>'+icon25('cup')+(match?'Resume':r?'Rookie season &nbsp; / &nbsp; '+(i+1)+' of 8':'Solo ladder &nbsp; / &nbsp; '+division())+'</div><h1>'+title+'</h1><p>'+(match?'Return to your match':reward)+'</p><div class=dash25>'+range(r?8:5).map(k=>'<i class="'+(k<(r?i:done?record38().w%5:step)?'lit25':'')+'"></i>').join('')+'</div><div class=cta25>'+btn((guide?(saved7()?.moves?'Resume lesson':'Learn to play'):match?'Resume match':r?'Play game '+(i+1):done?'Play Circuit':'Play ladder')+icon25('arrow'),guide?'introduce7()':match?'go(4)':done?"circuit38()":'launch()','hot',!guide&&!match&&P.deck.length!==18)+btn(guide?'Skip':r?'Rewards':'Ranks',guide?'skip7()':r?'tour12()':'ladder12()','tour25')+'</div>'+modes25+'</div></section>'
  let next=level31(),left25=50-roadValue19()%50
  let road='<button class=path25 onclick="'+(unlocked?'milestones181()':'go(2)')+'"><span>'+(unlocked?'Collection Road':'Shop & crafting')+'</span><b>'+(unlocked?ready31()?ready31()+' to claim':left25+' XP to '+prize19(next):played24()+'/3 matches · win or lose')+'</b>'+progress12(unlocked?50-left25:played24(),unlocked?50:3)+icon25('arrow')+'</button>'
- A.innerHTML='<div class=hub25 data-build=C6>'+(!local?'<b>Storage unavailable. Export your save before leaving.</b>':'')+hero+clubhouse6(c,r,i,done,gift,unlocked,road)+'</div>'
+ A.innerHTML='<div class=hub25 data-build=C7>'+(!local?'<b>Storage unavailable. Export your save before leaving.</b>':'')+hero+clubhouse6(c,r,i,done,gift,unlocked,road)+'</div>'
 }
 function can20(){return D.filter(x=>!P.own.includes(x.i)&&eligible15(x.i)&&P.dust>=craft(x.i))}
 function craft20(){
@@ -3784,7 +3883,7 @@ function view36(){
  const names=xs=>xs.map(i=>D[i].n).join(', ')
  const card=i=>'<button type=button class="pick36 '+(g.locks.has(i)?'fixed36':'')+'" aria-pressed="'+g.locks.has(i)+'" onclick="lock36('+i+')"><span>'+(g.locks.has(i)?'◆':D[i].c)+'</span>'+D[i].n+'</button>'
  let scroll=L.open?L.scrollTop:0
- show('<section class=gm36><small>Locker room / '+escapeName(draft().name)+'</small><h2>Build a deck</h2><p>Tap a card to lock it in gold. Auto build fills 18 spots around your locks. Improve suggests up to three swaps.</p>'+strategy37(g)+'<div class=row>'+action+improve+'</div><div class=spread><h3>'+g.label+'</h3><small>'+g.locks.size+' locked</small></div>'+
+ show('<section class=gm36><small>Locker room / '+escapeName(draft().name)+'</small><h2>Build a deck</h2>'+btn('Build around favorites','favorites7()','',!P.fav.some(i=>pool36().includes(i)))+'<p>Tap a card to lock it in gold. Auto build fills 18 spots around your locks. Improve suggests up to three swaps.</p>'+strategy37(g)+'<div class=row>'+action+improve+'</div><div class=spread><h3>'+g.label+'</h3><small>'+g.locks.size+' locked</small></div>'+
  (a.length?'<div class=metrics36>'+t.ath+' athletes · '+t.coach+' coach · '+t.plays+' plays · '+t.pairs+' pairs<br>'+t.quick+' low-cost athletes · '+t.high+' cards costing 6+</div>':'<p>Start with Auto build or add favorites in the Locker room first.</p>')+
  '<div class=grid36>'+[...a].sort((i,j)=>D[i].c-D[j].c||D[i].p-D[j].p).map(card).join('')+'</div>'+
  (a.length===18?'<p>'+reasons.join('<br>')+(gaps.length?'<br>Watch for '+gaps.join(' · '):'')+'</p>':'')+
@@ -4054,14 +4153,14 @@ function wrap34(mode){
 function packs(){
  let free=P.packs,ok=economy24()
  A.innerHTML='<div class=shop34><div class=line34><h1>Packs</h1><small>Season Zero</small><b>'+P.coins+' coins</b></div>'+
- (free?'<div class=owned34>'+wrap34(0)+'<div><small>'+(P.welcome24?'Welcome gift':'Your packs')+'</small><h2>'+free+' unopened</h2><p>5 cards · Rare or better · 1 foil</p>'+btn('Open pack','sealed181()','hot')+'</div></div>':'')+
+ (free?'<div class=owned34>'+wrap34(0)+'<div><small>'+(P.welcome24?'Welcome gift · Build your lineup':'Your packs')+'</small><h2>'+free+' unopened</h2><p>5 cards · Rare or better · 1 foil</p>'+btn('Open pack','sealed181()','hot')+'</div></div>':'')+
  '<div class=line34><h2>Pack shop</h2>'+(openPack.length?btn('Last pull','recap34()','tiny'):'')+'</div>'+
  (!ok?gate24():'')+'<div class=offers34>'+[1,2,3].map(q=>{
  let [name,cost,n,desc,i,ink]=offers34[q]
  return '<section style="--ink:'+ink+'">'+wrap34(q)+'<div><h3>'+name+'</h3><p>'+n+' cards · '+desc+'</p></div>'+btn(cost+' coins','sealed181('+q+')','',!ok||P.coins<cost)+'</section>'
  }).join('')+'</div><div class=meter34><div class=line34><b>Legendary guarantee</b><span>'+P.career.dry+' / 15</span></div>'+progress12(P.career.dry,15)+'<p>Within '+(15-P.career.dry)+' more five-card packs. Sprint leaves this count unchanged. Wrapper art is illustrative.</p></div>'+
  '<details><summary>Pack contents &amp; duplicates</summary><p>Every pack includes a new card while any are missing from your available series. Legendary duplicates are protected until you own every available Legendary. Foils are finishes on included cards. A repeated finish adds 25 Legacy.</p>'+ratesTable201()+'</details>'+
- '<div class=row>'+btn('Build a deck','go(1)')+(ok?btn('Craft · '+P.dust+' Legacy','craft20()'):'')+'</div>'+(ok?road181():'')+track15()+'</div>'
+ '<div class=row>'+btn('Build a deck','go(1)')+(ok?btn('Craft · '+P.dust+' Legacy','craft20()'):'')+'</div>'+(ok?road181():'')+btn('View collection series',"album7=2;tabGo31('Albums')")+'</div>'
 }
 function recap34(){
  if(!openPack.length)return
@@ -4171,7 +4270,7 @@ function recap11(){
  let stat=(title,t)=>'<div><small>'+title+'</small><b>'+t+'</b></div>'
  let line=a=>'<tr>'+a.map(v=>'<td>'+v+'</td>').join('')+'</tr>'
  let game='<table>'+line(['Team',...q.map((v,i)=>i===4?'OT':'Q'+(i+1)),'Final'])+M.s.map((s,j)=>line([j?rival22():'You',...q.map(v=>v[j]),s.score])).join('')+'</table>'
- return '<section class="recap11"><div class="row">'+next12()+btn('Clubhouse','go()')+btn('Box score','show(box())')+'</div><h2>'+(M.won?'Victory':'Defeat')+' · '+(M.reason==='points'?Math.abs(M.s[0].score-M.s[1].score)+' point margin':M.reason)+'</h2>'+(msg?'<div class=notice20 role=status>'+msg+'</div>':'')+finish19(best,top)+post32()+result26()+(M.prize13!=null&&M.chapter===7?'<article class=grad18><small>Rookie Season · 8 of 8</small><h2>Tutorial complete</h2><p>Three packs earned. Build your deck, craft cards and climb the '+rival22()+' ladder.</p>'+btn('Open packs','go(2)','hot')+'</article>':'')+(M.prize13!=null?prize15()+M.progress:M.progress||'')+game+'<div class="awards11">'+stat('Game MVP · impact',best?who(best)+' · '+best.total:'—')+stat('Biggest play',top?'R'+top.r+' · '+who(top):'—')+stat('Most prevented',def?.saved?who(def)+' · '+def.saved:'—')+'</div><h3>Athlete impact</h3><p>Impact adds scoring, points prevented and assists. Assists also appear in teammates’ scores. These ratings never change the result. Includes direct athlete effects, excludes indirect effects like energy and positioning.</p><div class="grid">'+[0,1].map(j=>'<div><b>'+(j?rival22():'You')+'</b><table>'+line(['Athlete','Pts','Saved','Ast','Impact'])+rows.filter(x=>x.j===j).map(x=>line([x.n,x.pts,x.saved,x.assist,x.total])).join('')+'</table></div>').join('')+'</div><h3>Review a round</h3><div class=row>'+M.history.map((h,i)=>btn('R'+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).reverse().join('')+'</div></section>'
+ return '<section class="recap11 final7">'+result7()+(msg?'<div class=notice20 role=status>'+msg+'</div>':'')+'<div class="row actions7">'+next12()+btn('Clubhouse','go()')+btn('Box score','show(box())')+btn('Locker Room','go(1)')+'</div>'+(M.prize13!=null?prize15():'')+(M.progress||'')+post32()+'<details class=analysis7><summary>Match analysis and round replays</summary>'+result26()+game+'<div class="awards11">'+stat('Game MVP · impact',best?who(best)+' · '+best.total:'—')+stat('Biggest play',top?'R'+top.r+' · '+who(top):'—')+stat('Most prevented',def?.saved?who(def)+' · '+def.saved:'—')+'</div><h3>Athlete impact</h3><p>Impact adds scoring, points prevented, and assists. Assists also appear in teammates’ scores. These ratings never change the result. Includes direct athlete effects, excludes indirect effects like energy and positioning.</p><div class="grid">'+[0,1].map(j=>'<div><b>'+(j?rival22():'You')+'</b><table>'+line(['Athlete','Pts','Saved','Ast','Impact'])+rows.filter(x=>x.j===j).map(x=>line([x.n,x.pts,x.saved,x.assist,x.total])).join('')+'</table></div>').join('')+'</div><h3>Review a round</h3><div class=row>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).reverse().join('')+'</div></details></section>'
 }
 const [styles37,clubs37]=[[["Fast Break", "Cheap starters fill the field early. Save a way to slow the opening rush.", "Tempo"], ["Lockdown", "Cuts power and stops big scorers. Spread your points across several athletes.", "Defense"], ["Overdrive", "Banks energy to field expensive finishers early. Keep an answer for a giant.", "Energy"], ["Double Act", "Builds around chemistry pairs. Breaking one partnership can cost two points.", "Pairs"], ["Closing Time", "Saves a burst for rounds seven and eight. Build an early lead.", "Clutch"], ["Sixth Man", "Cycles debut bonuses with substitutions. Watch the returning bench.", "Subs"], ["Playbook", "Uses one-shot plays to swing close rounds. Watch for a full field and spare energy.", "Plays"], ["Home Court", "Stacks athletes from one sport. Watch for same-sport bonuses.", "Sport"], ["Connectors", "Uses neighboring slots to multiply support. Target the center of a cluster.", "Assist"], ["Heavyweight", "Leans on raw power and lead bonuses. Hold a defensive play for a big target.", "Power"]], [["Boston Sparks", [243, 270, 271, 228, 88, 233, 224, 218, 87, 31, 200, 38, 212, 77, 147, 46, 5, 189]], ["Austin Flight", [253, 270, 271, 218, 6, 87, 134, 220, 0, 33, 100, 200, 140, 203, 55, 42, 120, 89]], ["Miami Blaze", [260, 271, 270, 87, 88, 1, 57, 93, 6, 138, 49, 238, 210, 235, 48, 102, 181, 64]], ["Lagos Flash", [243, 271, 297, 87, 88, 78, 47, 228, 6, 220, 71, 70, 14, 38, 97, 131, 135, 134]], ["Seoul Rush", [240, 271, 289, 0, 78, 87, 88, 47, 134, 135, 71, 70, 123, 120, 38, 97, 36, 26]], ["Detroit Iron", [246, 274, 272, 145, 50, 2, 84, 17, 80, 106, 218, 33, 70, 38, 232, 178, 135, 151]], ["Oslo Frost", [244, 272, 273, 2, 54, 56, 93, 47, 6, 53, 17, 55, 52, 13, 98, 115, 141, 67]], ["Baltimore Watch", [248, 274, 273, 2, 54, 56, 93, 47, 6, 53, 17, 55, 52, 13, 38, 164, 155, 152]], ["Berlin Wall", [246, 272, 275, 17, 52, 54, 13, 56, 80, 2, 36, 57, 209, 55, 53, 61, 60, 123]], ["Chicago Steel", [256, 278, 274, 152, 13, 36, 17, 56, 54, 2, 78, 141, 123, 9, 55, 52, 53, 38]], ["Monza Red", [251, 291, 292, 38, 9, 164, 208, 36, 60, 29, 96, 10, 193, 4, 238, 42, 230, 32]], ["Tokyo Shift", [254, 291, 292, 209, 9, 208, 38, 164, 27, 152, 96, 233, 167, 75, 56, 161, 39, 10]], ["Dubai Velocity", [245, 292, 288, 208, 38, 9, 209, 36, 152, 29, 90, 10, 234, 216, 153, 231, 50, 185]], ["Indy Apex", [251, 288, 292, 236, 38, 9, 209, 164, 152, 60, 90, 2, 208, 87, 88, 110, 97, 150]], ["Monaco Gold", [241, 288, 292, 38, 209, 236, 164, 36, 60, 152, 90, 0, 93, 75, 157, 97, 67, 198]], ["Madrid Union", [247, 271, 294, 160, 161, 87, 88, 193, 194, 11, 27, 218, 208, 174, 125, 146, 219, 41]], ["Queens Twins", [257, 271, 288, 52, 55, 151, 157, 70, 71, 60, 61, 118, 218, 208, 178, 222, 82, 108]], ["Rio Samba", [260, 271, 294, 31, 49, 7, 18, 87, 88, 21, 26, 220, 167, 15, 34, 234, 99, 200]], ["Lisbon Echo", [245, 294, 293, 52, 55, 15, 23, 42, 51, 90, 95, 228, 195, 218, 234, 164, 187, 215]], ["Paris Alliance", [257, 271, 288, 134, 135, 188, 189, 193, 194, 22, 28, 224, 1, 138, 9, 168, 2, 122]], ["Dallas Dusk", [255, 265, 274, 3, 11, 27, 98, 195, 136, 109, 84, 70, 205, 164, 18, 114, 21, 204]], ["Vegas Aces", [259, 296, 267, 3, 30, 98, 115, 123, 1, 36, 58, 92, 222, 132, 45, 131, 4, 161]], ["London Midnight", [252, 296, 274, 3, 11, 27, 204, 79, 78, 51, 37, 128, 192, 32, 97, 82, 64, 74]], ["Bronx October", [255, 274, 267, 3, 30, 98, 115, 27, 118, 1, 149, 117, 143, 235, 175, 166, 107, 141]], ["LA Encore", [255, 267, 296, 3, 11, 27, 203, 218, 195, 56, 217, 80, 212, 13, 230, 131, 199, 99]], ["Toronto Relay", [241, 286, 289, 7, 88, 38, 114, 87, 48, 93, 78, 197, 124, 199, 105, 227, 35, 71]], ["Denver Switch", [242, 289, 288, 126, 38, 48, 47, 87, 32, 215, 62, 8, 104, 103, 67, 33, 7, 194]], ["Milan Rotation", [262, 286, 289, 114, 223, 187, 48, 88, 97, 78, 79, 233, 130, 203, 124, 108, 162, 31]], ["Sydney Surge", [241, 289, 282, 223, 87, 38, 63, 126, 9, 2, 129, 204, 184, 83, 181, 135, 53, 134]], ["Memphis Motion", [262, 286, 289, 7, 18, 38, 9, 36, 224, 47, 53, 87, 88, 131, 97, 119, 29, 164]], ["Austin Audibles", [249, 291, 266, 271, 297, 273, 21, 59, 71, 167, 57, 10, 45, 16, 70, 169, 19, 92]], ["KC Arrows", [248, 294, 266, 273, 271, 288, 21, 59, 3, 167, 10, 179, 68, 9, 7, 110, 230, 211]], ["Philly Special", [249, 291, 266, 271, 288, 267, 21, 49, 78, 218, 3, 236, 176, 140, 171, 50, 105, 224]], ["Seattle Signal", [258, 288, 266, 294, 267, 271, 21, 31, 3, 79, 233, 59, 171, 174, 49, 181, 170, 234]], ["Green Bay Gold", [249, 294, 273, 288, 266, 297, 21, 26, 9, 31, 49, 134, 135, 78, 36, 123, 121, 38]], ["Brooklyn Hoops", [261, 271, 294, 3, 1, 0, 20, 16, 8, 7, 17, 156, 182, 159, 131, 150, 233, 238]], ["Denver Huddle", [257, 266, 271, 33, 41, 57, 53, 50, 49, 52, 46, 215, 167, 159, 81, 116, 34, 80]], ["Buenos Aires FC", [261, 297, 271, 75, 87, 84, 61, 85, 86, 76, 73, 57, 220, 163, 160, 189, 7, 137]], ["Tokyo Nine", [257, 294, 266, 118, 115, 109, 103, 114, 98, 111, 91, 101, 198, 49, 128, 225, 39, 2]], ["Montreal Ice", [261, 271, 297, 120, 121, 123, 122, 134, 135, 136, 138, 141, 131, 129, 36, 71, 54, 164]], ["Portland Links", [240, 265, 271, 62, 18, 122, 78, 59, 107, 215, 106, 225, 183, 174, 70, 67, 92, 167]], ["Naples Wave", [245, 271, 297, 62, 61, 94, 76, 64, 8, 79, 134, 208, 109, 44, 235, 119, 117, 85]], ["Amsterdam Flow", [257, 265, 271, 142, 62, 8, 83, 64, 15, 0, 93, 228, 178, 212, 152, 146, 189, 211]], ["Barcelona Pulse", [260, 294, 271, 15, 61, 18, 137, 78, 76, 3, 129, 56, 174, 204, 128, 46, 66, 211]], ["Bay Area Bridge", [240, 294, 297, 24, 122, 63, 62, 18, 78, 106, 129, 37, 38, 5, 171, 209, 72, 141]], ["Houston Force", [250, 279, 281, 96, 177, 60, 215, 167, 6, 31, 58, 221, 43, 104, 66, 122, 19, 23]], ["Cape Town Pride", [251, 269, 265, 60, 177, 96, 10, 36, 215, 196, 206, 45, 38, 82, 160, 201, 17, 101]], ["Munich Titan", [256, 265, 281, 60, 177, 96, 233, 36, 220, 176, 33, 98, 80, 222, 53, 202, 166, 208]], ["Atlanta Empire", [250, 265, 269, 60, 90, 28, 224, 78, 218, 51, 232, 124, 210, 43, 212, 94, 229, 74]], ["New York Kings", [251, 265, 279, 29, 28, 22, 36, 78, 3, 209, 38, 123, 71, 62, 201, 202, 9, 47]]]],tiers37=['Rookie','Club','Pro','Elite','Legend']
 const palette37=['#76e6d3','#91c3ff','#ffa773','#f8cf74','#d5afff','#fa9fa9','#9de3b8','#89daf3','#f4abda','#edd9a0']
@@ -4330,6 +4429,8 @@ function launch(replay=false,mode=dev?'practice':'ladder',chapter=0,ai37=null){
  P.arena=mode==="campaign"&&chapter===0?2:shuffle(range(4).filter(i=>i!==P.arena))[0];match=true;plan=[];exchange=[];selected=-1;msg='';cues('ready');go(4)
 }
 function next12(){
+ if(M.lesson7&&P.deck.length!==18)return btn('Complete your deck','go(1)','hot');if(M.lesson7)return btn(rookie15()?'Play Rookie Season':'Play again',rookie15()?"launch()":"introduce7()",'hot',rookie15()&&P.deck.length!==18)
+
  if(M.mode==='circuit')return (M.quick38?btn('Quick Match','arena24()','hot'):'')+btn('Next rival','circuit38()',M.quick38?'':'hot')
  if(M.ai37!=null)return btn('Rematch','start37('+M.ai37+')','hot')+btn('AI Rivals','lobby37('+M.ai37+')')
  if(M.mode==='campaign')return btn(M.won?(P.career.chapter===8?'Open packs':'Next game'):'Retry chapter',M.won?(P.career.chapter===8?'go(2)':"launch(false,'campaign',"+P.career.chapter+")"):"launch(false,'campaign',"+M.chapter+")",'hot')
@@ -4372,11 +4473,11 @@ function secondHalf(){if(online22())return M.half&&send22('lock');
 function break10(toolbar,field,s,o){
  let limit=swapLimit(),n=exchange.length
  let line=limit?'Choose Swap on up to '+limit+' hidden bench '+(limit===1?'card':'cards')+' for random replacements from your deck. Tap again to undo.':!s.deck.length?'Your deck is empty. No replacements available.':'No hidden bench cards available to swap.'
- let status=n?exchange.map(i=>D[i].n).join(' + '):'Keep your bench or choose Swap below'
+ if(M.lesson7)line='Keep Kerr and Fast Break if you have them. '+line;let status=n?exchange.map(i=>D[i].n).join(' + '):'Keep your bench or choose Swap below'
  A.innerHTML='<div id=broadcast class="studio8 break10">'+toolbar+'<section class=swap10><small>Halftime · Bench only</small><h2>'+(limit?'Swap up to '+limit+' '+(limit===1?'card':'cards'):'Ready for round 5')+'</h2><p>'+line+'</p><p>Your field stays in place. Face-up cards stay on your bench. Rest is cleared. Swaps never use substitutions.</p></section><div class=decision10><div role=status><b>'+n+' / '+limit+' selected</b> · '+(limit?status:'No swaps available')+'</div>'+btn(n?'Swap '+n+' & start Round 5':'Keep all & start Round 5','secondHalf()','hot')+'</div>'+hand8(s,o)+'<details><summary>Review the field</summary>'+field+'</details></div>'
 }
 
-function rules(){A.innerHTML='<article><small>Rulebook · C6 · Playtest</small><h1>Win on cumulative points</h1>'+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
+function rules(){A.innerHTML='<article><small>Rulebook · C7 · Playtest</small><h1>Win on cumulative points</h1>'+(match?'':btn('Guided match','introduce7()','hot'))+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
 ['Set your roster','Choose 18 unique cards. Start with five and hold up to seven. Include a 1-energy athlete to guarantee an affordable opening option. The blue number is energy cost and gold is Power. Create decks in My decks. Choose Use this deck to keep it selected. Sort by energy, power, sport or name. Coaches occupy a separate slot. Plays resolve once.'],
 ['Deck report','Visit the Locker room and tap Deck report for Energy costs, chemistry, strategy, and suggested cards. Tap a bar to see cards at that cost. '],
 ['Reveal priority','Higher cumulative score reveals first. On ties, a random starting player gets odd rounds and the other gets even rounds. Look for the diamond on the scoreboard. Locking early does not change priority. All queued actions for one team resolve in order before the other team acts. Field scoring follows. A defensive Play can only target a new rival after that athlete enters.'],
@@ -4433,13 +4534,13 @@ else if(x){title=x.n;text=x.t;action='inspect('+x.i+')';status=closed?h.coachTex
 else if(bench){title=bench.n;text=bench.t;let n=bench.c-left();status=M.done?'Unused on bench':M.half?'On bench':selected===bench.i?'Selected · '+(n>0?'need '+n+' more energy':'click to queue'):n>0?'On bench · need '+n+' more energy':'Queue for '+bench.c+' energy';if(!closed)action=n<=0?'selected='+bench.i+';stage(0)':'choose('+bench.i+')';cls='available'}
 else if(unseen){title=unseen.n;text='Costs '+unseen.c+' energy · In deck';status=M.done?'Never drawn':'Draw to hire here'}
 else{title=own?'No coach active':'No coach played';text=own?'Add a coach in the Locker room':''+rival22()+' coaching slot';status=''}
-let label=pending?'Queued coach':x?'Coach · R'+x.in:bench?'Bench · '+bench.c+' energy':'Coach';
+let label=pending?'Queued coach':x?'Coach · Round '+x.in:bench?'Bench · '+bench.c+' energy':'Coach';
 let coachId=D.findIndex(y=>y.k===9&&y.n===title),finish=own?P.wear[coachId]||0:0
 return '<button class="coach '+cls+(finish?' edCoach13':'')+'" style="--a:'+(metals13[finish]||'#ffda88')+'" '+(action?'onclick="'+action+'"':'disabled')+'>'+portrait(coachId)+'<small>'+(finish?skins[finish]+' · ':'')+label+'</small><b>'+title+'</b><span>'+text+'</span><em>'+status+'</em></button>'
 }
 function drawNote(s){let b=s.h.filter(x=>x.k===9&&!plan.some(q=>q[0]===x.i));return b.map(x=>'<div class=goldbar><b>'+x.n+'</b> · '+(x.drawAt===0?'Opening hand':'Drawn '+x.drawAt)+' · '+x.c+' energy · '+(M.done?'Unused':M.half?'On bench':left()>=x.c?btn(s.coach?'Replace '+s.coach.n:'Queue coach','selected='+x.i+';stage(0)','tiny hot'):'Need '+(x.c-left())+' more energy')+'</div>').join('')}
 function latest(h){if(!h)return '';return h.events.filter(e=>e.tag==='Coach').map(e=>'<div class=goldbar><small>Round '+h.r+'</small> '+(e.j?''+rival22()+' hired ':'You hired ')+'<b>'+e.n+'</b> · '+h.coachText[e.j]+'</div>').join('')}
-function guide(){show('<h2>Playing cards</h2><p>Blue is energy cost. Gold is projected scoring. Every athlete on the field scores again each round. The highest total after eight rounds wins.</p><p>Blue marks ongoing effects. Purple means ready to activate. ∞ identifies partners. A gold ∞ +1 means both athletes gain 1 Power. Tap Energy for costs and bonuses.</p><p>Drag an athlete to a slot, a coach to your coach strip, or a Play to the field. For a targeted Play, drop on the rival. Tap a card to read it and use the button instead.</p><h2>Reading the scoreboard</h2><p>Each round, every active athlete scores the gold number. Add instant points from Plays and abilities, then any team bonuses. Both teams keep their points between rounds. Highest total after eight rounds wins.</p><h3>Subs & halftime</h3><p>One replacement each round plus one extra per match. Empty slots are free of sub limits. After Round 4 swap up to two hidden cards for random draws for free.</p><h3>Try this combo</h3><p>Put Messi beside Jordan and keep Pippen anywhere on the field. In Round 8, Jordan scores 22 before other effects. That’s 10 base, 1 from Messi, 1 from chemistry, and 10 from Air Jordan.</p><h3>Coaches</h3><p>Select a coach on your bench, then Hire coach. A coach uses energy and a separate slot. Their effects can change the gold numbers. Phil Jackson gives +1 to each athlete with teammates on both sides.</p><h3>Read the lead</h3><p>Projected points assume the opponent passes. Lock in to watch each team’s points add up on the field. Each contribution is added in sequence. Athletes do not cancel each other out. Use Review for the full breakdown. Look for the leading side’s name and margin above the field.</p>')}
+function guide(){show('<h2>Playing cards</h2><p>Blue shows Energy cost. Gold shows Power. Projected estimates this round if your rival passes. Every athlete on the field scores again each round. The highest total after eight rounds wins.</p><p>Blue marks ongoing effects. Purple means ready to activate. ∞ identifies partners. A gold ∞ +1 means both athletes gain 1 Power. Tap Energy for costs and bonuses.</p><p>Drag an athlete to a slot, a coach to your coach strip, or a Play to the field. For a targeted Play, drop on the rival. Tap a card to read it and use the button instead.</p><h2>Reading the scoreboard</h2><p>Each round, every active athlete scores the gold number. Add instant points from Plays and abilities, then any team bonuses. Both teams keep their points between rounds. Highest total after eight rounds wins.</p><h3>Subs & halftime</h3><p>One replacement each round plus one extra per match. Empty slots are free of sub limits. After Round 4 swap up to two hidden cards for random draws for free.</p><h3>Try this combo</h3><p>Put Messi beside Jordan and keep Pippen anywhere on the field. In Round 8, Jordan scores 22 before other effects. That’s 10 base, 1 from Messi, 1 from chemistry, and 10 from Air Jordan.</p><h3>Coaches</h3><p>Select a coach on your bench, then Hire coach. A coach uses energy and a separate slot. Their effects can change the gold numbers. Phil Jackson gives +1 to each athlete with teammates on both sides.</p><h3>Read the lead</h3><p>Projected points assume the opponent passes. Lock in to watch each team’s points add up on the field. Each contribution is added in sequence. Athletes do not cancel each other out. Use Review for the full breakdown. Look for the leading side’s name and margin above the field.</p>')}
 
 function rulesText(x){return x.k===9?'Coach · '+x.body:x.k===10?'Play · '+x.body:x.t}
 const stadium16=new Map()
@@ -4693,7 +4794,7 @@ function soundSwitch(){if(P.sound&&!soundFailure){P.sound=false;hush28();save();
 function soundPanel12(){return '<div class="row sound12">'+method12()+btn('Test stadium audio','testSound12()','tiny')+'<button class=tiny id=toggle12 onclick="soundSwitch()">'+(P.sound?'Sound on':'Sound off')+'</button><b id=audio12>'+audioLabel()+'</b></div>'}
 function tap12(i){if(D[i].k>=9||selected===i||window.matchMedia('(max-width: 900px), (pointer:coarse)').matches)enlarge12(i);else choose(i)}
 function settings8(){
- show('<small>League of GOATs · Beta 0.41</small><h2>Match controls</h2>'+(M?.ai37!=null?'<p>'+versus22()+' · AI · '+tiers37[M.ai37%5]+'<br>'+styles37[Math.floor(M.ai37/5)][1]+'</p>':'')+'<div class=row><button onclick="soundSwitch();settings8()">'+(P.sound?'Sound on':'Sound off')+'</button></div><p></p><p><label><input type=checkbox '+(P.motion13!==false?'checked':'')+' onchange="P.motion13=this.checked;save()"> Scoring effects</label></p>'+method12()+btn('Test audio','testSound12()')+' <span id=audio12>'+audioLabel()+'</span><div class=row>Arena <select onchange="P.arena=+this.value;save();board()">'+join(arenas.map((v,i)=>'<option value="'+i+'" '+(i===P.arena?'selected':'')+'>'+v+'</option>'))+'</select> Scoring <select onchange="P.speed=+this.value;save()">'+join(['Normal','Fast','Instant'].map((v,i)=>'<option value="'+i+'" '+(i===(P.speed||0)?'selected':'')+'>'+v+'</option>'))+'</select></div><p>Blue is energy. Gold is projected scoring. Your opponent’s choices can change it. Click a player for details. A green link gives both partners +1 before multipliers. Debut and Activate Power changes last this round unless marked permanent.</p><div class=row>'+btn('How to play','guide()')+btn(online22()?'Leave & resume later':'Clubhouse',online22()?'leave22()':'L.close();go()')+(online22()?btn('Concede','concede22()'):match?btn('Concede',"if(confirm('End this match?')){quit38();match=false;L.close();go()}"):'')+'</div><p>'+M.history.map((h,i)=>btn('R'+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).join(' ')+'</p>')
+ show('<small>League of GOATs · Beta 0.41</small><h2>Match controls</h2>'+(M.mode==='campaign'?btn(get17(namespace17()+'-quiet7')?'Show Rookie tips':'Hide Rookie tips', "put17(namespace17()+'-quiet7',!get17(namespace17()+'-quiet7'));L.close();board()"):'')+(M?.lesson7?btn('Save lesson and leave','exit7()'):'')+(M?.ai37!=null?'<p>'+versus22()+' · AI · '+tiers37[M.ai37%5]+'<br>'+styles37[Math.floor(M.ai37/5)][1]+'</p>':'')+'<div class=row><button onclick="soundSwitch();settings8()">'+(P.sound?'Sound on':'Sound off')+'</button></div><p></p><p><label><input type=checkbox '+(P.motion13!==false?'checked':'')+' onchange="P.motion13=this.checked;save()"> Scoring effects</label></p>'+method12()+btn('Test audio','testSound12()')+' <span id=audio12>'+audioLabel()+'</span><div class=row>Arena <select onchange="P.arena=+this.value;save();board()">'+join(arenas.map((v,i)=>'<option value="'+i+'" '+(i===P.arena?'selected':'')+'>'+v+'</option>'))+'</select> Scoring <select onchange="P.speed=+this.value;save()">'+join(['Normal','Fast','Instant'].map((v,i)=>'<option value="'+i+'" '+(i===(P.speed||0)?'selected':'')+'>'+v+'</option>'))+'</select></div><p>Blue is energy. Gold shows Power. Your opponent’s choices can change it. Click a player for details. A gold ∞ gives both partners +1 Power while they share the field. Debut and Activate Power changes last this round unless marked permanent.</p><div class=row>'+btn('How to play','guide()')+btn(online22()?'Leave & resume later':'Clubhouse',online22()?'leave22()':'L.close();go()')+(online22()?btn('Concede','concede22()'):match?btn('Concede',"if(confirm('End this match?')){quit38();match=false;L.close();go()}"):'')+'</div><p>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).join(' ')+'</p>')
 }
 function details8(j,p){
  if(!M.s[j]?.f[p])return
@@ -5136,18 +5237,18 @@ function board(){hush28();
  else if(!s.coach&&s.h.some(c=>c.k===9))baseHint='Drop a coach on your coach bar'
  }
  }
- let controls='<div class=tools8>'+btn('Menu','settings8()','tiny')+'<button id=toggle12 class=tiny onclick="soundSwitch()">'+(!P.sound?'Sound off':soundFailure?'Retry audio':'Sound on')+'</button>'+(h?btn('Review R'+h.r,'review(0)','tiny'):'')+'</div>';
+ let controls='<div class=tools8>'+btn('Menu','settings8()','tiny')+'<button id=toggle12 class=tiny onclick="soundSwitch()">'+(!P.sound?'Sound off':soundFailure?'Retry audio':'Sound on')+'</button>'+(h?btn('Review round '+h.r,'review(0)','tiny'):'')+'</div>';
  let toolbar=phone17()?tools17(h,s,o,r,stageText):'<div class=bar8>'+controls+scorestrip([s.score,o.score],stageText,h?.scores)+'<div class=order8>'+(closed?stageText:priority31())+'<small>'+versus22()+' <span id=peer22>'+(online22()&&room22.ready[1]?'Locked':'')+'</span></small></div></div>';
  let visible=o.h.filter(y=>y.up).map(chip8);
  let line='<div class=info8><button class=rivals8 onclick="rivals8()">'+rival22()+' · '+o.h.length+(visible.length?' · '+visible.length+' shown':'')+'</button><div id=hint8 aria-live=polite>'+baseHint+'</div><span>You · '+s.h.length+'</span></div>';
  if(!closed)toolbar=toolbar.replace(scorestrip([s.score,o.score],stageText,h?.scores),'');
  let field='<div class="field pitch8 '+['wood','ice','grass','ring'][P.arena]+'">'+lane8(1,pr)+(closed?line:'<div class=mid42>'+scorestrip([s.score,o.score],stageText,null)+metering6(pr)+line+'</div>')+lane8(0,pr)+'</div>';
  if(M.half)return break10(toolbar,field,s,o)
- if(M.done){A.innerHTML='<div id=broadcast class="studio8 break10">'+toolbar+recap11()+'<details><summary>Final field</summary>'+field+'</details></div>';return}
+ if(M.done){A.innerHTML='<div id=broadcast class="studio8 break10 end7">'+recap11()+'<details><summary>Final field</summary>'+field+'</details></div>';return}
  let buttons=M.done?'':energy6(pr) +subLabel()+'<span class=stretch8></span>'+command+btn('Undo','plan.pop();choose(-1)','',!plan.length)+btn(plan.length?'Lock in':'Pass round','lock()','hot');
  A.innerHTML='<div id=broadcast class=studio8>'+toolbar+field+(M.done?'<div class=finish8><h2>'+(M.won?'Victory':'Defeat')+' · '+(s.score===o.score?M.reason:Math.abs(s.score-o.score)+' point margin')+'</h2>'+btn('Clubhouse','go()')+btn('Play again','launch()','hot')+btn('Box score',"show(box())")+'</div>':phone17()?action17(pr)+bench17(s):'<div class=actions8>'+buttons+'</div>'+bench17(s))+'</div>'
  if(P.motion13===false)A.querySelector('.studio8')?.classList.add('still26')
- open26();watch27(pr);mark31();mark36(pr);guide36(pr)
+ open26();watch27(pr);mark31();mark36(pr);guide36(pr);if(M.lesson7)coach7(pr)
 }
 
 function rivals8(){let o=M.s[1],cards=o.h.filter(x=>x.up);show('<small>'+rival22()+' bench · '+o.h.length+' cards</small><h2>Face-up substitutes</h2>'+(cards.length?cards.map(x=>'<p><b>'+x.n+'</b> · '+rulesText(x)+'</p>').join(''):'No revealed cards.')+'<p>'+(o.h.length-cards.length)+' hidden</p>')}
@@ -6242,7 +6343,7 @@ function catalog32(){return P.career.collection32??={v:1,records:{},awards:[],ba
 function log32(appeared){
  const {rows,best}=totals32(),db=catalog32(),mine=rows.filter(x=>!x.j)
  const stamp=new Date().toISOString().slice(0,10)
- M.career32=[]
+ M.career32=[];feats7(db,best)
  for(const i of appeared){
  if(!D[i])continue
  let z=db.records[i]??={g:0,w:0,p:0,a:0,s:0,m:0,c:0,h:[],r:null,b:null}
@@ -6392,7 +6493,7 @@ function art31(k){
  let sym={coin:'G',legacy:'✦',pack:'LG',card:'?',foil:'✧',choice:'III',legend:'♛'}[k]
  return '<span aria-hidden=true class="art31 '+k+'31"><i>'+sym+'</i></span>'
 }
-function tabGo31(t){tab31=t;offset31=0;L.close();go(7);window.scrollTo(0,0)}
+function tabGo31(t){if(t==='Duos'){t='Albums';album7=1}tab31=t;offset31=0;L.close();go(7);window.scrollTo(0,0)}
 function milestones181(){tabGo31('Journey')}
 function road181(post=false){
  const v=roadValue19(),l=level31(),n=ready31(),xp=post&&M?.earned31
@@ -6404,7 +6505,7 @@ function help31(){
 }
 function journey31(){
  const v=roadValue19(),l=level31(),c=P.career,n=ready31(),first=c.road19+1,from=Math.max(1,first+offset31),end=from+11
- let top='<div class=line31><h2>Collection Road</h2>'+btn('How it works','help31()','tiny')+'</div>'
+ let top='<div class=routes7>'+btn('Missions','mission25()')+btn('Mastery','mastery12()')+btn('Career','menu25()')+'</div>'+milestones7()+'<div class=line31><h2>Collection Road</h2>'+btn('How it works','help31()','tiny')+'</div>'
  if(!economy24())top+='<p class=gate31>Rewards open after three matches · '+played24()+'/3 complete. Your XP counts now.</p>'
  if(n>1)top+=btn('Claim all · '+n,'claim31('+first+',true)','hot')
  if(from>1)top+=btn('↑ Earlier','offset31=Math.max(1-'+first+',offset31-12);go(7);window.scrollTo(0,0)','tiny')
@@ -6418,13 +6519,14 @@ function journey31(){
  return top+'<div class=track31>'+rows+'</div>'+btn('Explore the next 12 levels ↓','offset31='+(end+1-first)+';go(7);window.scrollTo(0,0)','wide31')
 }
 function binder31(){
- return '<div class=line31><h2>First edition</h2></div><div class=filters31><input id=search31 placeholder="Find a card or ability" aria-label="Search binder" oninput="search31=this.value;page31=0;bookGrid31()"><select aria-label="Sport" onchange="group31=+this.value;page31=0;bookGrid31()">'+['All sports',...groups].map((t,i)=>'<option value="'+(i-1)+'" '+(group31===i-1?'selected':'')+'>'+t+'</option>').join('')+'</select></div><div class=tog31>'+['All','Owned','Missing','Wishlist'].map(t=>btn(t+(t==='Wishlist'?' '+wish31().length:''),"status31='"+t+"';page31=0;go(7)",status31===t?'hot tiny':'tiny')).join('')+'</div><div id=grid31></div>'
+ return '<div class=line31><h2>First edition</h2><select aria-label="Sort binder" onchange="order7=+this.value;page31=0;bookGrid31()">'+['Number','Energy','Power','Name','Mastery'].map((t,i)=>'<option value="'+i+'" '+(i===order7?'selected':'')+'>'+t+'</option>').join('')+'</select></div><div class=filters31><input id=search31 placeholder="Find a card or ability" aria-label="Search binder" oninput="search31=this.value;page31=0;bookGrid31()"><select aria-label="Sport" onchange="group31=+this.value;page31=0;bookGrid31()">'+['All sports',...groups].map((t,i)=>'<option value="'+(i-1)+'" '+(group31===i-1?'selected':'')+'>'+t+'</option>').join('')+'</select></div><div class=tog31>'+['All','Owned','Missing','Wishlist'].map(t=>btn(t+(t==='Wishlist'?' '+wish31().length:''),"status31='"+t+"';page31=0;go(7)",status31===t?'hot tiny':'tiny')).join('')+'</div><div id=grid31></div>'
 }
 function bookGrid31(){
  if(!$('grid31'))return
  const w=wish31(),norm=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
  const scope=D.filter(x=>group31===-1||x.k===group31),owned=i=>P.own.includes(i)
  const ids=scope.filter(x=>norm(x.n+' '+x.t+' '+groups[x.k]).includes(norm(search31.trim()))&&(status31==='All'||(status31==='Wishlist'?w.includes(x.i):owned(x.i)===(status31==='Owned')))).map(x=>x.i)
+ if(order7)ids.sort((a,b)=>[0,D[a].c-D[b].c||D[a].p-D[b].p,D[b].p-D[a].p,0,(P.xp[b]||0)-(P.xp[a]||0)][order7]||D[a].n.localeCompare(D[b].n))
  let pages=Math.max(1,Math.ceil(ids.length/12));page31=Math.min(page31,pages-1)
  const nav='<div class=line31>'+btn('← Prev','page31--;bookGrid31();window.scrollTo(0,0)','tiny',!page31)+'<b>'+ids.length+' cards · '+(page31+1)+' / '+pages+'</b>'+btn('Next →','page31++;bookGrid31();window.scrollTo(0,0)','tiny',page31>=pages-1)+'</div>'
  $('grid31').innerHTML=(group31===-1?'':'<small>'+scope.filter(x=>owned(x.i)).length+' of '+scope.length+' collected</small>')+progress12(scope.filter(x=>owned(x.i)).length,scope.length)+(ids.length?nav+'<div class=pages31>'+ids.slice(page31*12,page31*12+12).map(i=>'<div class="pocket31 '+(owned(i)?'':'missing31')+'">'+tile(i)+'<span>#'+String(i+1).padStart(3,'0')+(owned(i)?' · '+rare(i):w.includes(i)?' ★':' · Missing')+'</span></div>').join('')+'</div>'+nav:'<p>Nothing here yet. Tap a missing card to add it to your wishlist.</p>')
@@ -6432,7 +6534,7 @@ function bookGrid31(){
 function collection251(){
  const c=P.career,l=level31(),v=roadValue19(),n=ready31()
  let featured=[...new Set([...P.fav,...P.own.slice().sort((a,b)=>tier(b)-tier(a)||(P.xp[b]||0)-(P.xp[a]||0))])].filter(i=>P.own.includes(i)).slice(0,3)
- A.innerHTML='<div class="collection251 museum31"><div class=line31><h1>Collection</h1><b>'+P.own.length+' / 300</b></div><div class=tabs31>'+['Journey','Binder','Albums','Duos','Showcase'].map(t=>btn(t+(t==='Journey'&&n?' • '+n:(t==='Albums'&&albums32.some((_,k)=>due32(k)||more39(k))||t==='Duos'&&pairs.some((p,k)=>rounds39(p)>=10&&full39(p)&&!marks39().includes('d'+k))||t==='Showcase'&&goals39().some(([,a,b],k)=>a>=b&&!marks39().includes('g'+k)))?' •':''),"tabGo31('"+t+"')",tab31===t?'active31':'')).join('')+'</div>'+(tab31==='Duos'?duos39():tab31==='Albums'?albumsView32():tab31==='Binder'?binder31():'<div class=hero31><div><small>Collector level '+l+'</small><h2>'+rank31()+'</h2><b>'+escapeName(nick17||'Guest')+'</b>'+progress12(v%50,50)+'<span>'+v%50+' / 50 XP · Lv '+(l+1)+'</span></div><div class=fan31>'+[featured[1],featured[0],featured[2]].filter(i=>i!=null).map(i=>tile(i,'','mini31')).join('')+'</div></div>'+(tab31==='Journey'?journey31():case31()))+'</div>'
+ A.innerHTML='<div class="collection251 museum31"><div class=line31><h1>Collection</h1><b>'+P.own.length+' / 300</b></div><div class=tabs31>'+['Journey','Binder','Albums','Showcase'].map(t=>btn(t+(t==='Journey'&&n?' • '+n:(t==='Albums'&&albums32.some((_,k)=>due32(k)||more39(k))||t==='Albums'&&pairs.some((p,k)=>rounds39(p)>=10&&full39(p)&&!marks39().includes('d'+k))||t==='Showcase'&&goals39().some(([,a,b],k)=>a>=b&&!marks39().includes('g'+k)))?' •':''),"tabGo31('"+t+"')",tab31===t?'active31':'')).join('')+'</div>'+(tab31==='Albums'?albums7():tab31==='Binder'?binder31():'<div class=hero31><div><small>Collector level '+l+'</small><h2>'+rank31()+'</h2><b>'+escapeName(nick17||'Guest')+'</b>'+progress12(v%50,50)+'<span>'+v%50+' / 50 XP · Lv '+(l+1)+'</span></div><div class=fan31>'+[featured[1],featured[0],featured[2]].filter(i=>i!=null).map(i=>tile(i,'','mini31')).join('')+'</div></div>'+(tab31==='Journey'?journey31():case31()))+'</div>'
  if(tab31==='Binder'){$('search31').value=search31;bookGrid31()}
 }
 function priority31(){
@@ -6454,7 +6556,7 @@ function mark31(){
 }
 function case31(){
  const f=P.fav.filter(i=>P.own.includes(i)),c=P.career
- return awards39()+'<div class=stats31><div><b>'+P.own.length+'</b>Cards</div><div><b>'+P.own.reduce((n,i)=>n+editions(i).length-1,0)+'</b>Finishes</div><div><b>'+crests20().length+' / '+groups.length+'</b>Full sets</div></div><div class=line31><h2>Display case</h2>'+(f.length>1?btn('Arrange','arrange32()','tiny'):'')+btn('Mastery','mastery12()','tiny')+'</div><div class=case31>'+range(5).map(j=>f[j]!=null?tile(f[j],'','mini31'):btn('+','pickPin31()','empty31')).join('')+'</div><p class=pill31>Tap + to pin a favorite. First pin takes center stage. Tap a card to change its finish or unpin it.</p>'+medals20()+btn('Club leaders ↗','leaders32()','wide31')+'<h3>First edition</h3>'+groups.map((g,k)=>{
+ return milestones7()+awards39()+'<div class=stats31><div><b>'+P.own.length+'</b>Cards</div><div><b>'+P.own.reduce((n,i)=>n+editions(i).length-1,0)+'</b>Finishes</div><div><b>'+crests20().length+' / '+groups.length+'</b>Full sets</div></div><div class=line31><h2>Display case</h2>'+(f.length>1?btn('Arrange','arrange32()','tiny'):'')+btn('Mastery','mastery12()','tiny')+'</div><div class=case31>'+range(5).map(j=>f[j]!=null?tile(f[j],'','mini31'):btn('+','pickPin31()','empty31')).join('')+'</div><p class=pill31>Tap + to pin a favorite. First pin takes center stage. Tap a card to change its finish or unpin it.</p>'+medals20()+btn('Club leaders ↗','leaders32()','wide31')+'<h3>First edition</h3>'+groups.map((g,k)=>{
  let cards=D.filter(x=>x.k===k),n=cards.filter(x=>P.own.includes(x.i)).length
  return '<button class="count19 set20" onclick="sport31('+k+')"><b>'+g+'</b>'+progress12(n,cards.length)+'<span>'+(n===cards.length?'♛ Complete':n+'/'+cards.length+' ↗')+'</span></button>'
  }).join('')+'<details><summary>Recent rewards</summary>'+(c.receipts19||[]).map(t=>'<p>Level '+(Number(t.n)+1)+' · '+escapeName(t.label)+'</p>').join('')+'</details>'
@@ -6478,14 +6580,14 @@ function path19(i){
 }
 function mastery12(){
  let ids=P.own.slice().sort((a,b)=>(P.xp[b]||0)-(P.xp[a]||0))
- show('<section class=hall19><small>Career · Mastery</small><h2>Every appearance counts</h2><p>Once per card per completed career or online match. Choose unlocked finishes on the card. Power stays the same.</p>'+ids.map(i=>{
+ show('<section class=hall19><small>Career · Mastery</small><h2>Every appearance counts</h2><p>Rookie at 1 game, Starter at 10, All-Star at 25, Hall of Famer at 75, and GOAT at 200. Finish unlocks follow their own milestones.</p><p>Once per card per completed career or online match. Choose unlocked finishes on the card. Power stays the same.</p>'+ids.map(i=>{
  let n=P.xp[i]||0,k=steps12.findIndex(v=>v>n)
- return '<div class=stat><div><b>'+D[i].n+'</b><br>'+(k<0?'Max mastery':n+' / '+steps12[k]+' · '+skins[foils12[k]]+progress12(n,steps12[k]))+'</div>'+btn('Career','record32('+i+')','tiny')+'</div>'
+ return '<div class=stat><div><b>'+D[i].n+'</b><br>'+(i<240?title7(n)+'<br>':'')+(k<0?'Max mastery':n+' / '+steps12[k]+' · '+skins[foils12[k]]+progress12(n,steps12[k]))+'</div>'+btn('Career','record32('+i+')','tiny')+'</div>'
  }).join('')+'</section>')
 }
 function finish19(best,top){
  let s=M.s
- return '<div class=star19>'+(best?tile(best.id,'inspect('+best.id+')','',null,'',best.j?0:P.wear[best.id]||0):'')+'<div><small>Final · '+(M.history.length===9?'Overtime':'Regulation')+'</small><h2>'+s[0].score+' – '+s[1].score+'</h2>'+(best?'<b>Game MVP · '+best.n+'</b><p>'+(best.j?rival22():'You')+' · '+best.pts+' scored · '+best.assist+' assisted · '+best.saved+' saved</p>':'')+(top?'<small>Biggest play · R'+top.r+'</small><br>'+(top.j?rival22():'You')+' · '+top.n:'')+'</div></div>'+(economy24()&&M.mode!=='practice'?road181(true):'')
+ return '<div class=star19>'+(best?tile(best.id,'inspect('+best.id+')','',null,'',best.j?0:P.wear[best.id]||0):'')+'<div><small>Final · '+(M.history.length===9?'Overtime':'Regulation')+'</small><h2>'+s[0].score+' – '+s[1].score+'</h2>'+(best?'<b>Game MVP · '+best.n+'</b><p>'+(best.j?rival22():'You')+' · '+best.pts+' scored · '+best.assist+' assisted · '+best.saved+' saved</p>':'')+(top?'<small>Biggest play · Round '+top.r+'</small><br>'+(top.j?rival22():'You')+' · '+top.n:'')+'</div></div>'+(economy24()&&M.mode!=='practice'?road181(true):'')
 }
 // Motion profiles affect the broadcast only. Gameplay always comes from the ledger.
 const plays19={
@@ -6766,7 +6868,7 @@ async function send22(op){
 }
 function final22(){
  let a=room22
- return '<section class="hall22 end22" id=broadcast><small>Game '+a.gameNo+' · '+a.code+'</small><h1>'+(M.reason==='Abandoned'?'No contest':M.won?'Victory':'Defeat')+'</h1>'+scorestrip(M.s.map(s=>s.score),M.reason==='Concession'?'Conceded':['Timeout','Abandoned'].includes(M.reason)?'Time expired':'Final')+'<p>'+escapeName(a.names[0])+' &nbsp; '+a.wins.join(' – ')+' &nbsp; '+escapeName(a.names[1])+' · Series</p><p class=notice20 id=reward221 role=status>'+rewardText221(a)+'</p><div class=row>'+btn('Rematch','send22(\'rematch\')','hot')+btn('Clubhouse','leave22()')+'</div><p>Both players must accept. Same decks, fresh draw.</p>'+(M.earned31?'<section class=road181><b>+'+M.earned31+' Collector XP · Level '+level31()+'</b>'+progress12(roadValue19()%50,50)+(ready31()?btn('View rewards','leave22();milestones181()','tiny'):'')+'</section>':'')+post32()+result26()+(M.history.length?'<details><summary>Scoring by round</summary>'+M.history.map(h=>'<h3>Round '+h.r+'</h3>'+totals(h)).join('')+'</details>'+box():'')+'</section>'
+ return '<section class="hall22 end22" id=broadcast><small>Game '+a.gameNo+' · '+a.code+'</small>'+result7(true)+'<p>'+escapeName(a.names[0])+' &nbsp; '+a.wins.join(' – ')+' &nbsp; '+escapeName(a.names[1])+' · Series</p><p class=notice20 id=reward221 role=status>'+rewardText221(a)+'</p><div class=row>'+btn('Rematch','send22(\'rematch\')','hot')+btn('Clubhouse','leave22()')+'</div><p>Both players must accept. Same decks, fresh draw.</p>'+(M.earned31?'<section class=road181><b>+'+M.earned31+' Collector XP · Level '+level31()+'</b>'+progress12(roadValue19()%50,50)+(ready31()?btn('View rewards','leave22();milestones181()','tiny'):'')+'</section>':'')+post32()+result26()+(M.history.length?'<details><summary>Scoring by round</summary>'+M.history.map(h=>'<h3>Round '+h.r+'</h3>'+totals(h)).join('')+'</details>'+box():'')+'</section>'
 }
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&active22()&&view===4)schedule22(150)})
 
@@ -7412,4 +7514,45 @@ body:has(#nav .i25) header #nav button span{font-size:clamp(10px,2.55vw,12px);le
 #app .studio8 .rack17 .fan17 .card .name{background:linear-gradient(transparent,#080b10ec 42%,#080b10 94%)!important}
 .pairLoss6{color:#ffda8a;font-weight:750}.pairLoss6:empty{display:none}
 @media(max-height:560px) and (orientation:landscape){#app .studio8 .mid42 .club .total6{display:none}}
+html:has(#app .studio8:not(.break10)),body:has(#app .studio8:not(.break10)){overflow:hidden!important;overscroll-behavior:none!important;height:100dvh!important}
+#app .studio8:not(.break10){max-height:100dvh!important;box-sizing:border-box;overscroll-behavior:none}
+@media(orientation:portrait) and (min-height:700px){
+#app .studio8:not(.break10):not(.replay18):has(.mid42){grid-template-rows:38px minmax(0,1fr) 58px clamp(155px,28dvh,255px)!important}
+#app .studio8 .field.pitch8 .lane8{column-gap:1.38vw!important;padding-inline:.6%!important}
+#app .studio8 .pitch8 .lane8 :is(.card.court16,.vacant,.empty,.livecell){max-height:min(17.4vw,100%)!important}
+}
+#app .studio8 .help7{cursor:pointer;color:#ffdb85!important;font-weight:750!important;font-size:clamp(10px,2.7vw,15px)!important}
+#app .studio8 .focus7{outline:2px solid #93f9e7!important;outline-offset:1px}
+.card.premium13 .rule14.wide7>span{font-size:5cqw!important;line-height:1.1!important}
+#app .studio8:not(.break10){max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom))!important}
+@media(orientation:portrait) and (min-height:700px){
+#app .studio8 .rack17 .fan17 .card{width:min(21vw,48cqh,calc(108cqw / var(--n6)))!important}
+}
+.hub25 .prize6{background:linear-gradient(105deg,#f4cf7924,transparent);border-inline-start:2px solid #ffdb90!important}
+#app .tabs31{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.routes7{display:flex;gap:6px;margin:12px 0}.routes7 button{flex:1;min-height:44px;padding:6px}
+.sport7{display:block;text-align:left;width:100%;background:none;border:0;border-bottom:1px solid #fff2;border-radius:0;padding:15px 0}.sport7 b{float:right;color:#ffdc90}
+.honors7,.analysis7{margin:14px 0;border-block:1px solid #efcc802e;padding:13px 0}
+.honors7 div{color:#bac5d0;padding:6px 0}.honors7 b{display:block;color:#f7db99}
+#app .end7{display:block!important;height:auto!important;max-height:none!important;overflow:visible!important}
+.final7,.podium7{width:100%;max-width:920px;margin:auto}
+.podium7{display:flex;align-items:center;justify-content:center;gap:5%;padding:26px 3%;background:radial-gradient(ellipse at 25% 50%,#617c994f,transparent 70%),linear-gradient(#0b111b,#07090e);border-block:1px solid #efd08866;text-align:left;overflow-wrap:anywhere}
+.podium7.win7{background:radial-gradient(ellipse at 20% 50%,#d9ad5f55,transparent 68%),linear-gradient(#17150f,#090c10)}
+#app .podium7 .card{width:31%!important;max-width:190px!important;flex:none;transform:rotate(-5deg);box-shadow:0 12px 22px #0008}
+#app .podium7 h2{font:italic 900 clamp(26px,6vw,64px)/1 system-ui;letter-spacing:-.05em;margin:5px 0;color:white}
+.podium7 strong{color:#ffdf91;font-size:clamp(22px,5vw,54px);font-variant-numeric:tabular-nums}
+.podium7 p,.podium7 span{font-size:clamp(12px,2.9vw,16px);margin:6px 0;line-height:1.4}
+.podium7 span{color:#abdcd5}.actions7{margin:16px 0}.actions7 .hot{flex:1;min-height:48px}.marks7{color:#ffd584}
+#app .podium7 .card .rule14{display:none!important}
+#app .podium7 .card .name{inset:auto 0 2%!important;height:27%!important;align-content:center!important;background:linear-gradient(transparent,#070910 25%)!important;gap:0!important}
+#app .podium7 .card .name span{line-height:1.04!important;margin:0!important}
+#app .podium7 .card .first13{font-size:6cqw!important}
+#app .podium7 .card .last13{font-size:min(12cqw,var(--size))!important}
+#app .podium7 .card .name em{font-size:5cqw!important}
+#app .podium7 .card .portrait{height:81%!important}
+#app .podium7 .card:before{background:linear-gradient(0deg,#070910 19%,transparent 35%)!important}
+#app .rail6 .prize6{background:linear-gradient(105deg,#f4cf791a,transparent)!important}
+#app .actions7{display:flex;flex-wrap:wrap}
+#app .actions7 button{min-height:44px}
+@media(max-width:540px){#app .actions7 .hot{flex:1 0 100%}#app .actions7 button:not(.hot){flex:1;padding:4px;font-size:13px}}
 </style></html>
