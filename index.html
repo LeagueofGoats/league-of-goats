@@ -2265,7 +2265,7 @@ function effect(g,j,i,k,entry=false){
  case 277:case 285:break // checked before resolution by validate
  case 278:o.silent=true;break
  case 279:s.replay=true;break
- case 280:{let w=strongest(self().filter(t=>t.loss),t=>t.loss);if(w)s.f[w.k].loss=0;draw(s);break}
+ case 280:{let w=strongest(self().filter(t=>!t.guard&&s.f[t.k].loss>0),t=>Math.min(t.loss,s.f[t.k].loss));if(w){let t=s.f[w.k];t.loss=0;t.mods=t.mods.filter(m=>m[1]>=0)};draw(s);break}
  case 281:s.guard=true;break
  case 282:case 283:case 286:s.h.forEach(t=>t.ready=0);if(i===283)s.injury=true;if(i===286){s.extra++;draw(s)}break
  case 284:s.timeout=true;draw(s);break
@@ -2557,6 +2557,7 @@ function row(w){
   }
   if(remaining)lines.push('−'+remaining+' Power')
  }
+ if(w.guard&&w.requests.length)lines.push('Protected from '+w.requests.map(([id])=>label(id)).join(', '))
  if(w.stopped)lines.push('scoring blocked')
  return {id:w.id,n:label(w.id),p:w.p,why:lines.join(' · ')}
 }
@@ -2565,11 +2566,25 @@ function report(g,plans){
  function observe(j,move,run){
   const [id,k,act]=move,x=C[id],s=g.s[j],old=s.f[k],before=[project(g,0),project(g,1)],notes=[],hits=[],edits=[]
   const extra=s.extra,count=s.deck.length,mark=s.direct.length
+  if([116,136,151,164,167,235,275].includes(id)){
+   const rival=before[1-j].find(w=>w.k===k)
+   if(!rival)notes.push('No rival in slot '+(k+1)+' at reveal')
+   else if(rival.guard)notes.push('Protected · '+label(rival.id))
+   else if(!rival.power)notes.push('Already at 0 Power')
+   else if(rival.id===104&&!g.s[1-j].f[k].ignored&&on(g.s[1-j],g.s[1-j].f[k])&&!rival.requests.length&&(id!==167||C[rival.id].p>x.p))notes.push('First penalty ignored')
+  }
   run()
   if(count>s.deck.length)notes.push('Drew '+(count-s.deck.length))
   if(s.extra>extra)notes.push('Next round Energy +'+(s.extra-extra))
   for(let seat of [0,1])for(let w of project(g,seat)){
    let was=before[seat].find(t=>t.id===w.id)
+   if(!was&&seat===j&&w.id===id&&w.loss&&w.defense6?.length){
+    let left=w.loss
+    for(const [src,v] of w.defense6){if(!left)break
+     const n=Math.min(left,v);left-=n
+     notes.push('−'+n+' Power · '+label(src))
+    }
+   }
    if(!was||was.p===w.p)continue
    hits.push([seat,w.k]);edits.push({id:w.id,k:seat,old:was.p,now:w.p,blocked:w.stopped})
   }
@@ -2596,10 +2611,10 @@ function report(g,plans){
     if(i!==w.id&&i<240&&v>0&&!w.stopped)credit[j].push({id:i,d:v,type:'assist',target:label(w.id)})
    }
    let left=w.loss
-   for(let [i,v] of [...w.mods.filter(t=>t[1]<0).map(([i,v])=>[i,-v]),...w.requests]){
-    if(!left||i>=240)continue
+   for(let [i,v] of w.defense6||[]){
+    if(!left)break
     const d=Math.min(left,v);left-=d
-    if(d>0)credit[1-j].push({id:i,d,type:'saved',target:label(w.id)})
+    if(d>0&&i<240&&!w.stopped)credit[1-j].push({id:i,d,type:'saved',target:label(w.id)})
    }
   }else if(w.type!=='coach'){
    let e=events.find(e=>e.j===j&&e.id===w.id&&e.tag!=='Ability'&&!e.accounted)
@@ -3636,7 +3651,7 @@ function result7(online=false){document.querySelectorAll('.glide40').forEach(n=>
  const next=b.w===7?'Draft champion':b.phase==='end'?'Run complete':b.phase==='buy'?(b.paid?'Buyback · 50 coins':'One free buyback available'):b.phase==='upgrade'?'Choose a reinforcement':b.w>=6?'One win to the title':'Reinforcement at '+(2+2*Math.floor(b.w/2))+' wins'
  h+='<div class=progressC11><strong>'+b.w+' W &nbsp; '+b.l+' L</strong><div class=track10>'+range(7).map(k=>'<i class="'+(b.w>k?'won10':'')+'">'+(k===6?'★':k+1)+'</i>').join('')+'</div>'+next+(b.prize?'<p>+'+b.prize.coins+' coins · +'+b.prize.packs+' packs'+(b.prize.tickets?' · +1 ticket':'')+'</p>':'')+'</div>'
  }
- return h+((M.rank18||a?.draft10||a?.quick&&!a.direct)?road18.end(alpha17.key18()):'')+'</section>'+(M.badges7?.length?'<p class=marks7>★ '+M.badges7.join(' · ')+'</p>':'')
+ return h+((M.mode==='circuit'||M.rank18||a?.draft10||a?.quick&&!a.direct)?road18.end(alpha17.key18()):'')+'</section>'+(M.badges7?.length?'<p class=marks7>★ '+M.badges7.join(' · ')+'</p>':'')
 }
 // C9. One profile surface. No credentials or economy fields in the social cache.
 let socialC9={},ownerC9='',filterC9=0,busyC9=false,lastC9=0,latestC9=0
@@ -4749,7 +4764,7 @@ function circuit38(level=record38().tier){
  const star=deck.filter(i=>i<240).sort((a,b)=>D[b].c-D[a].c)[0]
  const active=book().decks[book().active]
  show('<section class="clubs37 cup38" style="--ink:'+palette37[t]+'"><small>Single player &nbsp; / &nbsp; Tour '+(Math.floor(c.w/5)+1)+'</small><h2>GOAT Circuit</h2>'+
- '<div class=route38><div class=spread><b>'+c.w%5+' / 5 wins</b><span>+20 coins at five</span></div>'+track38(c)+'</div>'+
+ '<small>Season XP · No rank changes</small><div class=route38><div class=spread><b>'+c.w%5+' / 5 wins</b><span>+20 coins at five</span></div>'+track38(c)+'</div>'+
  '<div class=levels37>'+tiers37.map((v,i)=>'<button aria-pressed="'+(level===i)+'" onclick="circuit38('+i+')">'+v+'</button>').join('')+'</div>'+
  '<article class=spot38><div class=art38>'+tile(star,'inspect('+star+')')+'</div><div><small>'+(boss?'Final · ':'')+tiers37[id%5]+' AI</small><h3>'+team+'</h3><b>'+style+'</b><p>'+hint+'</p></div></article>'+
  '<div class=spread><b>'+escapeName(active.name)+' · '+P.deck.length+'/18</b>'+btn('Change','L.close();go(0)','tiny')+'</div>'+
@@ -4793,7 +4808,7 @@ function award38(){
  M.earned31=roadValue19()-before
  notes.push('+'+M.earned31+' Collector XP')
  msg=notes.filter(Boolean).join(' · ')
- M.progress='<div class=route38><div class=spread><b>Tour '+(Math.floor(c.w/5)+1)+' · '+c.w%5+'/5 wins</b><span>'+c.row+' win streak</span></div>'+track38(c)+'</div>'
+ M.progress='<small>Season XP · No rank changes</small><div class=route38><div class=spread><b>Tour '+(Math.floor(c.w/5)+1)+' · '+c.w%5+'/5 wins</b><span>'+c.row+' win streak</span></div>'+track38(c)+'</div>'
  save()
 }
 let auto38=true,search38=null,ending38=false,manual38=false,retry38=0,cancel38=false
@@ -4924,7 +4939,7 @@ function break10(toolbar,field,s,o){
  A.innerHTML='<div id=broadcast class="studio8 break10">'+toolbar+'<section class=swap10><small>Halftime · Bench only</small><h2>'+(limit?'Swap up to '+limit+' '+(limit===1?'card':'cards'):'Ready for round 5')+'</h2><p>'+line+'</p><p>Your field stays in place. Face-up cards stay on your bench. Rest is cleared. Swaps never use substitutions.</p></section><div class=decision10><div role=status><b>'+n+' / '+limit+' selected</b> · '+(limit?status:'No swaps available')+'</div>'+btn(n?'Swap '+n+' & start Round 5':'Keep all & start Round 5','secondHalf()','hot')+'</div>'+hand8(s,o)+'<details><summary>Review the field</summary>'+field+'</details></div>'
 }
 
-function rules(){A.innerHTML='<article><small>Rulebook · C18</small><h1>Win on cumulative points</h1><p>Road to GOAT combines ranked AI and Quick Match. Earn stars for rank and XP for free season rewards. Friendly games and training stay unranked. Draft earns XP. See your profile for standings and season history.</p>'+(match?'':btn('Guided match','introduce7()','hot'))+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
+function rules(){A.innerHTML='<article><small>Rulebook · C18.1</small><h1>Win on cumulative points</h1><p>Road to GOAT combines ranked AI and Quick Match. Earn stars for rank and XP for free season rewards. Friendly games and training stay unranked. Draft and GOAT Circuit earn seasonal XP without changing rank. See your profile for standings and season history.</p>'+(match?'':btn('Guided match','introduce7()','hot'))+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
 ['Set your roster','Choose 18 unique cards. Start with five and hold up to seven. Include a 1-energy athlete to guarantee an affordable opening option. The blue number is energy cost and gold is Power. Create decks in My decks. Choose Use this deck to keep it selected. Sort by energy, power, sport or name. Coaches occupy a separate slot. Plays resolve once.'],
 ['Deck report','Visit the Locker room and tap Deck report for Energy costs, chemistry, strategy, and suggested cards. Tap a bar to see cards at that cost. '],
 ['Reveal priority','Higher cumulative score reveals first. On ties, a random starting player gets odd rounds and the other gets even rounds. Look for the diamond on the scoreboard. Locking early does not change priority. All queued actions for one team resolve in order before the other team acts. Field scoring follows. A defensive Play can only target a new rival after that athlete enters.'],
@@ -5812,7 +5827,7 @@ function fx13(h,e,marks,nums,end){
  let entering=/^(Debut|Sub for)/.test(e.tag)&&['Ongoing','Clutch','Activate'].includes(x?.kind)
  bar.textContent=entering?chip8(x)+' · '+(e.tag.startsWith('Sub')?'Substitution':'In play'):x?.k===10?who+' · '+e.n:x?.sig?chip8(x)+'  ·  '+x.sig:e.n
  let summary=edits.length&&edits.length<=2?edits.map(z=>chip8(D[z.id])+' '+(z.blocked?z.old+' → 0 · blocked':signed(z.now-z.old)+' Power')).join('   /   '):edits.length?edits.length+' cards changed':''
- let detail=e.notes.filter(t=>/^(Drew|Next round|.* left slot)/.test(t)).map(t=>t.replace('Next round energy','Next energy')).join(' · ')
+ let detail=e.notes.filter(t=>/^(Drew|Next round|No rival|Protected|Already at|First penalty|−|.* left slot)/.test(t)).map(t=>t.replace('Next round energy','Next energy')).join(' · ')
  if(entering&&x.e===30&&!summary)detail='Every third round · Triple printed Power'
  if(e.tag==='End of round'&&!summary)detail=e.notes.join(' · ')
  if(e.tag==='Activation'&&!edits.length&&!direct&&!detail)detail=e.notes.length?e.notes.join(' · '):'No change'
@@ -7651,7 +7666,7 @@ function makeOffice17(api,esc,gift){
     h=line('Training games finished / started',ms.filter(x=>x.d.mode==='Tutorial'&&x.d.status==='final').length+' / '+ms.filter(x=>x.d.mode==='Tutorial').length)+line('Sessions / profiles',sessions.length+' / '+new Set(sessions.map(x=>x.who)).size)+line('Earliest observed match finished',[...first.values()].filter(x=>x.d.status==='final').length+' / '+first.size)+sum(ms,x=>x.d.mode+' · '+status(x))+sum(vis,x=>'Rookie wins '+(x.d.chapter??0)+' · training moves '+x.d.training)+details('Repeated screen visits · 4+ in one session',vis.filter(x=>Object.values(x.d.visits||{}).some(n=>n>=4)).map(x=>line(name(x.who),arr(x.d.views).map(i=>['Home','Locker','Packs','Collection','Match','Rooms','Queue'][i]||i).join(' → '))).join(''));break}
    case 'Seasons':h='<div id=manage18></div>';road18.office(people.map(x=>x.name));break
    case 'Gifts':h='<p>Delivered through league mail. Variants include the base card. Owned items stay unlocked once.</p>'+button('Entire league','all')+button('Clear','clear')+find+select('Reward',['coins','packs','tickets','card','variant','title'].map(x=>[x,x]))+'<div id=offFields></div>'+note;break
-   case 'Controls':h=arr(ops.settings).map(x=>line(x.k+' · '+x.v,when(x.until_at))).join('')+'<p>Notices are informational. Pauses apply to new starts. A player hold covers online matches and Draft. Zero hours clears a setting.</p>'+select('Key',[['news','Announcement'],['welcome','Welcome'],['maintenance','Maintenance notice'],['quick','Pause Quick Match'],['private','Pause rooms'],['friends','Pause challenges'],['draft','Pause Draft'],['hold','Player hold']])+'<label id=offTargetLabel hidden>Player '+select('Target',people.map(x=>[x.id,x.name]))+'</label><label>Hours <input id=offHours type=number min=0 max=720 value=24></label>'+note;break
+   case 'Controls':h=button('Remove announcement','removeNews')+arr(ops.settings).map(x=>line(x.k+' · '+x.v,when(x.until_at))).join('')+'<p>Notices are informational. Pauses apply to new starts. A player hold covers online matches and Draft. Zero hours clears a setting.</p>'+select('Key',[['news','Announcement'],['welcome','Welcome'],['maintenance','Maintenance notice'],['quick','Pause Quick Match'],['private','Pause rooms'],['friends','Pause challenges'],['draft','Pause Draft'],['hold','Player hold']])+'<label id=offTargetLabel hidden>Player '+select('Target',people.map(x=>[x.id,x.name]))+'</label><label>Hours <input id=offHours type=number min=0 max=720 value=24></label>'+note;break
   }
   dialog.scrollTop=0;root.innerHTML='<h2>'+tab+'</h2>'+h
   if($('offList'))list()
@@ -7683,7 +7698,7 @@ function makeOffice17(api,esc,gift){
   }else{
    Object.assign(p,{op:'set',key:$('offKey').value,hours:+$('offHours').value})
    if(p.key==='hold')p.target=$('offTarget').value
-   summary=p.key+' '+(p.target?name(p.target):'')+' · '+(p.hours?p.hours+' hours':'clear immediately')
+   summary=p.key==='news'&&!p.hours?'Remove announcement now':p.key+' '+(p.target?name(p.target):'')+' · '+(p.hours?p.hours+' hours':'clear immediately')
   }
   proposed=p;root.innerHTML='<h2>Confirm distribution or setting</h2><p>'+esc(summary)+'</p><p>'+esc(p.note)+'</p>'+button('Confirm','confirm','','hot')+button('Cancel','cancel')
  }
@@ -7718,6 +7733,9 @@ function makeOffice17(api,esc,gift){
      if(a==='give'){selected=new Set([v]);tab='Gifts';search=''}
      if(a==='all'||a==='clear'){selected=new Set(a==='all'?people.map(x=>x.id):[]);search='';$('offFind').value='';list();return message(selected.size+' selected')}
      if(a==='player'){const detail=await rpc('player',{id:v});player=v;data=detail}
+     if(a==='removeNews'&&tab==='Controls'){
+      $('offKey').value='news';$('offHours').value=0;$('offNote').value='';preview();dialog.scrollTop=0;return message('Remove the current Clubhouse announcement?')
+     }
      if(a==='preview'){dialog.scrollTop=0;preview();return message('Review carefully. Confirmed gifts cannot be recalled here.')}
      if(a==='confirm'&&proposed){const r=await rpc(proposed.op,proposed);proposed=null;tab='History';await load();return message(r)}
      draw()
@@ -7779,7 +7797,7 @@ const alpha17=(()=>{
   })
  }
  function begin(decks){
-  quiet(()=>{game=uid();M.rank18=road18.started()&&M.mode==='circuit';meta={rank18:M.rank18,mode:M.lesson7?'Tutorial':M.ai37!=null?'Circuit':M.mode,skill:M.ai37!=null?M.ai37%5:M.skill,chapter:M.chapter,seq:0,decks:decks.map(a=>a.slice())};update()})
+  quiet(()=>{game=uid();M.rank18=road18.started()&&M.mode==='circuit';meta={circuit181:M.mode==='circuit'&&!M.rank18,rank18:M.rank18,mode:M.lesson7?'Tutorial':M.ai37!=null?'Circuit':M.mode,skill:M.ai37!=null?M.ai37%5:M.skill,chapter:M.chapter,seq:0,decks:decks.map(a=>a.slice())};update()})
  }
  function visit(n){
   quiet(()=>{
@@ -7893,7 +7911,7 @@ function paint(){
  const el=$('after18'),a=state?.last
  if(el&&a&&a.k===el.dataset.key){
  let up=tier(a.after_rank)>tier(a.before_rank)
- el.innerHTML='<button class="road18 '+(up?'up18':'')+'" onclick="road18.show()">'+badge(a.after_rank)+'<span><b>'+(up?esc(cfg().tiers[tier(a.after_rank)])+' ↑ ':a.mode.startsWith('Draft')?'Draft ':'Rank '+a.before_rank+' → '+a.after_rank)+' · +'+a.earned+' XP</b><small>'+name()+' · Level '+a.lvl+' · View rewards ›</small></span></button>'
+ el.innerHTML='<button class="road18 '+(up?'up18':'')+'" onclick="road18.show()">'+badge(a.after_rank)+'<span><b>'+(up?esc(cfg().tiers[tier(a.after_rank)])+' ↑ ':a.mode==='Circuit XP'?'Circuit':a.mode.startsWith('Draft')?'Draft ':'Rank '+a.before_rank+' → '+a.after_rank)+' · +'+a.earned+' XP</b><small>'+name()+' · Level '+a.lvl+' · View rewards ›</small></span></button>'
  }
 }
 async function sync(){
