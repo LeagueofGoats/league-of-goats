@@ -3334,7 +3334,7 @@ const namespace17=()=>user17?'log-user-'+user17:guest17
 function publicSave17(p){
  if(!p||!Array.isArray(p.own)||!Array.isArray(p.deck)||!p.career||!p.books?.[0]||/[<>]/.test(JSON.stringify(p).replace(/"name":"(?:[^"\\]|\\.)*"/g,'')))throw Error('Invalid save')
  p.books=[p.books[0],{active:0,decks:[{name:'Unavailable',cards:[]}]}]
- initBooks(p);migrateMastery203(p);return p
+ initBooks(p);migrateMastery203(p);normalizeCosmeticsW2(p);return p
 }
 function status17(v){if(!user17){road18.sync();ownC9();clearC9()}
  state17=v
@@ -3517,34 +3517,42 @@ function catalogView203(f=family203){
  let visible=list.filter(([i])=>!missing203||!g.owns(i,f))
  show('<small>Artist series &nbsp; / &nbsp; '+have+' of '+list.length+'</small><h2>'+skins[f]+'</h2><p>'+(price?price.toLocaleString()+' Legacy each · '+['5%','2%','0.8%','0.2%'][levels203[f]]+' per eligible five-card pack across this tier':'Only earned by completing albums')+'</p><div class=rail202>'+[31,28,32,29,33,34,35,30].map(j=>btn(skins[j],'catalogView203('+j+')',j===f?'hot':'tiny')).join('')+'</div><p>'+btn(missing203?'Show all':'Show missing only','missing203=!missing203;catalogView203()','tiny')+'</p><div class=grid202>'+(visible.map(([i])=>'<div>'+tile(i,'art202('+i+','+f+',-2)','mini31',null,'',f)+'<small>'+(g.owns(i,f)?'✓ Owned':P.own.includes(i)?price?'Craft':'Reward':'Base needed')+'</small></div>').join('')||'<p>Collection complete</p>')+'</div>')
 }
-function layerMenu203(i,f,k){
- const a=editions(i),pair=P.layers203?.[i]||[0,0]
- return '<div class="layers203">'+['Border','Effect'].map((name,j)=>'<label>'+name+'<select onchange="setLayer203('+[i,j,f,k].join(',')+',+this.value)">'+[0,...a.filter(v=>j?[1,2,3,27].includes(v):foils12.includes(v))].map(v=>'<option value="'+v+'" '+(pair[j]===v?'selected':'')+'>'+(v?skins[v]:'None')+'</option>').join('')+'</select></label>').join('')+'</div>'
+// W2: wear stores artwork only. layers203 stores independent [mastery border,effect].
+function cosmeticSlotW2(f){return f===0||f===10||f>=28&&f<=35?0:[4,5,6,7,8,9,12,13,14,15].includes(f)?1:[1,2,3,11,16,17,18,19,20,21,22,23,24,25,26,27].includes(f)?2:-1}
+function normalizeCosmeticsW2(p){
+ p.wear??={};p.layers203??={}
+ for(const i of p.own){
+  const f=p.wear[i]||0,j=cosmeticSlotW2(f)
+  if(j>0){const a=p.layers203[i]??=[0,0];if(!a[j-1])a[j-1]=f;p.wear[i]=0}
+ }
+ return p
 }
-function setLayer203(i,j,f,k,v){
- if(!P.own.includes(i)||!editions(i).includes(v)||v&&!(j?[1,2,3,27]:foils12).includes(v))return
- const a=(P.layers203??={})[i]??=[0,0];a[j]=v
- if((j?[1,2,3,27]:foils12).includes(P.wear[i]))P.wear[i]=0
- save();go(view);art202(i,f,k)
+function cosmeticChoicesW2(i){const a=editions(i);return [0,1,2].map(j=>[0,...a.filter(f=>f>0&&cosmeticSlotW2(f)===j)])}
+function cosmeticStateW2(i){return [P.wear[i]||0,...(P.layers203?.[i]||[0,0])]}
+function equipCosmeticW2(i,j,v){
+ if(!P.own.includes(i)||!Number.isInteger(v)||!cosmeticChoicesW2(i)[j]?.includes(v))return false
+ if(j===0)P.wear[i]=v
+ else (P.layers203??={})[i]??=[0,0],P.layers203[i][j-1]=v
+ return true
 }
-function trim203(i,s){
- let [b,e]=P.layers203?.[i]||[]
- if(foils12.includes(s))b=s
+function setCosmeticW2(i,j,v,k=-1){if(!equipCosmeticW2(i,j,v))return;save();go(view);art202(i,undefined,k);L.querySelectorAll('.cosmeticsW2 select')[j]?.focus()}
+function cosmeticsMenuW2(i,k){const state=cosmeticStateW2(i)
+ return '<div class="cosmeticsW2">'+['Artwork','Mastery border','Effect'].map((name,j)=>'<label>'+name+'<select aria-label="'+name+'" onchange="setCosmeticW2('+i+','+j+',+this.value,'+k+')">'+cosmeticChoicesW2(i)[j].map(v=>'<option value="'+v+'" '+(state[j]===v?'selected':'')+'>'+(v?skins[v]:['Standard','Default','None'][j])+'</option>').join('')+'</select></label>').join('')+'</div>'
+}
+function trim203(i,s,b=0,e=0){
  if(!b&&!e)return ''
- return '<span aria-hidden="true" class="trim203 fx203-'+(e||0)+'" style="--rim203:'+(metals13[b]||'transparent')+'"></span>'
+ return (e?'<span aria-hidden="true" class="finish13 effectW2 f'+e+'" style="--a:'+(metals13[e]||'#f8d78c')+'"></span>':'')+(b?'<span aria-hidden="true" class="trim203 borderW2" style="--rim203:'+metals13[b]+'"></span>':'')
 }
-function art202(i,f=P.wear[i]||0,k=-1){
- const g=gallery202(),owned=P.own.includes(i),has=g.owns(i,f),price=g.cost(i,f),m=foils12.indexOf(f)
- const known=editions(i),art=[0,...(g.stars.includes(i)?[28,29,30]:[]),...prints203.filter(p=>p[0]===i).map(p=>p[1]),...(dynasty13.includes(i)?[10]:[])]
- const rewards=[11,...albums32.flatMap((a,n)=>a[2][0]===i?[16+n,26]:[]),...(partner(D[i])!=null?[27]:[])]
- const label=['Collector','Premium','Elite','Immortal'][levels203[f]]
- const note=has?'Owned':!owned?'Collect the base card first':price?(f>3?'Five-card packs or Legacy':'Guaranteed foil slots or Legacy'):m>=0?steps12[m]+' appearances':f===30?'Complete '+D[i].n+' • Origins':f===35?'Complete '+g.sets.find(a=>a[2]===i&&a[3]===35)[0]:f===10?'Ladder milestone':f===11?'Collection Road':f===27?'Play 10 rewarded rounds with the linked pair':f===26?'Extended team album':albums32[f-16]?.[0]||'Exclusive reward'
- const options=(a)=>[...new Set(a)].map(v=>btn((g.owns(i,v)?'✓ ':'')+skins[v],'art202('+i+','+v+','+k+')',v===f?'hot':'tiny')).join('')
+function art202(i,f,k=-1){
+ normalizeCosmeticsW2(P)
+ const g=gallery202(),owned=P.own.includes(i),state=cosmeticStateW2(i),slot=cosmeticSlotW2(f),preview=f!=null&&f!==state[slot],has=g.owns(i,f),price=g.cost(i,f)
  const source=g.sets.findIndex(a=>a[2]===i&&(a[3]??30)===f)
- show('<div class=studio202>'+btn(k===-2?'← All artwork':k<0?'← Card details':'← Album',k===-2?'catalogView203()':k<0?'inspect('+i+')':'set202('+k+')','tiny')+'<div class=art202><div class=show>'+tile(i,'void(0)','',null,'',f)+'</div><div><small>'+rare(i)+' card · '+(label?label+' art':m>=0?'Mastery '+(m+1):f===30||f===35?'Exclusive art':f===0?'Standard':'Finish')+'</small><h2>'+skins[f]+'</h2><p>'+note+'</p>'+
- (has?btn((P.wear[i]||0)===f?'Equipped':'Equip','wear('+i+','+f+')','hot',(P.wear[i]||0)===f):price&&owned?btn('Craft · '+price.toLocaleString()+' Legacy','print202('+i+','+f+','+k+')','hot',!economy24()||P.dust<price):source>=0?btn('View album','set202('+source+')'):'')+
- '<p>'+P.dust.toLocaleString()+' Legacy available'+(owned&&!has&&price&&!economy24()?' · Complete three matches to craft':'')+'</p></div></div><small>Artwork</small><div class=rail202>'+options(art)+'</div>'+(owned?layerMenu203(i,f,k):'')+
- '<details '+(m>=0?'open':'')+'><summary>Mastery borders · '+(P.xp[i]||0)+' appearances</summary><div class=rail202>'+options([5,6,7,9])+'</div>'+path19(i)+'</details><details '+(!art.includes(f)&&m<0?'open':'')+'><summary>Foil, exclusive rewards &amp; archived finishes</summary><div class=rail202>'+options([1,...rewards,...known.filter(v=>v!==0&&!art.includes(v)&&![5,6,7,9].includes(v))])+'</div></details></div>')
+ const label=['Collector','Premium','Elite','Immortal'][levels203[f]]
+ const back=k===-2?'← All artwork':k<0?'← Card details':'← Album'
+ const backAction=k===-2?'catalogView203()':k<0?'inspect('+i+')':'set202('+k+')'
+ let selected=state.slice();if(preview&&slot>=0)selected[slot]=f
+ let info=preview?'<div class=previewW2><small>'+((label?label+' artwork':slot===1?'Mastery border':slot===2?'Effect':'Artwork'))+' · '+(has?'Owned':'Preview')+'</small><h3>'+skins[f]+'</h3>'+(!owned?'Collect the base card first.':has?btn('Equip '+skins[f],'setCosmeticW2('+i+','+slot+','+f+','+k+')','hot'):price?btn('Craft · '+price.toLocaleString()+' Legacy','print202('+i+','+f+','+k+')','hot',!economy24()||P.dust<price):source>=0?btn('View album','set202('+source+')'):'Earn this reward in play.')+btn('Back to equipped','art202('+i+',undefined,'+k+')','tiny')+'</div>':''
+ show('<div class="studio202 studioW2">'+btn(back,backAction,'tiny')+'<div class=art202><div class=show>'+tile(i,'void(0)','',null,'',selected[0],selected.slice(1))+'</div><div class=cosmeticInfoW2><small>'+rare(i)+' · '+groups[D[i].k]+'</small><h2>'+escapeName(D[i].n)+'</h2>'+ (owned?cosmeticsMenuW2(i,k):'<p>Collect this base card to customize it.</p>')+info+'<p class=cosmeticNoteW2>Artwork, border, and effect are cosmetic only.</p></div></div>'+(owned?'<div class=cosmeticFootW2>'+btn('Craft cards & variants','L.close();craft20()','hot')+btn('Browse artwork','catalogView203()','tiny')+btn('Career · '+(P.xp[i]||0)+' appearances','record32('+i+')','tiny')+'</div>':'')+'</div>')
 }
 let shelf203=0
 function sets202(){
@@ -3641,16 +3649,18 @@ function portrait(i,action=false,s=0){
  let x=p%5,y=Math.floor((p%20)/5)
  return '<span aria-hidden="true" class="portrait sheet'+Math.floor(p/20)+'" style="background-position:'+x*25+'% '+y*100/3+'%"></span>'
 }
-function edition13(i,owner=true){
- let s=owner&&P.wear[i];return s?foil13(s)+'<span class=ed13>'+skins[s]+'</span>':''
-}
+function edition13(i,owner=true){if(!owner)return '';const [s,b,e]=cosmeticStateW2(i);return trim203(i,s,b,e)}
 const metals13=['','#fcacaa','#58f4b4','#e3c6ff','#ffcc55','#dc9967','#d9e9ff','#f7cb59','#80f3ff','#cd9cff','#ff8361','#60ffe1','#67baff','#ff956d','#befffa','#f4db9a',...albums32.map(a=>a[3])]
 function style13(x,s){return '--rare202:'+['#a5b8c5','#65beff','#c79aff','#ffd57d'][tier(x.i)]+';--ink:'+colors[x.k]+';--a:'+(metals13[s]||['#a5b8c5','#65beff','#c79aff','#ffd57d'][tier(x.i)])}
 function foil13(s){return s&&!foils12.includes(s)?'<span class="finish13 f'+s+'" aria-hidden="true"></span>':''}
-function tile(i,f='',cls='',pow,extra='',s=P.wear[i]||0){
+function tile(i,f='',cls='',pow,extra='',s,layer){
+ if(s===undefined){[s,...layer]=cosmeticStateW2(i)}
+ else if(!layer){let j=cosmeticSlotW2(s);layer=[j===1?s:0,j===2?s:0];if(j>0)s=0}
+ const [border,effect]=layer
+
  let x=D[i],type=['ATH','COACH','PLAY'][Math.max(0,x.k-8)],ab=x.n.split(' '),last=ab.pop(),given=ab.join(' '),play=x.k===10
  if(['Jr.','III','II'].includes(last)&&ab.length){last=ab.pop()+' '+last;given=ab.join(' ')};let name=play?x.n:last,art=play?icon8(i):portrait(i,extra.slice(0,6)!=='Round ',s),sz=Math.min(play?11:13,(play?195:144)/Math.max(1,name.length))
- return '<button title="'+escapeName(x.n+' • '+x.t)+'" class="card premium13 '+cls+' k'+x.k+' finishType'+s+'" style="'+style13(x,s)+';--size:'+sz+'cqw" onclick="'+(f||'inspect('+i+')')+'">'+art+foil13(s)+trim203(i,s)+ (s===10&&dynasty13.includes(i)&&extra.slice(0,6)!=='Round '?'<span class=crest13>'+portrait(i,true,0)+'</span>':'')+'<span class=engrave13></span><span class=top><i>'+x.c+'</i><b>'+(x.k>=9?(x.k===9?'C':'P'):pow??x.p)+'</b></span>'+(partner(x)!=null&&extra.slice(0,6)!=='Round '?'<span class=chem16 title=Chemistry>∞</span>':'')+'<span class=num13>LG / '+String(i+1).padStart(3,'0')+' &nbsp;✦&nbsp; '+rare(i)+'</span><span class=name><span class=first13>'+(play?'PLAYBOOK':given||groups[x.k])+'</span><span class=last13>'+name+'</span><em>'+(s?skins[s]+' · ':'')+groups[x.k]+'</em></span>'+(extra.slice(0,6)==='Round '||cls==='mini31'?'':tileRules14(x))+(extra?'<span class=flag13>'+extra+'</span>':'')+'</button>'
+ return '<button title="'+escapeName(x.n+' • '+x.t)+'" class="card premium13 '+cls+' k'+x.k+' finishType'+s+'" style="'+style13(x,0)+(border?';--borderW2:'+metals13[border]:'')+';--size:'+sz+'cqw" onclick="'+(f||'inspect('+i+')')+'">'+art+trim203(i,s,border,effect)+ (s===10&&dynasty13.includes(i)&&extra.slice(0,6)!=='Round '?'<span class=crest13>'+portrait(i,true,0)+'</span>':'')+'<span class=engrave13></span><span class=top><i>'+x.c+'</i><b>'+(x.k>=9?(x.k===9?'C':'P'):pow??x.p)+'</b></span>'+(partner(x)!=null&&extra.slice(0,6)!=='Round '?'<span class=chem16 title=Chemistry>∞</span>':'')+'<span class=num13>LG / '+String(i+1).padStart(3,'0')+' &nbsp;✦&nbsp; '+rare(i)+'</span><span class=name><span class=first13>'+(play?'PLAYBOOK':given||groups[x.k])+'</span><span class=last13>'+name+'</span><em>'+(s?skins[s]+' · ':'')+groups[x.k]+'</em></span>'+(extra.slice(0,6)==='Round '||cls==='mini31'?'':tileRules14(x))+(extra?'<span class=flag13>'+extra+'</span>':'')+'</button>'
 }
 
 function go(n=0){alpha17.visit(n);hush28();if(n!==4)stopArena203();
@@ -3691,7 +3701,7 @@ function migrateMastery203(p){
 }
 function season12(now=new Date()){if(typeof user17==='string'&&user17)now=new Date(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),12)
  let c=P.career??={chapter:0,wins:0,played:0,best:0,comeback:0,dry:0,track:0,sports:[],legacy:Object.keys(P.xp).filter(i=>P.xp[i]>=10).map(Number)}
- migrateMastery203(P)
+ migrateMastery203(P);normalizeCosmeticsW2(P)
  let day=date12(now),season=day.split('-').slice(0,2).join('-'),mon=new Date(now);mon.setDate(mon.getDate()-(mon.getDay()+6)%7)
  if(c.season&&c.season!==season){c.last=P.level;P.level=0}
  c.season=season
@@ -4035,7 +4045,7 @@ function result7(online=false){document.querySelectorAll('.glide40').forEach(n=>
  const title=a?.draft10?'Draft Room':a?.friendly9?'Friendly':a?.quick?'Quick Match':a?'Private match':M.mode==='circuit'?'GOAT Circuit':M.mode==='campaign'?'Rookie Season':M.mode==='ladder'?'Solo ladder':'Exhibition'
  const stat=(v,label)=>v>0?'<span><b>'+v+'</b>'+label+'</span>':''
  let h='<section class="finishC11 '+(M.won?'wonC11':'')+'"><small>'+title+' &nbsp; / &nbsp; '+(M.history.length>8?'Overtime':'Final')+'</small><h1>'+outcome+'</h1><div class=scoreC11><div>You<strong>'+s[0].score+'</strong></div><i>–</i><div>'+rival22()+'<strong>'+s[1].score+'</strong></div></div><p>'+line+'</p>'
- if(best)h+='<div class=mvpC11>'+tile(best.id,'inspect('+best.id+')','',null,'',best.j?0:P.wear[best.id]||0)+'<div><small>Your MVP'+(overall===best?' · Game MVP':'')+'</small><h2>'+escapeName(best.n)+'</h2><div class=statsC11>'+stat(best.pts,'Scored')+stat(best.assist,'Assisted')+stat(best.saved,'Saved')+'</div></div></div>'
+ if(best)h+='<div class=mvpC11>'+tile(best.id,'inspect('+best.id+')','',null,'',best.j?0:P.wear[best.id]||0,best.j?[0,0]:cosmeticStateW2(best.id).slice(1))+'<div><small>Your MVP'+(overall===best?' · Game MVP':'')+'</small><h2>'+escapeName(best.n)+'</h2><div class=statsC11>'+stat(best.pts,'Scored')+stat(best.assist,'Assisted')+stat(best.saved,'Saved')+'</div></div></div>'
  if(overall&&overall!==best)h+='<small>Game MVP · '+escapeName(overall.n)+' · '+(overall.j?rival22():'You')+'</small>'
  if(top?.d>=10)h+='<p>Round '+top.r+' · '+escapeName(top.n)+'</p>'
  if(b){
@@ -4123,7 +4133,7 @@ function identityC9(name,v,own){
 }
 function cardsC9(v,own){
  const ids=(v.cards??(own?(P.fav||[]).filter(i=>P.own.includes(i)).slice(0,3):[])).filter(i=>D[i]&&(!own||P.own.includes(i)))
- return ids.length?'<div class=featureC9>'+ids.map(i=>tile(i,'inspect('+i+')','',null,'',own?P.wear[i]||0:0)).join('')+'</div>':''
+ return ids.length?'<div class=featureC9>'+ids.map(i=>tile(i,'inspect('+i+')','',null,'',own?P.wear[i]||0:0,own?cosmeticStateW2(i).slice(1):[0,0])).join('')+'</div>':''
 }
 function recordC9(a){
  let [w,l,h,b,s]=a||[0,0]
@@ -5074,18 +5084,18 @@ function inspect(i,notice=''){
  let scout33=L.open&&L.querySelector('.scout33')
  let link32=scout33?'<div class=scout33>'+btn('← Scouting report','strategy33()','tiny')+'</div>':back32!=null&&albums32[+back32]?'<div data-volume="'+Number(back32)+'">'+btn('← '+albums32[+back32][0],'album32('+Number(back32)+')','tiny')+'</div>':''
  let x=D[i],j=partner(x),owned=P.own.includes(i),xp=P.xp[i]||0,s=P.wear[i]||0,av=editions(i)
- show((notice?'<div class=notice20 role=status>'+notice+'</div>':'')+link32+'<div class=actions32>'+btn('Artwork & mastery','art202('+i+','+s+')','hot')+(owned?btn('Career · '+xp+' games','record32('+i+')','tiny')+(P.fav.indexOf(i)>0?btn('Set centerpiece','move32('+P.fav.indexOf(i)+',0)','tiny'):''):'')+'</div><div class=inspect13><div class=show>'+tile(i,'void(0)')+'</div><div><small>'+groups[x.k]+' · '+rare(i)+' · '+paths15[series15(i)]+'</small><h2>'+x.n+'</h2><b class=editionTitle13>'+skins[s]+' edition</b><p>'+rulesText(x)+'</p>'+trophyPath201(i)+tip20(x)+chemistry16(i)+(!owned?btn(wish31().includes(i)?'★ Remove from wishlist':'☆ Add to wishlist','toggle31('+i+')'):'')+(owned||dev?'<div class=row>'+(draft().cards.length===18&&!draft().cards.includes(i)?btn('Swap into deck','trade24('+i+')','hot',match):btn(draft().cards.includes(i)?'Remove':'Add to deck','edit('+i+')','hot',match))+(owned?btn(stars20().includes(i)?'★ Favorited':'☆ Favorite','favorite20('+i+')')+btn(P.fav.includes(i)?'Unpin':'Showcase','pin('+i+')','',!P.fav.includes(i)&&P.fav.length>=5):'')+'</div>'+path19(i)+'<small>Owned appearances · '+av.length+'</small>'+btn('Open artwork studio','art202('+i+','+s+')','tiny'):!eligible15(i)?'<p>'+(i===115?'Win Bronx October':rewards15.includes(i)?'Win Rookie game '+(rewards15.indexOf(i)+1):!economy24()?'Finish three matches to unlock crafting.':'Complete '+paths15[series15(i)-1]+' to unlock this card.')+'</p>':'<p>Balance · '+P.dust+' Legacy · '+(P.dust<craft(i)?(craft(i)-P.dust)+' more needed':(P.dust-craft(i))+' after crafting')+'</p>'+btn('Craft · '+craft(i)+' Legacy','make('+i+')','hot',P.dust<craft(i)))+'</div></div>')
+ show((notice?'<div class=notice20 role=status>'+notice+'</div>':'')+link32+'<div class=actions32>'+btn('Artwork & mastery','art202('+i+')','hot')+(owned?btn('Career · '+xp+' games','record32('+i+')','tiny')+(P.fav.indexOf(i)>0?btn('Set centerpiece','move32('+P.fav.indexOf(i)+',0)','tiny'):''):'')+'</div><div class=inspect13><div class=show>'+tile(i,'void(0)')+'</div><div><small>'+groups[x.k]+' · '+rare(i)+' · '+paths15[series15(i)]+'</small><h2>'+x.n+'</h2><b class=editionTitle13>'+skins[s]+' edition</b><p>'+rulesText(x)+'</p>'+trophyPath201(i)+tip20(x)+chemistry16(i)+(!owned?btn(wish31().includes(i)?'★ Remove from wishlist':'☆ Add to wishlist','toggle31('+i+')'):'')+(owned||dev?'<div class=row>'+(draft().cards.length===18&&!draft().cards.includes(i)?btn('Swap into deck','trade24('+i+')','hot',match):btn(draft().cards.includes(i)?'Remove':'Add to deck','edit('+i+')','hot',match))+(owned?btn(stars20().includes(i)?'★ Favorited':'☆ Favorite','favorite20('+i+')')+btn(P.fav.includes(i)?'Unpin':'Showcase','pin('+i+')','',!P.fav.includes(i)&&P.fav.length>=5):'')+'</div>'+path19(i)+'<small>Owned appearances · '+av.length+'</small>'+btn('Open artwork studio','art202('+i+','+s+')','tiny'):!eligible15(i)?'<p>'+(i===115?'Win Bronx October':rewards15.includes(i)?'Win Rookie game '+(rewards15.indexOf(i)+1):!economy24()?'Finish three matches to unlock crafting.':'Complete '+paths15[series15(i)-1]+' to unlock this card.')+'</p>':'<p>Balance · '+P.dust+' Legacy · '+(P.dust<craft(i)?(craft(i)-P.dust)+' more needed':(P.dust-craft(i))+' after crafting')+'</p>'+btn('Craft · '+craft(i)+' Legacy','make('+i+')','hot',P.dust<craft(i)))+'</div></div>')
 }
 
 function pin(i){P.fav=P.fav.includes(i)?P.fav.filter(j=>j!==i):[...P.fav,i];go(view);inspect(i)}
-function wear(i,k){if(!editions(i).includes(k))return;if(foils12.includes(k)||[1,2,3,27].includes(k))return setLayer203(i,+!foils12.includes(k),P.wear[i]||0,-1,k);let studio=!!L.querySelector(".studio202");P.wear[i]=k;go(view);if(studio)art202(i,k);else inspect(i)}
+function wear(i,k){if(!equipCosmeticW2(i,cosmeticSlotW2(k),k))return;let studio=!!L.querySelector(".studio202");go(view);if(studio)art202(i);else inspect(i)}
 function make(i){if(!D[i]||!eligible15(i)||P.own.includes(i)||P.dust<craft(i))return;if(!confirm('Craft '+D[i].n+' for '+craft(i)+' Legacy?'))return;if(user17)return command12('craft',i,()=>{go(view);inspect(i,'✓ Crafted '+D[i].n+' · '+P.dust+' Legacy left')});let before=crests20(),stage=stage15();P.own.push(i);P.dust-=craft(i);let note=[collect12(),stage15()>stage?paths15[stage15()]+' unlocked':'',...crests20().filter(g=>!before.includes(g)).map(g=>'♛ '+g+' complete')].filter(Boolean).join(' · ');go(view);inspect(i,'✓ Crafted '+D[i].n+' · '+P.dust+' Legacy left'+(note?'<br>'+note:''))}
 function squad34(ids,swap=null){
  let a=sortedDeck(ids)
  let links=a.filter(i=>ids.includes(partner(D[i]))).length/2
  return '<div class="squad34"><div class="line34"><small>'+(swap==null?'Lineup':'Choose a replacement')+' · '+a.length+'/18</small><span>∞ '+links+' linked pair'+(links===1?'':'s')+'</span></div><div class="minis34">'+a.map(i=>{
- let x=D[i],pair=ids.includes(partner(x)),title=i===292?'Fund. Drill':x.k===10?x.n:chip8(x),shade=['#a8b8bf','#84bfea','#bb9cfd','#ffcf70'][tier(i)]
- return '<button class="mini34" style="--edge:'+shade+'" onclick="'+(swap==null?'inspect('+i+')':'trade24('+swap+','+i+')')+'" aria-label="'+(swap==null?'Inspect ':'Replace ')+escapeName(x.n)+' · '+x.c+' energy" title="'+escapeName(x.n)+'">'+(x.k===10?icon8(i):portrait(i,true,P.wear[i]||0))+'<i>'+x.c+'</i><b>'+(x.k===9?'C':x.k===10?'P':x.p)+'</b>'+(pair?'<em>∞</em>':'')+'<strong>'+title+'</strong></button>'
+ let x=D[i],pair=ids.includes(partner(x)),title=i===292?'Fund. Drill':x.k===10?x.n:chip8(x),shade=['#a8b8bf','#84bfea','#bb9cfd','#ffcf70'][tier(i)], [art,border,effect]=cosmeticStateW2(i),edition=art?skins[art]:'Standard'
+ return '<button class="mini34" data-card-id="'+i+'" data-artwork="'+art+'" style="--edge:'+(metals13[border]||shade)+'" onclick="'+(swap==null?'inspect('+i+')':'trade24('+swap+','+i+')')+'" aria-label="'+(swap==null?'Inspect ':'Replace ')+escapeName(x.n)+' · '+x.c+' energy · '+edition+'" title="'+escapeName(x.n)+' · '+edition+'">'+(x.k===10?icon8(i):portrait(i,true,art))+trim203(i,art,border,effect)+'<i>'+x.c+'</i><b>'+(x.k===9?'C':x.k===10?'P':x.p)+'</b>'+(pair?'<em>∞</em>':'')+'<strong>'+title+'</strong></button>'
  }).join('')+Array.from({length:18-a.length},()=>'<span class="blank34">+</span>').join('')+'</div></div>'
 }
 const offers34=[
@@ -5115,7 +5125,7 @@ function packs(){
 }
 function recap34(){
  if(!openPack.length)return
- show('<small>Last pull · +'+openPack.reduce((s,x)=>s+x[3],0)+' Legacy</small><h2>'+openPack.filter(a=>a[2]<28).length+' cards'+(openPack.some(a=>a[2]>=28)?' + bonus artwork':'')+'</h2>'+(packNote?'<p>'+packNote+'</p>':'')+'<div class=pack13>'+openPack.map(([i,t,v])=>'<section>'+tile(i,'inspect('+i+')','',null,'',v)+'<b>'+D[i].n+'</b><p>'+t+'</p>'+(v?btn(P.wear[i]===v?'Equipped':'Equip '+skins[v],'P.wear['+i+']='+v+';go(2);recap34()','tiny',P.wear[i]===v):'')+'</section>').join('')+'</div>')
+ show('<small>Last pull · +'+openPack.reduce((s,x)=>s+x[3],0)+' Legacy</small><h2>'+openPack.filter(a=>a[2]<28).length+' cards'+(openPack.some(a=>a[2]>=28)?' + bonus artwork':'')+'</h2>'+(packNote?'<p>'+packNote+'</p>':'')+'<div class=pack13>'+openPack.map(([i,t,v])=>'<section>'+tile(i,'inspect('+i+')','',null,'',v)+'<b>'+D[i].n+'</b><p>'+t+'</p>'+(v?btn(cosmeticStateW2(i)[cosmeticSlotW2(v)]===v?'Equipped':'Equip '+skins[v],'equipCosmeticW2('+i+',cosmeticSlotW2('+v+'),'+v+');go(2);recap34()','tiny',cosmeticStateW2(i)[cosmeticSlotW2(v)]===v):'')+'</section>').join('')+'</div>')
  L.scrollTop=0
 }
 function sealed181(mode=0){
@@ -5490,7 +5500,7 @@ else if(unseen){title=unseen.n;text='Costs '+unseen.c+' energy · In deck';statu
 else{title=own?'No coach active':'No coach played';text=own?'Add a coach in the Locker room':''+rival22()+' coaching slot';status=''}
 let label=pending?'Queued coach':x?'Coach · Round '+x.in:bench?'Bench · '+bench.c+' energy':'Coach';
 let coachId=D.findIndex(y=>y.k===9&&y.n===title),finish=own?P.wear[coachId]||0:0
-return '<button class="coach '+cls+(finish?' edCoach13':'')+'" style="--a:'+(metals13[finish]||'#ffda88')+'" '+(action?'onclick="'+action+'"':'disabled')+'>'+portrait(coachId)+'<small>'+(finish?skins[finish]+' · ':'')+label+'</small><b>'+title+'</b><span>'+text+'</span><em>'+status+'</em></button>'
+return '<button class="coach '+cls+(finish?' edCoach13':'')+'" style="--a:'+(metals13[finish]||'#ffda88')+'" '+(action?'onclick="'+action+'"':'disabled')+'>'+portrait(coachId,false,finish)+(own?trim203(coachId,...cosmeticStateW2(coachId)):'')+'<small>'+(finish?skins[finish]+' · ':'')+label+'</small><b>'+title+'</b><span>'+text+'</span><em>'+status+'</em></button>'
 }
 function drawNote(s){let b=s.h.filter(x=>x.k===9&&!plan.some(q=>q[0]===x.i));return b.map(x=>'<div class=goldbar><b>'+x.n+'</b> · '+(x.drawAt===0?'Opening hand':'Drawn '+x.drawAt)+' · '+x.c+' energy · '+(M.done?'Unused':M.half?'On bench':left()>=x.c?btn(s.coach?'Replace '+s.coach.n:'Queue coach','selected='+x.i+';stage(0)','tiny hot'):'Need '+(x.c-left())+' more energy')+'</div>').join('')}
 function latest(h){if(!h)return '';return h.events.filter(e=>e.tag==='Coach').map(e=>'<div class=goldbar><small>Round '+h.r+'</small> '+(e.j?''+rival22()+' hired ':'You hired ')+'<b>'+e.n+'</b> · '+h.coachText[e.j]+'</div>').join('')}
@@ -5687,7 +5697,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopArena20
 function soundPanel12(){return '<div class="row sound12">'+method12()+btn('Test stadium audio','testSound12()','tiny')+'<button class=tiny id=toggle12 onclick="soundSwitch()">'+(P.sound?'Sound on':'Sound off')+'</button><b id=audio12>'+audioLabel()+'</b></div>'+mixPanel203()}
 function tap12(i){if(D[i].k>=9||selected===i||window.matchMedia('(max-width: 900px), (pointer:coarse)').matches)enlarge12(i);else choose(i)}
 function settings8(){
- show('<small>League of GOATs · C20.3.1</small><h2>Match controls</h2>'+btn('Report a bug','alpha17.report()','tiny')+''+(M.mode==='campaign'?btn(get17(namespace17()+'-quiet7')?'Show Rookie tips':'Hide Rookie tips', "put17(namespace17()+'-quiet7',!get17(namespace17()+'-quiet7'));L.close();board()"):'')+(M?.lesson7?btn('Save lesson and leave','exit7()'):'')+(M?.ai37!=null?'<p>'+versus22()+' · AI · '+tiers37[M.ai37%5]+'<br>'+styles37[Math.floor(M.ai37/5)][1]+'</p>':'')+'<div class=row><button onclick="soundSwitch();settings8()">'+(P.sound?'Sound on':'Sound off')+'</button></div>'+mixPanel203()+'<p><label><input type=checkbox '+(P.motion13!==false?'checked':'')+' onchange="P.motion13=this.checked;save()"> Scoring effects</label></p>'+method12()+btn('Test audio','testSound12()')+' <span id=audio12>'+audioLabel()+'</span><div class=row>Arena <select onchange="P.arena=+this.value;save();board()">'+join(arenas.map((v,i)=>'<option value="'+i+'" '+(i===P.arena?'selected':'')+'>'+v+'</option>'))+'</select> Scoring <select onchange="P.speed=+this.value;save()">'+join(['Normal','Fast','Instant'].map((v,i)=>'<option value="'+i+'" '+(i===(P.speed||0)?'selected':'')+'>'+v+'</option>'))+'</select></div><p>Blue is energy. Gold shows Power. Your opponent’s choices can change it. Click a player for details. A gold ∞ gives both partners +1 Power while they share the field. Debut and Activate Power changes last this round unless marked permanent.</p><div class=row>'+btn('How to play','guide()')+btn(online22()?(room22.draft10&&room22.quick?'Leave · clock runs':'Leave & resume later'):'Clubhouse',online22()?'leave22()':'L.close();go()')+(online22()?btn('Concede','concede22()'):match?btn('Concede',"if(confirm('End this match?')){concede19()}"):'')+'</div><p>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).join(' ')+'</p>')
+ show('<small>League of GOATs · C20.3.2 · W2</small><h2>Match controls</h2>'+btn('Report a bug','alpha17.report()','tiny')+''+(M.mode==='campaign'?btn(get17(namespace17()+'-quiet7')?'Show Rookie tips':'Hide Rookie tips', "put17(namespace17()+'-quiet7',!get17(namespace17()+'-quiet7'));L.close();board()"):'')+(M?.lesson7?btn('Save lesson and leave','exit7()'):'')+(M?.ai37!=null?'<p>'+versus22()+' · AI · '+tiers37[M.ai37%5]+'<br>'+styles37[Math.floor(M.ai37/5)][1]+'</p>':'')+'<div class=row><button onclick="soundSwitch();settings8()">'+(P.sound?'Sound on':'Sound off')+'</button></div>'+mixPanel203()+'<p><label><input type=checkbox '+(P.motion13!==false?'checked':'')+' onchange="P.motion13=this.checked;save()"> Scoring effects</label></p>'+method12()+btn('Test audio','testSound12()')+' <span id=audio12>'+audioLabel()+'</span><div class=row>Arena <select onchange="P.arena=+this.value;save();board()">'+join(arenas.map((v,i)=>'<option value="'+i+'" '+(i===P.arena?'selected':'')+'>'+v+'</option>'))+'</select> Scoring <select onchange="P.speed=+this.value;save()">'+join(['Normal','Fast','Instant'].map((v,i)=>'<option value="'+i+'" '+(i===(P.speed||0)?'selected':'')+'>'+v+'</option>'))+'</select></div><p>Blue is energy. Gold shows Power. Your opponent’s choices can change it. Click a player for details. A gold ∞ gives both partners +1 Power while they share the field. Debut and Activate Power changes last this round unless marked permanent.</p><div class=row>'+btn('How to play','guide()')+btn(online22()?(room22.draft10&&room22.quick?'Leave · clock runs':'Leave & resume later'):'Clubhouse',online22()?'leave22()':'L.close();go()')+(online22()?btn('Concede','concede22()'):match?btn('Concede',"if(confirm('End this match?')){concede19()}"):'')+'</div><p>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).join(' ')+'</p>')
 }
 function details8(j,p){
  if(!M.s[j]?.f[p])return
@@ -5760,7 +5770,7 @@ function lane8(j,pr){
  let live=partner(x)!=null&&ids.includes(partner(x))
  let note26=end?'':guard26(j?pr.b:pr.a,k)
  let state=can?'can11':tag==='Spent'?'spent26':tag==='Armed'?'armed26':q?'pending8':blocked?'blocked10':target?'dest':''
- let html=tile(x.i,action,'court16 '+state+(live?' paired16':'')+status421(x,a,ids,can),n,'',j?0:P.wear[x.i]||0)
+ let html=tile(x.i,action,'court16 '+state+(live?' paired16':'')+status421(x,a,ids,can),n,'',j?0:P.wear[x.i]||0,j?[0,0]:cosmeticStateW2(x.i).slice(1))
  if(chip8(x).length>=9)html=html.replace('class="name"','class="name long35"')
  return html.replace('<button ','<button '+peek8(x,[note26,row?.why].filter(Boolean).join(' · '))+' ').replace('</button>',(end?'':signal27((j?pr.b:pr.a).f[k],row))+shield26(note26)+(live?link8(x,ids):'')+(tag?'<span class=tag8>'+(tag==='Spent'?'✓ Spent':tag)+'</span>':'')+'</button>')
  }).join('')+coachPanel(a,b)+'</div>'
@@ -6213,7 +6223,7 @@ function pointsField(h,j){
  return '<div class="lanes lane8">'+join(h.slots[j].map((id,k)=>{
  let row=h.ledger[j].find(x=>x.id===id);
  let entry=P.motion13!==false&&h.events.some(e=>e.id===id&&e.j===j&&/^(Debut|Sub for)/.test(e.tag));
- return id==null?'<div class=empty></div>':'<div class="livecell '+(entry?'arrival19 ':'')+(row.p<0?'negative13':row.why.includes('scoring blocked')?'blocked13':'')+'" id="cell'+j+'x'+k+'">'+tile(id,'void(0)','court16 '+(partner(D[id])!=null&&h.slots[j].includes(partner(D[id]))?'paired16':''),row.effective??row.p,'',j?0:P.wear[id]||0)+link8(D[id],h.slots[j])+'<b class=burst>'+(row.why.includes('scoring blocked')?'BLOCK':signed(row.p))+'</b></div>'
+ return id==null?'<div class=empty></div>':'<div class="livecell '+(entry?'arrival19 ':'')+(row.p<0?'negative13':row.why.includes('scoring blocked')?'blocked13':'')+'" id="cell'+j+'x'+k+'">'+tile(id,'void(0)','court16 '+(partner(D[id])!=null&&h.slots[j].includes(partner(D[id]))?'paired16':''),row.effective??row.p,'',j?0:P.wear[id]||0,j?[0,0]:cosmeticStateW2(id).slice(1))+link8(D[id],h.slots[j])+'<b class=burst>'+(row.why.includes('scoring blocked')?'BLOCK':signed(row.p))+'</b></div>'
  }))+'<div class=coach id="coach'+j+'">'+portrait(D.findIndex(x=>x.k===9&&x.n===h.coaches[j]))+'<small>Coach</small><b>'+(h.coaches[j]||'—')+'</b><em>'+h.coachText[j]+'</em></div></div>'
 }
 function playRound(h){clearC9();
@@ -7244,7 +7254,7 @@ function redeem39(key){
  collect12();L.close();go(7)
  show('<small>Collection reward</small><h2>'+(title||skins[f])+'</h2>'+(ids.length?'<div class=pages31>'+ids.map(i=>tile(i,'inspect('+i+')','',null,'',f)).join('')+'</div>'+btn('Equip '+(ids.length===2?'both finishes':'finish'),'equip39('+f+',['+ids.join(',')+'])','hot wide31'):'<p>Badge earned · See your milestones in Showcase.</p>'))
 }
-function equip39(f,ids){for(let i of ids)if(editions(i).includes(f))P.wear[i]=f;L.close();go(7)}
+function equip39(f,ids){for(let i of ids)equipCosmeticW2(i,cosmeticSlotW2(f),f);L.close();go(7)}
 function claim39(key,label){return marks39().includes(key)?'<small>✓ Collected</small>':btn(label,"redeem39('"+key+"')",'hot tiny')}
 function extended39(k){
  let ids=expanded39(k),n=ids.filter(i=>P.own.includes(i)).length
@@ -7626,7 +7636,7 @@ function mastery12(){
 }
 function finish19(best,top){
  let s=M.s
- return '<div class=star19>'+(best?tile(best.id,'inspect('+best.id+')','',null,'',best.j?0:P.wear[best.id]||0):'')+'<div><small>Final · '+(M.history.length===9?'Overtime':'Regulation')+'</small><h2>'+s[0].score+' – '+s[1].score+'</h2>'+(best?'<b>Game MVP · '+best.n+'</b><p>'+(best.j?rival22():'You')+' · '+best.pts+' scored · '+best.assist+' assisted · '+best.saved+' saved</p>':'')+(top?'<small>Biggest play · Round '+top.r+'</small><br>'+(top.j?rival22():'You')+' · '+top.n:'')+'</div></div>'+(economy24()&&M.mode!=='practice'?road181(true):'')
+ return '<div class=star19>'+(best?tile(best.id,'inspect('+best.id+')','',null,'',best.j?0:P.wear[best.id]||0,best.j?[0,0]:cosmeticStateW2(best.id).slice(1)):'')+'<div><small>Final · '+(M.history.length===9?'Overtime':'Regulation')+'</small><h2>'+s[0].score+' – '+s[1].score+'</h2>'+(best?'<b>Game MVP · '+best.n+'</b><p>'+(best.j?rival22():'You')+' · '+best.pts+' scored · '+best.assist+' assisted · '+best.saved+' saved</p>':'')+(top?'<small>Biggest play · Round '+top.r+'</small><br>'+(top.j?rival22():'You')+' · '+top.n:'')+'</div></div>'+(economy24()&&M.mode!=='practice'?road181(true):'')
 }
 // Motion profiles affect the broadcast only. Gameplay always comes from the ledger.
 const plays19={
@@ -9567,4 +9577,16 @@ html body .portrait>.crop203{position:absolute;display:block;top:50%;left:50%;tr
 .trim203.fx203-3{background:radial-gradient(ellipse at top,#fff6bf80,transparent 42%)}
 .trim203.fx203-27{background:linear-gradient(120deg,#fbc16b 0 4%,transparent 4% 96%,#6cdbe6 96%)}
 #list204{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(142px,45%),1fr));gap:18px 10px;margin:18px 0 90px}#list204 section{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;min-width:0}#list204 section>.card{width:100%;max-width:190px}#list204 strong{font-size:14px}#list204 small{color:#ebce95;margin-top:auto}#list204>p{grid-column:1/-1}.forge204 .row{flex-wrap:wrap}.forge204 input[type=search]{max-width:100%;flex:1;min-width:180px}.forge204 h2{margin:12px 0}.forge204 label{font-size:13px}
+ 
+html body .card:is(.finishType31,.finishType32,.finishType33,.finishType34,.finishType35) .finish13.effectW2{display:block}
+html body .card.finishType30,html body .card.finishType10.premium13{border-color:var(--a)!important;box-shadow:none}
+html body .effectW2{box-shadow:none!important;z-index:3;pointer-events:none;border-radius:inherit}
+html body .effectW2::after{pointer-events:none}
+html body .mini34:has(>.borderW2){border-color:var(--edge)!important}
+html body .mini34>i,html body .mini34>b,html body .mini34>em,html body .mini34>strong{z-index:5}
+html body .card:has(>.borderW2){border-color:var(--borderW2,var(--a))!important}
+html body .borderW2{position:absolute;inset:0;z-index:12;pointer-events:none;border-radius:inherit;box-shadow:inset 0 0 0 clamp(2px,1.6cqw,4px) var(--rim203)!important;background:none!important}
+.cosmeticsW2{display:grid;gap:11px;margin:14px 0}.cosmeticsW2 label{display:grid;gap:4px;font-size:12px;color:#d5c5a5;font-weight:750}.cosmeticsW2 select{width:100%;min-width:0;min-height:44px;padding:7px 5px;color:#fff;background:#111b28;border:1px solid #546174;border-radius:8px;font-size:15px}
+.studioW2 .art202{grid-template-columns:minmax(115px,1fr) minmax(130px,1fr);gap:16px;align-items:center}.studioW2 .art202 .show .card{width:100%;max-width:230px}.studioW2 .cosmeticInfoW2{min-width:0}.studioW2 .cosmeticNoteW2{font-size:11px;line-height:1.4;color:#9caec0}.cosmeticFootW2{display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid #4c4a3f;padding-top:14px}.previewW2{padding:10px 0;border-top:1px solid #514b3c}.previewW2 h3{margin:5px 0}.previewW2 button{margin:4px 0;white-space:normal}.studioW2 h2{margin:5px 0}
+@media(max-width:360px){.studioW2 .art202{gap:10px;grid-template-columns:minmax(100px,.85fr) minmax(112px,1fr)}.cosmeticsW2 select{font-size:13px}}
 </style></html>
