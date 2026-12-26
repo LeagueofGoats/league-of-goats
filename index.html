@@ -3135,7 +3135,7 @@ function gift24(){
 function gate24(){
  return '<p class=notice20>'+(economy24()?'Shop and crafting unlocked · Earn coins from missions':'Shop & crafting · '+played24()+'/3 matches<br>Finish Rookie, Circuit or multiplayer games, win or lose. Practice, concessions and timeouts do not count.')+'</p>'
 }
-function buy24(){if(!economy24()||P.coins<100)return;P.coins-=100;P.packs++;go(2)}
+function buy24(){if(user17)return command12('buy',null,()=>go(2));if(!economy24()||P.coins<100)return;P.coins-=100;P.packs++;go(2)}
 function rookie15(){return P.rookie15===true&&P.career.chapter<8}
 function stage15(){
  if(!P.rookie15)return 5
@@ -3170,6 +3170,128 @@ function replace15(i,j){
 
 const dev=false;let P={edition16:true,rookie15:true,own:first18.slice(),deck:first18.slice(),packs:0,coins:0,dust:0,level:0,games:0,skins:{},wear:{},xp:{},fav:[],arena:-1},local=true,view=0,plan=[],selected=-1,exchange=[],msg='',openPack=[],term='',match=false;
 const blank18=structuredClone(P);const site17='https://leagueofgoats.github.io/league-of-goats/',guest17='log-guest-v1'
+async function concede19(){
+ if(!M?.solo19||!M.rank18){concede19();return}
+ if(!await command12('concede19',{id:M.solo19},()=>{match=false;L.close();go();road18.sync()}))return
+}
+let busyWallet12=false,roundRetry19=null
+function secure12(){return !!user17}
+function preference12(){
+ const {fav,books,wear,reverseSort,sound,fileAudio,motion13,speed,arena,sortBy,career}=P
+ return {fav:fav||[],book:books[0],wear,reverseSort,sound,fileAudio,motion13,speed,arena,sortBy,wishes:career.wish31}
+}
+const journal19=u=>'league19-pending-'+u
+async function prefs12(){
+ try{
+ const r=await call22('account12',{action:'prefs',rev:rev17,key:crypto.randomUUID(),value:preference12()})
+ return {data:{revision:r.rev}}
+ }catch(e){if(/Save changed/.test(e.message))return {data:null};throw e}
+}
+function install19(r){
+ P=publicSave17(r.state);rev17=r.rev;syncBook();cloudState17=JSON.stringify(P)
+ save()
+ if($('wallet'))$('wallet').innerHTML=btn(P.coins+' coins · '+P.dust+' legacy','money()','tiny')
+}
+async function recover19(uid,row){
+ const key=journal19(uid),entry=JSON.parse(localStorage.getItem(key)||'null')
+ if(entry){
+ const r=await call22('account12',{action:'receipt',value:{op:entry.action,ref:entry.key}})
+ if(r.found){
+ row={revision:r.rev,state:r.state}
+ const cards=r.info.cards?.map(x=>D[x.i].n).join(', ')
+ alert(cards?'Recovered pack · '+cards:'Your previous reward was saved.')
+ }else alert('No receipt yet. Check your balance before retrying.')
+ localStorage.removeItem(key)
+ }
+ for(let batch=0;batch<4;batch++){
+ const {pending}=await call22('account12',{action:'pending'})
+ if(!pending.length)break
+ for(const token of pending){
+ const [code,no]=token.split('-')
+ const r=await call22('account12',{action:'online',value:{code,no:Number(no)},rev:row.revision,key:crypto.randomUUID()})
+ row={revision:r.rev,state:r.state}
+ }
+ }
+ return row
+}
+async function command12(action,value,done,key=crypto.randomUUID()){
+ if(!user17||busyWallet12)return false
+ busyWallet12=true
+ const who=user17,lock=[A,L,$('nav')].filter(Boolean),was=lock.map(x=>x.inert)
+ lock.forEach(x=>x.inert=true)
+ try{
+ for(let i=0;i<140&&(collecting221||syncing17);i++)await new Promise(r=>setTimeout(r,100))
+ if(syncing17||collecting221||paused17||conflict17||who!==user17)throw Error('Refresh to sync this account.')
+ clearTimeout(retry17)
+ if(JSON.stringify(P)!==cloudState17||action==='begin'||action==='claim'){
+ const pref=await prefs12()
+ if(!pref.data)throw Error('Save changed. Reload to sync.')
+ rev17=pref.data.revision;cloudState17=JSON.stringify(P)
+ }
+ const log=journal19(who),record=['pack','craft','reroll','claim','buy','album','honor'].includes(action)
+ if(localStorage.getItem(log))throw Error('Reload to check the pending receipt.')
+ const req={action,value,key,rev:rev17}
+ if(record)localStorage.setItem(log,JSON.stringify({action,key}))
+ let r
+ try{r=await call22('account12',req)}
+ catch(e){
+ if(record){
+ r=await call22('account12',{action:'receipt',value:{op:action,ref:key}})
+ if(!r.found){localStorage.removeItem(log);throw e}
+ }else if(action==='step'||action==='begin')r=await call22('account12',req)
+ else throw e
+ }
+ if(record)localStorage.removeItem(log)
+ install19(r);done?.(r.info)
+ return true
+ }catch(e){alpha17.issue('Account sync');status17('Retry sync');if(action==='step'&&/Check your lineup/.test(e.message))roundRetry19=null
+ if(action!=='online')alert(e.message+' Check your connection and retry, or reload to sync.');return false}
+ finally{busyWallet12=false;lock.forEach((x,i)=>x.inert=was[i]);if(who===user17)save()}
+}
+function match19(a,quick=false){
+ M=hydrate5(a.game)
+ Object.assign(M,{ai37:a.ai,mode:a.mode,chapter:a.chapter,opponent:a.index,sandbox:false,skill:a.mode==='ladder'?Math.floor(P.level/5):a.mode==='campaign'?a.chapter:2,tier38:a.tier,quick38:quick,rank18:a.ranked,solo19:a.id,step19:a.step})
+ match=!M.done;plan=[];exchange=[];selected=-1;msg=''
+ if(a.notes){
+ const {msg:text,...extra}=a.notes
+ Object.assign(M,extra,{paid:true});msg=text
+ if(a.ai!=null)finish37()
+ road18.sync()
+ }
+}
+function begin19(mode,ranked,tier,quick,replace=null){
+ if(active22()){stop22();room22=null;owner22='';wait22=false;sending22=false}
+ roundRetry19=null
+ return command12('begin',{mode,ranked,tier,replace},a=>{
+ if(a.unfinished){
+ if(confirm('You have an unfinished ranked AI match. Concede it and start this game? Cancel to keep it and resume via Ranked AI.'))setTimeout(()=>begin19(mode,ranked,tier,quick,a.unfinished),0)
+ return
+ }
+ match19(a,quick)
+ alpha17.begin([P.deck,a.ai==null?opponents11[a.index]:clubs37[a.ai][1]])
+ P.arena=mode==='campaign'&&a.chapter===0?2:shuffle(range(4).filter(i=>i!==P.arena))[0]
+ L.close();cues('ready');go(4)
+ })
+}
+async function play19(){
+ if(busyWallet12||playback||M.done)return
+ const half=M.half,quick=M.quick38
+ const pending=roundRetry19??={key:crypto.randomUUID(),value:{id:M.solo19,step:M.step19,plan:structuredClone(half?exchange:plan)}}
+ await command12('step',pending.value,a=>{
+ roundRetry19=null;match19(a,quick);alpha17.update()
+ if(half)cues('ready')
+ go(4)
+ if(!half&&P.speed!==2)playRound(M.history[0])
+ else if(M.done||M.half)cues(M.done?(M.won?'win29':'loss29'):'horn')
+ },pending.key)
+}
+async function draftSync19(d){
+ const b=d?.ledger16,last=P.draftLedger16||{coins:0,packs:0}
+ if(!b||b.coins===last.coins&&b.packs===last.packs)return
+ const who=user17,row=await remote17()
+ if(row&&user17===who&&row.revision>=rev17)install19({state:row.state,rev:row.revision})
+}
+
 let db17,user17='',nick17='',rev17=0,cloudState17='',state17='Guest',syncing17=false,retry17,conflict17=null,queue17=[],signed17=false,loading17=false,paused17=false
 const get17=k=>{try{return JSON.parse(localStorage.getItem(k))}catch{return null}}
 function put17(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{local=false;return false}}
@@ -3199,7 +3321,7 @@ async function remote17(){
  if(r.error)throw r.error
  return r.data
 }
-async function flush17(){
+async function flush17(){if(busyWallet12){clearTimeout(retry17);retry17=setTimeout(flush17,500);return}
  if(collecting221){clearTimeout(retry17);retry17=setTimeout(flush17,350);return}
  if(!user17||paused17||conflict17||syncing17||loading17)return
  syncing17=true
@@ -3208,9 +3330,7 @@ async function flush17(){
  let ses=await db17.auth.getSession()
  if(ses.data.session?.user.id!==user17)throw Error('Session changed')
  if(json!==cloudState17){
- let data={state:JSON.parse(json)}
- let t=db17.from('log_saves')
- let res=await (rev17?t.update(data).eq('user_id',user17).eq('revision',rev17):t.insert(data)).select('revision').maybeSingle()
+ let res=await prefs12()
  if(res.error&&res.error.code!=='23505')throw res.error
  if(!res.data){
  let fresh=await remote17();if(!fresh)throw Error('Missing')
@@ -3218,11 +3338,7 @@ async function flush17(){
  }
  rev17=res.data.revision;cloudState17=json
  }
- while(queue17.length){
- let r=await db17.from('log_matches').insert(queue17[0])
- if(r.error&&r.error.code!=='23505')throw r.error
- queue17.shift()
- }
+ queue17=[]
  ok=true
  }catch{alpha17.issue('Save retry');status17('Retry sync')}
  finally{syncing17=false;if(ok)save();else if(user17&&!paused17)put17(namespace17(),{state:P,rev:rev17,dirty:true,queue:queue17})}
@@ -3238,8 +3354,9 @@ function recent17(){
 function account17(){
  let actions=btn('Sound','sound20()')+btn('Showcase',"tabGo31('Showcase')")+'<span id=owner20>'+commButton()+'</span>'+btn('Career saves','career18()')+btn('Match history','recent17()')+btn('Export save','backup()')
  let note=match?'<p>Finish this match before changing accounts.</p>':''
+ if(conflict17&&user17)return show('<h2>Another device saved first</h2><p>Reload the current account to continue.</p>'+btn('Reload','location.reload()','hot'))
  if(conflict17)return show('<small>Cloud save conflict</small><h2>Choose your progress</h2><p>Another device saved first. Export this device’s copy before choosing. These saves will not merge.</p>'+btn('Export this device','backup()')+'<p></p>'+btn('Load cloud · '+conflict17.state.career.played+' games','resolve17(true)','hot',match)+btn('Keep this device · '+P.career.played+' games','resolve17(false)','',match)+note)
- show('<small>League of GOATs · Profile</small><p>Private alpha · We log match actions, sessions, and technical issues to improve play. <a href="privacy.html" target="_blank">Privacy</a></p><h2>'+(user17?escapeName(nick17):'Play as guest')+'</h2>'+(user17?'<p>'+state17+' · '+P.own.length+' cards · '+P.career.wins+' wins</p><p>Progress syncs after matches. Finish a match before switching devices.</p>'+btn('Sync now','L.close();flush17()','hot')+btn('Sign out','logout17()','',match||syncing17):'<p>Your guest collection stays in this browser. A new Google profile can start with this collection. Existing accounts load their own progress.</p>'+(db17?btn('Continue with Google','login17()','hot',match||loading17):'<p>Cloud sign-in is available on the hosted site.</p>'))+note+'<hr><div class=row>'+actions+'</div>')
+ show('<small>League of GOATs · Profile</small><p>Free alpha · We log match actions, sessions, and technical issues to improve play. <a href="privacy.html" target="_blank">Privacy</a></p><h2>'+(user17?escapeName(nick17):'Play as guest')+'</h2>'+(user17?'<p>'+state17+' · '+P.own.length+' cards · '+P.career.wins+' wins</p><p>Progress syncs after matches. Finish a match before switching devices.</p>'+btn('Sync now','L.close();flush17()','hot')+btn('Sign out','logout17()','',match||syncing17):'<p>Your guest collection stays in this browser. A new Google profile can start with this collection. Existing accounts load their own progress.</p>'+(db17?btn('Continue with Google','login17()','hot',match||loading17):'<p>Cloud sign-in is available on the hosted site.</p>'))+note+'<hr><div class=row>'+actions+'</div>')
 }
 function resolve17(useCloud){
  if(match||!conflict17)return
@@ -3276,7 +3393,7 @@ async function logout17(){
  location.replace(site17)
 }
 function profile17(error=''){
- show('<small>New Google profile</small><p>Signed-in play records gameplay and technical diagnostics for balance and fixes. <a href="privacy.html" target="_blank">Privacy</a></p><h2>Pick a player name</h2><form onsubmit="create17(event)"><input id=nick17 required autocomplete=off placeholder="Player name" pattern="[a-zA-Z0-9_]{3,24}" maxlength=24><p>3–24 letters, digits or underscores.</p><p>Start with this browser’s guest collection of '+P.own.length+' cards. The guest copy stays separate.</p><p role=alert>'+error+'</p><button class=hot>Create profile</button></form>')
+ show('<small>New Google profile</small><p>Signed-in play records gameplay and technical diagnostics for balance and fixes. <a href="privacy.html" target="_blank">Privacy</a></p><h2>Pick a player name</h2><form onsubmit="create17(event)"><input id=nick17 required autocomplete=off placeholder="Player name" pattern="[a-zA-Z0-9_]{3,24}" maxlength=24><p>3–24 letters, digits, or underscores.</p><p>Start with an 18-card lineup and three packs. Your guest collection stays on this device.</p><p role=alert>'+error+'</p><button class=hot>Create profile</button></form>')
  L.onclose=()=>{L.onclose=null;if(!user17&&signed17)logout17()}
 }
 async function create17(e){
@@ -3300,15 +3417,10 @@ async function connect17(){
  if(!r.data){profile17();return}
  nick17=r.data.username;user17=id
  let cached=get17(namespace17()),row=await remote17()
- rev17=row?.revision||0;cloudState17=row?JSON.stringify(row.state):''
- if(cached?.dirty){
- P=publicSave17(cached.state);queue17=cached.queue||[]
- if(row&&cached.rev!==rev17)conflict17=row
- }else if(row)P=publicSave17(row.state)
- if(!conflict17&&!paused17){
- try{const balance=await call22('draft',{action:'balance16'})
- loading17=false;settleC16(balance)}catch{}
- }
+ if(cached?.dirty&&!get17('previous19-'+id))put17('previous19-'+id,cached)
+ if(!row){const r=await call22('account12',{action:'init',key:crypto.randomUUID()});row={state:r.state,revision:r.rev}}
+ row=await recover19(id,row)
+ rev17=row.revision;P=publicSave17(row.state);cloudState17=JSON.stringify(P);queue17=[];conflict17=null
  syncBook();loading17=false;go(0);alpha17.connect();road18.sync();role181();pulseC9();request221();if(conflict17)account17()
  }catch{
  user17='';status17('Guest')
@@ -3398,7 +3510,7 @@ const ranks12=['Rookie','Amateur','Collegiate','Professional','All-Star','MVP','
 const jobs12=[['Finish 3 matches',3,50],['Activate 3 abilities',3,40],['Form 2 chemistry pairs',2,40],['Score 100 soccer points',100,50],['Play 5 Plays',5,40],['Hire 2 coaches',2,40],['Score 250 points',250,50],['Win 5 matches',5,150],['Field athletes from 7 sports',7,0],['Make 3 substitutions',3,40],['Field 3 sports together in a round',1,40],['Score 35 points in one round',1,40],['Field 4 low-cost athletes (1–2) · unique per match',4,40]]
 function date12(d){return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')}
 function mission12(id){return {id,n:0}}
-function season12(now=new Date()){
+function season12(now=new Date()){if(typeof user17==='string'&&user17)now=new Date(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),12)
  let c=P.career??={chapter:0,wins:0,played:0,best:0,comeback:0,dry:0,track:0,sports:[],legacy:Object.keys(P.xp).filter(i=>P.xp[i]>=10).map(Number)}
  let day=date12(now),season=day.split('-').slice(0,2).join('-'),mon=new Date(now);mon.setDate(mon.getDate()-(mon.getDay()+6)%7)
  if(c.season&&c.season!==season){c.last=P.level;P.level=0}
@@ -3409,7 +3521,7 @@ function season12(now=new Date()){
 }
 function editions(i){return [...new Set([0,...(P.skins[i]||[]),...(P.career.legacy.includes(i)?[4]:[]),...foils12.filter((k,j)=>(P.xp[i]||0)>=steps12[j])])]}
 function collector12(){return P.own.reduce((v,i)=>v+[1,2,4,8][tier(i)]+(editions(i).length-1)*3,0)}
-function reroll12(k){
+function reroll12(k){if(user17)return command12('reroll',k,()=>go(view))
  let c=season12();if(!c.reroll||!c.daily[k]||c.daily[k].paid)return
  c.daily[k]=mission12(shuffle([...range(7),9,10,11,12].filter(id=>!c.daily.some(x=>x.id===id)))[0]);c.reroll=false;go();if(L.open)mission25()
 }
@@ -3471,6 +3583,9 @@ function rip(mode=0){
  if(view!==2||!offers34[mode])return
  let [,cost,size]=offers34[mode]
  if(mode?!economy24()||P.coins<cost:!P.packs)return
+ if(user17)return command12('pack',mode,info=>{
+ openPack=info.cards.map(({i,dust,finish})=>[i,[rare(i),prior181.includes(i)?'Duplicate':'New card',finish?skins[finish]:'',dust?'+'+dust+' Legacy':''].filter(Boolean).join('<br>'),finish,dust])
+ packNote=collect12();go(2);spread181()})
  let before15=stage15(),c=season12(),pool=shuffle(pools15.slice(0,stage15()+1).flat().filter(i=>!rookie15()||series15(i)!==1)),legend=i=>tier(i)===3,missing=pool.filter(i=>legend(i)&&!P.own.includes(i)),pick=[]
  for(let k=0;k<size;k++){
  let candidates=P.rookie15&&k>0&&k<size-1?pool.filter(i=>series15(i)===before15):pool
@@ -3876,7 +3991,7 @@ async function openDraft10(action='read'){
  let d=await call22('draft',{action,rev:run10?.rev,ids:picks10,out:out10,quote})
  if(owner!==user17)return
  if(!d.ledger16)throw Error('Update goats-duel before starting a draft.')
- settleC16(d)
+ await draftSync19(d)
  if(['start','buy','retire','continue'].includes(action))await flush17()
  if(!L.open||!root?.isConnected||match)return
  if(d.draft10){stop22();room22=null;apply22(d,false);return}
@@ -3934,7 +4049,7 @@ function draw10(){
 }
 async function matchCall10(action,r,q={}){
  const owner=user17,d=await call22('draft',{action,code:r.code,rev:r.rev,step:r.step,plan:q.plan})
- if(owner===user17)settleC16(d)
+ if(owner===user17)await draftSync19(d)
  if(!d.draft10&&!d.same)return {phase:'closed'}
  return d
 }
@@ -4439,7 +4554,7 @@ function builder(){
 
 function division(){return ['Rookie','Amateur','Collegiate','Professional','All-Star','MVP','Legend','GOAT'][Math.min(7,Math.floor(P.level/5))]}
 function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(P)]));a.download='GOATs-save.json';a.click()}
-async function restore(el){try{let v=JSON.parse(await el.files[0].text());if(/[<>]/.test(JSON.stringify(v).replace(/\"name\":\"(?:[^\"\\]|\\.)*\"/g,'')))throw Error();if(!['own','deck','fav'].every(k=>v[k].every(i=>Number.isInteger(i)&&D[i]))||v.deck.length>18||!v.skins||!v.xp||!v.wear||!['packs','coins','dust','level','games'].every(k=>Number.isSafeInteger(v[k])&&v[k]>=0)||!Object.values(v.wear).every(s=>Number.isInteger(s)&&skins[s]))throw Error();initBooks(v);if(confirm('Replace current progress?')){if(user17)v.draftLedger16=P.draftLedger16;P=publicSave17(v);if(P.rookie15&&!P.edition16){P.edition16=true;P.own=[...new Set([...P.own,...first18,...rewards15.slice(0,P.career?.chapter||0),...(P.career?.chapter>=2?duo16:[])])]}match=false;for(let id of dynasty13)if(P.skins[id]?.includes(10)&&P.wear[id]==null)P.wear[id]=10;openPack=[];packNote='';syncBook();go()}}catch{alert('Choose a valid League of GOATs save.')}}
+async function restore(el){if(user17)return;try{let v=JSON.parse(await el.files[0].text());if(/[<>]/.test(JSON.stringify(v).replace(/\"name\":\"(?:[^\"\\]|\\.)*\"/g,'')))throw Error();if(!['own','deck','fav'].every(k=>v[k].every(i=>Number.isInteger(i)&&D[i]))||v.deck.length>18||!v.skins||!v.xp||!v.wear||!['packs','coins','dust','level','games'].every(k=>Number.isSafeInteger(v[k])&&v[k]>=0)||!Object.values(v.wear).every(s=>Number.isInteger(s)&&skins[s]))throw Error();initBooks(v);if(confirm('Replace current progress?')){if(user17)v.draftLedger16=P.draftLedger16;P=publicSave17(v);if(P.rookie15&&!P.edition16){P.edition16=true;P.own=[...new Set([...P.own,...first18,...rewards15.slice(0,P.career?.chapter||0),...(P.career?.chapter>=2?duo16:[])])]}match=false;for(let id of dynasty13)if(P.skins[id]?.includes(10)&&P.wear[id]==null)P.wear[id]=10;openPack=[];packNote='';syncBook();go()}}catch{alert('Choose a valid League of GOATs save.')}}
 let facets={}
 const fold9=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f'’ .–-]/g,'')
 // C1. Tactical links describe the active ruleset. Only partner() awards Chemistry.
@@ -4592,7 +4707,7 @@ function inspect(i,notice=''){
 
 function pin(i){P.fav=P.fav.includes(i)?P.fav.filter(j=>j!==i):[...P.fav,i];go(view);inspect(i)}
 function wear(i,k){if(!editions(i).includes(k))return;P.wear[i]=k;go(view);inspect(i)}
-function make(i){if(!D[i]||!eligible15(i)||P.own.includes(i)||P.dust<craft(i))return;if(!confirm('Craft '+D[i].n+' for '+craft(i)+' Legacy?'))return;let before=crests20(),stage=stage15();P.own.push(i);P.dust-=craft(i);let note=[collect12(),stage15()>stage?paths15[stage15()]+' unlocked':'',...crests20().filter(g=>!before.includes(g)).map(g=>'♛ '+g+' complete')].filter(Boolean).join(' · ');go(view);inspect(i,'✓ Crafted '+D[i].n+' · '+P.dust+' Legacy left'+(note?'<br>'+note:''))}
+function make(i){if(!D[i]||!eligible15(i)||P.own.includes(i)||P.dust<craft(i))return;if(!confirm('Craft '+D[i].n+' for '+craft(i)+' Legacy?'))return;if(user17)return command12('craft',i,()=>{go(view);inspect(i,'✓ Crafted '+D[i].n+' · '+P.dust+' Legacy left')});let before=crests20(),stage=stage15();P.own.push(i);P.dust-=craft(i);let note=[collect12(),stage15()>stage?paths15[stage15()]+' unlocked':'',...crests20().filter(g=>!before.includes(g)).map(g=>'♛ '+g+' complete')].filter(Boolean).join(' · ');go(view);inspect(i,'✓ Crafted '+D[i].n+' · '+P.dust+' Legacy left'+(note?'<br>'+note:''))}
 function squad34(ids,swap=null){
  let a=[...ids].sort((i,j)=>D[i].c-D[j].c||D[i].p-D[j].p||D[i].n.localeCompare(D[j].n))
  let links=a.filter(i=>ids.includes(partner(D[i]))).length/2
@@ -4779,6 +4894,7 @@ function launch38(level,fromQueue=false){
  let c=record38();c.tier=level
  let id=rival38(c)
  L.close()
+ if(user17)return begin19('circuit',road18.started(),level,fromQueue)
  launch(false,'circuit',0,id)
  if(M?.mode==='circuit'){M.tier38=level;M.quick38=fromQueue}
 }
@@ -4883,6 +4999,7 @@ function launch(replay=false,mode=dev?'practice':'ladder',chapter=0,ai37=null){
  if(mode==='campaign'&&(!chapters[chapter]||chapter>c.chapter))return
  let idx=mode==='campaign'?6+[6,0,2,3,4,5,1,7][chapter]:mode==='ladder'?rankDeck12(P.level):replay&&last!=null?last:shuffle(range(opponents11.length).filter(i=>i!==last))[0]
  if(mode==='campaign'&&chapter<c.chapter)mode='practice'
+ if(user17&&['campaign','ladder','circuit'].includes(mode))return begin19(mode,false,record38().tier,false)
  start(P.deck,ai37==null?opponents11[idx]:clubs37[ai37][1]);Object.assign(M,{ai37,mode,chapter,opponent:idx,sandbox:dev,skill:mode==='ladder'?Math.floor(P.level/5):mode==='campaign'?chapter:2})
  if(mode==='campaign'&&P.rookie15){
  openHand16(M.s[0],chapter)
@@ -4925,7 +5042,7 @@ function mark(i){
  else return
  board()
 }
-function secondHalf(){if(online22())return M.half&&send22('lock');
+function secondHalf(){if(M.solo19)return M.half&&play19();if(online22())return M.half&&send22('lock');
  if(!M.half)return
  let s=M.s[0],before=s.h.map(x=>x.i),n=exchange.length
  resume(exchange);exchange=[]
@@ -4939,7 +5056,7 @@ function break10(toolbar,field,s,o){
  A.innerHTML='<div id=broadcast class="studio8 break10">'+toolbar+'<section class=swap10><small>Halftime · Bench only</small><h2>'+(limit?'Swap up to '+limit+' '+(limit===1?'card':'cards'):'Ready for round 5')+'</h2><p>'+line+'</p><p>Your field stays in place. Face-up cards stay on your bench. Rest is cleared. Swaps never use substitutions.</p></section><div class=decision10><div role=status><b>'+n+' / '+limit+' selected</b> · '+(limit?status:'No swaps available')+'</div>'+btn(n?'Swap '+n+' & start Round 5':'Keep all & start Round 5','secondHalf()','hot')+'</div>'+hand8(s,o)+'<details><summary>Review the field</summary>'+field+'</details></div>'
 }
 
-function rules(){A.innerHTML='<article><small>Rulebook · C18.1</small><h1>Win on cumulative points</h1><p>Road to GOAT combines ranked AI and Quick Match. Earn stars for rank and XP for free season rewards. Friendly games and training stay unranked. Draft and GOAT Circuit earn seasonal XP without changing rank. See your profile for standings and season history.</p>'+(match?'':btn('Guided match','introduce7()','hot'))+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
+function rules(){A.innerHTML='<article><small>Rulebook · C19</small><h1>Win on cumulative points</h1><p>Road to GOAT combines ranked AI and Quick Match. Earn stars for rank and XP for free season rewards. Friendly games and training stay unranked. Draft and GOAT Circuit earn seasonal XP without changing rank. See your profile for standings and season history.</p>'+(match?'':btn('Guided match','introduce7()','hot'))+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
 ['Set your roster','Choose 18 unique cards. Start with five and hold up to seven. Include a 1-energy athlete to guarantee an affordable opening option. The blue number is energy cost and gold is Power. Create decks in My decks. Choose Use this deck to keep it selected. Sort by energy, power, sport or name. Coaches occupy a separate slot. Plays resolve once.'],
 ['Deck report','Visit the Locker room and tap Deck report for Energy costs, chemistry, strategy, and suggested cards. Tap a bar to see cards at that cost. '],
 ['Reveal priority','Higher cumulative score reveals first. On ties, a random starting player gets odd rounds and the other gets even rounds. Look for the diamond on the scoreboard. Locking early does not change priority. All queued actions for one team resolve in order before the other team acts. Field scoring follows. A defensive Play can only target a new rival after that athlete enters.'],
@@ -5174,7 +5291,7 @@ function soundSwitch(){if(P.sound&&!soundFailure){P.sound=false;hush28();save();
 function soundPanel12(){return '<div class="row sound12">'+method12()+btn('Test stadium audio','testSound12()','tiny')+'<button class=tiny id=toggle12 onclick="soundSwitch()">'+(P.sound?'Sound on':'Sound off')+'</button><b id=audio12>'+audioLabel()+'</b></div>'}
 function tap12(i){if(D[i].k>=9||selected===i||window.matchMedia('(max-width: 900px), (pointer:coarse)').matches)enlarge12(i);else choose(i)}
 function settings8(){
- show('<small>League of GOATs · C17</small><h2>Match controls</h2>'+btn('Report a bug','alpha17.report()','tiny')+''+(M.mode==='campaign'?btn(get17(namespace17()+'-quiet7')?'Show Rookie tips':'Hide Rookie tips', "put17(namespace17()+'-quiet7',!get17(namespace17()+'-quiet7'));L.close();board()"):'')+(M?.lesson7?btn('Save lesson and leave','exit7()'):'')+(M?.ai37!=null?'<p>'+versus22()+' · AI · '+tiers37[M.ai37%5]+'<br>'+styles37[Math.floor(M.ai37/5)][1]+'</p>':'')+'<div class=row><button onclick="soundSwitch();settings8()">'+(P.sound?'Sound on':'Sound off')+'</button></div><p></p><p><label><input type=checkbox '+(P.motion13!==false?'checked':'')+' onchange="P.motion13=this.checked;save()"> Scoring effects</label></p>'+method12()+btn('Test audio','testSound12()')+' <span id=audio12>'+audioLabel()+'</span><div class=row>Arena <select onchange="P.arena=+this.value;save();board()">'+join(arenas.map((v,i)=>'<option value="'+i+'" '+(i===P.arena?'selected':'')+'>'+v+'</option>'))+'</select> Scoring <select onchange="P.speed=+this.value;save()">'+join(['Normal','Fast','Instant'].map((v,i)=>'<option value="'+i+'" '+(i===(P.speed||0)?'selected':'')+'>'+v+'</option>'))+'</select></div><p>Blue is energy. Gold shows Power. Your opponent’s choices can change it. Click a player for details. A gold ∞ gives both partners +1 Power while they share the field. Debut and Activate Power changes last this round unless marked permanent.</p><div class=row>'+btn('How to play','guide()')+btn(online22()?(room22.draft10&&room22.quick?'Leave · clock runs':'Leave & resume later'):'Clubhouse',online22()?'leave22()':'L.close();go()')+(online22()?btn('Concede','concede22()'):match?btn('Concede',"if(confirm('End this match?')){quit38();match=false;L.close();go()}"):'')+'</div><p>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).join(' ')+'</p>')
+ show('<small>League of GOATs · C19</small><h2>Match controls</h2>'+btn('Report a bug','alpha17.report()','tiny')+''+(M.mode==='campaign'?btn(get17(namespace17()+'-quiet7')?'Show Rookie tips':'Hide Rookie tips', "put17(namespace17()+'-quiet7',!get17(namespace17()+'-quiet7'));L.close();board()"):'')+(M?.lesson7?btn('Save lesson and leave','exit7()'):'')+(M?.ai37!=null?'<p>'+versus22()+' · AI · '+tiers37[M.ai37%5]+'<br>'+styles37[Math.floor(M.ai37/5)][1]+'</p>':'')+'<div class=row><button onclick="soundSwitch();settings8()">'+(P.sound?'Sound on':'Sound off')+'</button></div><p></p><p><label><input type=checkbox '+(P.motion13!==false?'checked':'')+' onchange="P.motion13=this.checked;save()"> Scoring effects</label></p>'+method12()+btn('Test audio','testSound12()')+' <span id=audio12>'+audioLabel()+'</span><div class=row>Arena <select onchange="P.arena=+this.value;save();board()">'+join(arenas.map((v,i)=>'<option value="'+i+'" '+(i===P.arena?'selected':'')+'>'+v+'</option>'))+'</select> Scoring <select onchange="P.speed=+this.value;save()">'+join(['Normal','Fast','Instant'].map((v,i)=>'<option value="'+i+'" '+(i===(P.speed||0)?'selected':'')+'>'+v+'</option>'))+'</select></div><p>Blue is energy. Gold shows Power. Your opponent’s choices can change it. Click a player for details. A gold ∞ gives both partners +1 Power while they share the field. Debut and Activate Power changes last this round unless marked permanent.</p><div class=row>'+btn('How to play','guide()')+btn(online22()?(room22.draft10&&room22.quick?'Leave · clock runs':'Leave & resume later'):'Clubhouse',online22()?'leave22()':'L.close();go()')+(online22()?btn('Concede','concede22()'):match?btn('Concede',"if(confirm('End this match?')){concede19()}"):'')+'</div><p>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).join(' ')+'</p>')
 }
 function details8(j,p){
  if(!M.s[j]?.f[p])return
@@ -6472,7 +6589,7 @@ function pauseShow(){if(intro172){intro172.remove();intro172=null;renderBeat(tru
 function advance(){if(playback&&playback.i<playback.steps.length-1){playback.i++;renderBeat()}}
 function skipShow(){clean34();if(playback){playback.i=playback.steps.length-1;renderBeat()}}
 function finishShow(){intro172?.remove();intro172=null;hush28();if(online22())schedule22(150);clear13();if(!playback)return;clearTimeout(timer);playback=null;board();$('broadcast').scrollIntoView({block:'start'})}
-function lock(){if(online22())return !M.done&&!M.half&&send22('lock');if(playback||M.done||M.half)return;oldLock();if(P.speed!==2)playRound(M.history[0]);else{if(M.done||M.half)cues(M.done?(M.won?'win29':'loss29'):'horn');$('broadcast').scrollIntoView({block:'start'})}}
+function lock(){if(M.solo19)return !M.half&&play19();if(online22())return !M.done&&!M.half&&send22('lock');if(playback||M.done||M.half)return;oldLock();if(P.speed!==2)playRound(M.history[0]);else{if(M.done||M.half)cues(M.done?(M.won?'win29':'loss29'):'horn');$('broadcast').scrollIntoView({block:'start'})}}
 original16.forEach(([name,t,id,deck])=>{names11.push(name);opponents11.push(deck)});const phone17=()=>matchMedia('(max-width: 900px), (max-height: 560px) and (orientation:landscape)').matches
 function hero17(){
  if(!rookie15())return '<section class="banner17"><div><small>Monthly ladder · '+division()+'</small><h2>Solo ladder</h2>'+btn(match?'Resume match':P.level>=40?'GOAT Circuit':'Play ladder',match?'go(4)':P.level>=40?'circuit38()':'launch()','hot',!match&&P.deck.length!==18)+'</div>'+tile(27)+'</section>'
@@ -6512,11 +6629,11 @@ function jersey17(){
 }
 matchMedia('(max-width: 900px), (max-height: 560px) and (orientation:landscape)').addEventListener('change',()=>{if(view===4)jersey17();else if(view!==0)go(view)})
 
-function career18(){
+function career18(){if(user17)return show('<h2>Cloud career</h2><p>Signed-in progress is linked to your account. Sign out to start a separate guest career.</p>')
  const stored=get17(namespace17()+'-previous')
  show('<small>Career saves</small><h2>'+escapeName(user17?nick17:'Guest')+'</h2><p>Starting over replaces your collection, decks, currency, mastery and ladder progress with the original 18 cards. '+(user17?'This syncs to your other devices. Your Google login, player name and archived match records stay intact.':'Only this browser’s guest save changes.')+'</p><p>One previous career is kept in this browser. Export a copy to keep it elsewhere.</p><div class=row>'+btn('Export save','backup()')+btn('Start fresh','reset18(false)','',match)+(stored?btn('Restore previous · '+Number(stored.games)+' games','reset18(true)','',match):'')+'</div><p id=resetNote role=status></p>')
 }
-function reset18(restorePrevious){
+function reset18(restorePrevious){if(user17)return
  const warn=t=>{if($('resetNote'))$('resetNote').textContent=t}
  if(match||collecting221||loading17||paused17||conflict17||syncing17||user17&&(state17!=='Synced'||queue17.length||JSON.stringify(P)!==cloudState17))return warn('Finish your match and wait for the save to sync first.')
  const key=namespace17()+'-previous'
@@ -6689,6 +6806,10 @@ function goals39(){
 }
 function redeem39(key){
  if(loading17||paused17||conflict17||marks39().includes(key))return
+ if(user17)return command12('honor',key,({ids,f,title})=>{
+ collect12();L.close();go(7)
+ show('<small>Collection reward</small><h2>'+(title||skins[f])+'</h2>'+(ids.length?'<div class=pages31>'+ids.map(i=>tile(i,'inspect('+i+')','',null,'',f)).join('')+'</div>'+btn('Equip '+(ids.length===2?'both finishes':'finish'),'equip39('+f+',['+ids.join(',')+'])','hot wide31'):'<p>Badge earned · See your milestones in Showcase.</p>'))
+ })
  let k=Number(key.slice(1)),ids=[],f=0,title=''
  if(key==='a'+k&&extras39[k]&&full39(expanded39(k))&&completed32(k)){ids=[albums32[k][2][0]];f=26}
  else if(key==='d'+k&&pairs[k]&&full39(pairs[k])&&rounds39(pairs[k])>=10){ids=pairs[k];f=27}
@@ -6889,6 +7010,11 @@ function album32(k){
 function claimAlbum32(k){
  if(loading17||paused17||conflict17)return show('<h2>Resume save sync before claiming.</h2>')
  if(!due32(k))return
+ if(user17)return command12('album',k,()=>{
+ const [title,finish,[i]]=albums32[k],f=16+k
+ collect12();go(7)
+ show('<div class=reward32><small>Album complete · '+title+'</small><h2>'+finish+'</h2>'+tile(i,'void(0)','',null,'',f)+'<p>'+D[i].n+' · Exclusive finish</p>'+btn('Equip finish','wear('+i+','+f+')','hot')+'</div>')
+ })
  const [title,finish,[i]]=albums32[k],f=16+k
  const db=catalog32();db.awards.push(k)
  if(!editions(i).includes(f))(P.skins[i]??=[]).push(f)
@@ -6940,6 +7066,12 @@ function options31(n){
 function claim31(expected,many=false,pick=null){
  const c=P.career
  if(!ready31()||expected!==c.road19+1||paused17||loading17||conflict17){if(conflict17||paused17)show('<h2>Resume save sync before claiming.</h2>');return}
+ if(user17&&(!['choice','legend'].includes(kind31(expected))||!options31(expected).length||options31(expected).includes(pick)))return command12('claim',{level:expected,many,pick},({gifts})=>{
+ const c=P.career
+ collect12();save();offset31=0;go(7);cues('ready')
+ let card=gifts.find(t=>t.id!=null)
+ show('<div class=won31><small>Collection Road · Level '+(c.road19+1)+'</small><h2>'+(gifts.length>1?gifts.length+' rewards':gifts[0].label)+'</h2>'+(card?tile(card.id,'inspect('+card.id+')','',null,'',card.label.startsWith('Aurora')?11:0):art31(kind31(c.road19)))+(gifts.length>1?gifts.map(t=>'<p>'+escapeName(t.label)+'</p>').join(''):'')+'<div>'+(ready31()?btn('Next reward','claim31('+(c.road19+1)+')','hot'):'')+(gifts.some(t=>t.label.includes('pack'))?btn('Open packs','L.close();go(2)','hot'):'')+'</div></div>')
+ })
  let gifts=[]
  do{
  const n=c.road19+1,k=kind31(n),choice=k==='choice'||k==='legend'
@@ -7168,7 +7300,7 @@ async function call22(op,args={}){
  if(!data.session||data.session.user.id!==who)throw Error('Sign in again to continue.')
  let ctl=new AbortController(),timeout=setTimeout(()=>ctl.abort(),14000)
  try{
- let response=await fetch('https://bqenwbnqfubftdxniktk.supabase.co/functions/v1/goats-duel',{method:'POST',headers:{apikey:'sb_publishable_zG_Pdup-pg9NvFbkIqRVWA_35djE9hF',Authorization:'Bearer '+data.session.access_token,'Content-Type':'application/json'},body:JSON.stringify({v:35,op,...args}),signal:ctl.signal})
+ let response=await fetch('https://bqenwbnqfubftdxniktk.supabase.co/functions/v1/goats-duel',{method:'POST',headers:{apikey:'sb_publishable_zG_Pdup-pg9NvFbkIqRVWA_35djE9hF',Authorization:'Bearer '+data.session.access_token,'Content-Type':'application/json'},body:JSON.stringify({v:36,op,...args}),signal:ctl.signal})
  if(response.status===404)throw Error('Friend matches are awaiting server setup.')
  if(response.status===401)throw Error('Sign in again to reconnect.')
  let res=await response.json()
@@ -7272,15 +7404,7 @@ function apply22(data,reveal){
  const key31=data.code+'-'+data.gameNo,c=P.career
  const recorded=c.online31??=[]
  if(index31!==-1&&!recorded.includes(key31)){
- recorded.push(key31)
- const before=roadValue19(),appeared=new Set(g.history.flatMap(h=>[...h.slots[0],...h.events.filter(e=>!e.j&&e.tag!=='End of round').map(e=>e.id)]).filter(i=>Number.isInteger(i)&&D[i]))
- for(let i of appeared)P.xp[i]=(P.xp[i]||0)+1
- log32(appeared);xp31(c,g.won?8:5);if(economy24())grade12(season12(),[]);collect12();g.earned31=roadValue19()-before
- }
- if(!economy24()){
- let id=data.code+'-'+data.gameNo
- if(!(P.finals24??=[]).includes(id))P.finals24.push(id)
- if(economy24()){P.career.road19??=0;collect12()}
+ command12('online',{code:data.code,no:data.gameNo})
  }
  }
  request221()
@@ -7376,7 +7500,7 @@ function rewardText221(a){if(a?.friendly9)return 'Friendly · No coins or rank c
  if(!a)return total+' · Resets at midnight ET'
  return (r.award===null?'No reward recorded':r.award===0?'No coins awarded':'Earned '+r.award+' coins')+' · '+total
 }
-async function collect221(){
+async function collect221(){if(busyWallet12){setTimeout(request221,700);return}
  if(!needs221||collecting221||!user17||!db17)return
  if(conflict17||paused17||loading17||busy181||syncing17||!rev17||state17!=='Synced'||JSON.stringify(P)!==cloudState17)return
  const user=user17,expected=rev17,code=active22()?room22.code:'',no=active22()?room22.gameNo:0,baseline=cloudState17
@@ -7618,7 +7742,7 @@ function makeOffice17(api,esc,gift){
  return line('Runs / ended',rows.length+' / '+closed.length)+line('Champions',closed.filter(x=>x.d.wins===7).length+' · '+rate(closed.filter(x=>x.d.wins===7).length,closed.length))+line('Buybacks',rows.filter(x=>x.d.buy).length)+line('Paid entries + buybacks / prize coins',fee+' / '+paid)+line('Tickets spent / earned',tickets+' / '+awarded)+line('Prize packs',packs)+details('AI by wins at start',tbl(['Wins','Games','Win %'],Object.entries(tiers).map(([k,[n,w]])=>[k,n,rate(w,n)])))+details('Selections',tbl(['Card','Stage','Offered','Taken','Rate'],[...picks.values()].sort((a,b)=>b[2]-a[2]).map(a=>[...a,rate(a[3],a[2])])))+rows.map(x=>details(name(x.who)+' · '+x.d.wins+'–'+x.d.losses+' · '+x.d.phase+' · '+x.d.entry,esc(arr(x.d.deck).map(card).join(', '))+raw(x.d))).join('')
  }
  function balance(ms){
- const b=compute17(ms),pair=a=>tbl(['Combination','Sides','Wins','Win %','Rounds'],a.sort((x,y)=>y.n-x.n).slice(0,100).map(x=>[card(x.id)+' + '+card(x.k),x.n,x.w,rate(x.w,x.n),x.rounds??'—']))
+ const b=compute17(ms.filter(x=>x.src!=='client')),pair=a=>tbl(['Combination','Sides','Wins','Win %','Rounds'],a.sort((x,y)=>y.n-x.n).slice(0,100).map(x=>[card(x.id)+' + '+card(x.k),x.n,x.w,rate(x.w,x.n),x.rounds??'—']))
  return line('Completed player lineups',b.sides)+'<p>One sample per human side. AI opponents excluded. Small samples and correlations are clues only. Incomplete lineups omitted · '+b.bad+'</p>'+details('Chemistry · active together',pair(b.links))+details('Common decks · top 100 pairs',pair(b.combos))+select('Sort',[['played','Most played'],['rare','Least played'],['included','Most included'],['rate','Win rate · 5+ played'],['saved','Defense'],['uses','Activations']])+'<p>Play % uses included decks. Points per played match include direct points. Δ/use measures immediate net Power change per manual activation. Saved and assists use engine credits.</p>'+tbl(['Card','In','In %','Win % in','Played','Play %','Win % played','Pts/game','Uses','Δ/use','Saved','Assists'],b.cards.filter(x=>sort!=='rate'||x.played>=5).sort((x,y)=>sort==='rare'?x.played-y.played:sort==='rate'?y.pwins/y.played-x.pwins/x.played:y[sort]-x[sort]).map(x=>[card(x.id),x.included,rate(x.included,b.sides),rate(x.wins,x.included),x.played,rate(x.played,x.included),rate(x.pwins,x.played),avg(x.points,x.played),x.uses,avg(x.change,x.uses),x.saved,x.assists]))
  }
  function issues(rows){return rows.map(x=>details(name(x.who)+' · '+x.d.type+' · '+when(x.at),raw(x.d)+history(events.filter(m=>m.kind==='match'&&(m.k===x.d.game||m.k===x.who+':'+x.d.game))))).join('')||'<p>No issues in this sample.</p>'}
@@ -7674,10 +7798,10 @@ function makeOffice17(api,esc,gift){
   if($('offMode'))$('offMode').value=filter
   if($('offSort'))$('offSort').value=sort
   dialog.querySelectorAll('nav button').forEach(b=>b.classList.toggle('hot',b.dataset.v===tab))
-  message(events.length+' records loaded · 30 days · solo is client-reported')
+  message(events.length+' records · 30 days'+(ops?.health?' · DB '+ops.health.size+' · '+ops.health.receipts+' receipts in 24h · '+ops.health.pending+' pending results · Rate alerts '+((ops.health.alerts||[]).map(a=>a.username+' / '+a.l+' ×'+a.blocked).join(', ')||'none'):''))
  }
  async function load(more=false){
-  if(!more){ops=await rpc('overview');people=arr(ops.players);events=[];cursor={};data=player?await rpc('player',{id:player}):null}
+  if(!more){ops=await rpc('overview');try{ops.health=(await db17.rpc('monitor19')).data}catch{}people=arr(ops.players);events=[];cursor={};data=player?await rpc('player',{id:player}):null}
   for(let i=0;cursor&&i<4;i++){
    const page=arr(await rpc('events',cursor))
    for(const x of page)if(x.src==='client'){
@@ -7763,7 +7887,7 @@ const alpha17=(()=>{
  const quiet=f=>{try{return f()}catch{}}
  function push(kind,data,id=uid()){
   if(!user17||user17!==me||!session)return
-  const packet={kind,id,data:{v:17,session,device:device(),...data}}
+  const packet={kind,id,data:{v:19,session,device:device(),...data}}
   if(JSON.stringify(packet).length>81000)return
   queue=queue.filter(x=>x.id!==id).slice(-12);queue.push(packet);pump()
  }
@@ -7791,13 +7915,13 @@ const alpha17=(()=>{
  function update(){
   quiet(()=>{
    trail()
-   if(!game||online22())return
+   if(!game||online22()||M.solo19)return
    meta.seq++
    push('match',{...meta,status:M.done?'final':'live',won:M.won,why:M.reason,scores:M.s.map(s=>s.score),rounds:M.history.map(({r,slots,totals,scores,events,credit,ledger,coaches,plans,lead})=>({r,slots,totals,scores,events,credit,ledger,coaches,plans,lead}))},game)
   })
  }
  function begin(decks){
-  quiet(()=>{game=uid();M.rank18=road18.started()&&M.mode==='circuit';meta={circuit181:M.mode==='circuit'&&!M.rank18,rank18:M.rank18,mode:M.lesson7?'Tutorial':M.ai37!=null?'Circuit':M.mode,skill:M.ai37!=null?M.ai37%5:M.skill,chapter:M.chapter,seq:0,decks:decks.map(a=>a.slice())};update()})
+  quiet(()=>{game=M.solo19||uid();M.rank18=M.solo19?M.rank18:road18.started()&&M.mode==='circuit';meta={circuit181:M.mode==='circuit'&&!M.rank18,rank18:M.rank18,mode:M.lesson7?'Tutorial':M.ai37!=null?'Circuit':M.mode,skill:M.ai37!=null?M.ai37%5:M.skill,chapter:M.chapter,seq:0,decks:decks.map(a=>a.slice())};update()})
  }
  function visit(n){
   quiet(()=>{
@@ -7832,7 +7956,7 @@ const alpha17=(()=>{
    if(owner!==user17)return
    if(before!==JSON.stringify(P)||rev!==rev17||syncing17){conflict17=r;status17('Save conflict');return account17()}
    P=r.state;rev17=r.revision;cloudState17=JSON.stringify(P);syncBook()
-   if(r.ledger)settleC16({ledger16:r.ledger})
+   if(r.ledger)await draftSync19({ledger16:r.ledger})
    save();inbox.gifts.splice(i,1);await refresh(true)
    if(!match){go(0);show('<small>League gift received</small><h2>'+esc(gift(item))+'</h2>')}
   }catch{await refresh(true);alert('Check your inbox and synced balance. Reload if needed. A gift can only be claimed once.')}
@@ -7858,8 +7982,14 @@ const alpha17=(()=>{
  setInterval(()=>{if(!document.hidden&&view===0&&!match)refresh()},45000)
  setInterval(()=>{if(!document.hidden&&session)quiet(()=>push('session',{chapter:P.career?.chapter,played:P.career?.played||0},session))},300000)
  quiet(()=>{let slow=0;new PerformanceObserver(l=>{if(match&&!document.hidden&&l.getEntries().some(e=>e.duration>250)&&++slow>=2){issue('Slow frames');slow=0}}).observe({type:'longtask',buffered:false})})
- function report(){show('<small>Private alpha</small><h2>Report a bug</h2><p>Send your build, screen size category, recent game actions, and match reference to the commissioner.</p>'+['Scoring','Card interaction','Display','Connection','Rewards','Other'].map((t,i)=>btn(t,'alpha17.send('+i+')')).join(' '))}
- function send(i){if(!user17)return alert('Sign in to send reports.');issue('Report · '+['Scoring','Interaction','Display','Connection','Rewards','Other'][i]);show('<h2>Report queued</h2><p>Keep the game open briefly while it sends.</p>')}
+ function report(){show('<small>Free alpha</small><h2>Reports and privacy</h2><p>Send your build, screen size category, recent game actions, and match reference to the commissioner.</p>'+['Scoring','Card interaction','Display','Connection','Rewards','Other','Account data request','Request account removal'].map((t,i)=>btn(t,'alpha17.send('+i+')')).join(' '))}
+ async function send(i){
+ if(i===6||i===7){
+ if(i===7&&!confirm('Ask the commissioner to review account removal? Nothing will be deleted automatically.'))return
+ try{if(!await api('observe',{kind:'issue',id:uid(),data:{v:19,type:i===6?'Account data request':'Account removal request'}}))throw Error()
+ show('<h2>Request received</h2><p>The commissioner can review your request privately.</p>')}catch{alert('Request could not be confirmed. Try again later.')}return
+ }
+ if(!user17)return alert('Sign in to send reports.');issue('Report · '+['Scoring','Interaction','Display','Connection','Rewards','Other'][i]);show('<h2>Report queued</h2><p>Keep the game open briefly while it sends.</p>')}
  function recaps(){
   if(!playback)return
   if(!playback.paused)pauseShow()
