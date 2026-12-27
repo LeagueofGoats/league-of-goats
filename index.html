@@ -3383,15 +3383,29 @@ function history17(){
  if(user17)queue17.push(rec)
  P.recent17=[rec,...(P.recent17||[])].slice(0,10)
 }
+function form55(){
+ const map=new Map(),key=a=>a.slice().sort((a,b)=>a-b).join(',')
+ for(const g of (P.recent17||[]).slice(0,10)){
+ const d=g?.recap?.deck
+ if(!Array.isArray(d)||d.length!==18||!d.every(i=>Number.isInteger(i)&&D[i])||!Number.isFinite(g.player_score)||!Number.isFinite(g.cpu_score))continue
+ let id=key(d),r=map.get(id)||{d,w:0,n:0,a:0,b:0}
+ r.w+=+!!g.won;r.n++;r.a+=g.player_score;r.b+=g.cpu_score;map.set(id,r)
+ }
+ if(!map.size)return ''
+ return '<details class=results17><summary>Recent deck stats</summary><p>Last 10 recorded matches across all lineups. Changing a card starts a separate row.</p>'+[...map].map(([id,r],j)=>{
+ const deck=P.books?.[0]?.decks?.find(x=>Array.isArray(x.cards)&&key(x.cards)===id)
+ return '<details><summary>'+escapeName(deck?.name||'Lineup '+(j+1))+' · '+r.w+'W '+(r.n-r.w)+'L · '+Math.round(100*r.w/r.n)+'%</summary><p>Average score '+(r.a/r.n).toFixed(1)+' vs '+(r.b/r.n).toFixed(1)+'</p><p>'+r.d.map(i=>escapeName(D[i].n)).join(' · ')+'</p></details>'
+ }).join('')+'</details>'
+}
 function recent17(){
- show('<small>Last ten career matches</small><h2>Match history</h2>'+((P.recent17||[]).map(g=>'<details class=results17><summary>'+escapeName(g.opponent)+' · '+(g.won?'Win':'Loss')+' '+Number(g.player_score)+' – '+Number(g.cpu_score)+'</summary>'+g.recap.rounds.map(h=>'<p>Round '+Number(h.r)+' &nbsp; <b>'+Number(h.scores[0])+' – '+Number(h.scores[1])+'</b><br>'+h.actions.filter(a=>Number.isInteger(a[1])&&D[a[1]]).map(([j,i,t])=>(j?'CPU':'You')+' · '+D[i].n+' · '+escapeName(t)).join('<br>')+'</p>').join('')+'</details>').join('')||'<p>Complete a campaign or ladder match to see round scores here.</p>'))
+ show('<small>Last ten career matches</small><h2>Match history</h2>'+form55()+((P.recent17||[]).map(g=>'<details class=results17><summary>'+escapeName(g.opponent)+' · '+(g.won?'Win':'Loss')+' '+Number(g.player_score)+' – '+Number(g.cpu_score)+'</summary>'+g.recap.rounds.map(h=>'<p>Round '+Number(h.r)+' &nbsp; <b>'+Number(h.scores[0])+' – '+Number(h.scores[1])+'</b><br>'+h.actions.filter(a=>Number.isInteger(a[1])&&D[a[1]]).map(([j,i,t])=>(j?'CPU':'You')+' · '+D[i].n+' · '+escapeName(t)).join('<br>')+'</p>').join('')+'</details>').join('')||'<p>Complete a campaign or ladder match to see round scores here.</p>'))
 }
 function account17(){
  let actions=btn('Sound','sound20()')+btn('Showcase',"tabGo31('Showcase')")+'<span id=owner20>'+commButton()+'</span>'+btn('Career saves','career18()')+btn('Match history','recent17()')+btn('Export save','backup()')
  let note=match?'<p>Finish this match before changing accounts.</p>':''
  if(conflict17&&user17)return show('<h2>Another device saved first</h2><p>Reload the current account to continue.</p>'+btn('Reload','location.reload()','hot'))
  if(conflict17)return show('<small>Cloud save conflict</small><h2>Choose your progress</h2><p>Another device saved first. Export this device’s copy before choosing. These saves will not merge.</p>'+btn('Export this device','backup()')+'<p></p>'+btn('Load cloud · '+conflict17.state.career.played+' games','resolve17(true)','hot',match)+btn('Keep this device · '+P.career.played+' games','resolve17(false)','',match)+note)
- show('<small>League of GOATs · Profile</small><p>Free alpha · We log match actions, sessions, and technical issues to improve play. <a href="privacy.html" target="_blank">Privacy</a></p><h2>'+(user17?escapeName(nick17):'Play as guest')+'</h2>'+(user17?'<p>'+state17+' · '+P.own.length+' cards · '+P.career.wins+' wins</p><p>Progress syncs after matches. Finish a match before switching devices.</p>'+btn('Sync now','L.close();flush17()','hot')+btn('Sign out','logout17()','',match||syncing17):'<p>Your guest collection stays in this browser. Google loads a separate career. New profiles start fresh. Sign out here to return to your guest team. Clearing browser data erases local progress.</p>'+(db17?btn('Continue with Google','login17()','hot',match||loading17):'<p>Cloud sign-in is available on the hosted site.</p>'))+note+'<hr><div class=row>'+actions+'</div>')
+ show('<small>League of GOATs · Profile</small><p>Private beta · We log match actions, sessions, and technical issues to improve play. <a href="privacy.html" target="_blank">Privacy</a></p><h2>'+(user17?escapeName(nick17):'Play as guest')+'</h2>'+(user17?'<p>'+state17+' · '+P.own.length+' cards · '+P.career.wins+' wins</p><p>Progress syncs after matches. Finish a match before switching devices.</p>'+btn('Sync now','L.close();flush17()','hot')+btn('Sign out','logout17()','',match||syncing17):'<p>Your guest collection stays in this browser. Google loads a separate career. New profiles start fresh. Sign out here to return to your guest team. Clearing browser data erases local progress.</p>'+(db17?btn('Continue with Google','login17()','hot',match||loading17):'<p>Cloud sign-in is available on the hosted site.</p>'))+note+'<hr><div class=row>'+actions+'</div>')
 }
 function resolve17(useCloud){
  if(match||!conflict17)return
@@ -3978,10 +3992,54 @@ function menu25(){
 function choices6(title,links){
  show('<section class=choices6><small>League of GOATs</small><h2>'+title+'</h2>'+links.filter(Boolean).map(([icon,label,action,detail])=>btn(icon25(icon)+'<span>'+label+(detail?'<em>'+detail+'</em>':'')+'</span>'+icon25('arrow'),'L.close();'+action)).join('')+'</section>')
 }
+const loaners56=[[36,208,223,236,93,41,9,209,38,211,17,26,120,29,164,253,286,291],
+[138,78,1,234,186,11,18,155,177,120,41,228,7,26,126,247,297,271],
+[27,30,120,3,58,68,81,232,79,138,41,11,234,76,186,255,267,297],
+[4,13,147,112,26,138,120,41,167,93,54,38,28,164,142,246,274,271],
+[200,7,1,93,112,38,120,28,236,26,131,224,18,143,88,262,277,286],
+[26,47,182,138,118,228,41,87,16,54,236,78,120,164,76,243,297,271]]
+const features56=[
+ ['Energy','Easy','Activate Vick or Alonso a round early. Use the extra Energy to bring out Chamberlain before the final round.',[[36,33],[209,31],[29,29]]],
+ ['Base','Easy','Start with simple scorers. Stack Pippen and Coach Wooden to boost Base athletes like Foreman and Duncan.',[[11,32],[155,31],[120,33]]],
+ ['Last Dance','Medium','Keep a lane open beside Gretzky. Play Brady when trailing, then put Jordan beside Gretzky in Round 8 for double scoring.',[[30,32],[120,28],[27,29]]],
+ ['No Fly Zone','Medium','Pressure the rival across from you. Activate Johnson to cut Power across the board, then cash in the penalties with Roy.',[[13,32],[112,34],[28,32]]],
+ ['Fresh Legs','Advanced','Build a bench of cheap starters. Bring Ginóbili on first, then sub in Schumacher on a later turn. Bowman rewards each substitution round.',[[7,31],[200,32],[143,31]]],
+ ['Small Ball','Medium','Fill the field with cheap athletes. Palmer and Jokić boost the group. Bring in James late to lift everyone else.',[[182,28],[16,33],[26,32]]]
+]
+function blocked56(){return match||active22()||busyWallet12||loading17}
+function featured56(){
+ if(blocked56())return show('<h2>Featured Decks</h2><p>Finish your match or leave your active room first. If your account is syncing, try again in a moment.</p>')
+ show('<section class="loans56"><small>CPU practice · All cards supplied</small><h2>Featured Decks</h2><p>Try a full lineup with three borrowed artworks. Practice earns no rewards and leaves your decks alone.</p>'+features56.map(([name,level,tip,stars],k)=>'<button class="pick56" onclick="detail56('+k+')"><span><b>'+name+'</b><small>'+level+' · '+D[loaners56[k].find(i=>D[i].k===9)].n+'</small></span><span class="faces56">'+stars.map(([i,f])=>portrait(i,true,f)).join('')+'</span> ›</button>').join('')+'</section>')
+}
+function detail56(k,build=false){
+ const [name,level,tip,stars]=features56[k],ids=loaners56[k],missing=ids.filter(i=>!P.own.includes(i)),available=i=>economy24()&&eligible15(i)
+ const total=missing.filter(available).reduce((v,i)=>v+craft(i),0),locked=missing.filter(i=>!available(i)).length
+ const action=build?(missing.length?'<p>'+missing.length+' missing · '+total.toLocaleString()+' Legacy for currently unlocked cards'+(locked?' · '+locked+' locked':'')+'</p><p>Collect all 18 base cards to save a copy. Artwork is optional.</p>':btn('Save as new deck','copy56('+k+')','hot')):btn('Build This Deck','detail56('+k+',true)')
+ show('<section class="loans56">'+btn('← Featured Decks','featured56()','tiny')+'<h2>'+name+'</h2><small>'+level+' · CPU practice · No rewards</small><p>'+tip+'</p><div class="trio56">'+stars.map(([i,f])=>'<div>'+tile(i,'void(0)','',null,'',f,[0,0])+'</div>').join('')+'</div><div class=row>'+btn('Try Deck','play56('+k+')','hot')+action+'</div><p><b>18 cards</b> · '+(build?btn('Back to overview','detail56('+k+')','tiny'):'Tap for abilities')+'</p>'+ids.slice().sort((a,b)=>Math.max(8,D[a].k)-Math.max(8,D[b].k)||D[a].c-D[b].c).map(i=>'<details><summary><span>'+D[i].c+' · '+escapeName(D[i].n)+'</span> <small>'+(build?(P.own.includes(i)?'Owned':available(i)?craft(i).toLocaleString()+' LP':'Locked'):groups[D[i].k])+'</small></summary><p>'+rulesText(D[i])+'</p></details>').join('')+'</section>')
+}
+function copy56(k){
+ if(blocked56())return
+ const ids=loaners56[k],b=book()
+ if(!ids.every(i=>P.own.includes(i)))return detail56(k,true)
+ if(b.decks.length>=100)return alert('Deck limit reached.')
+ const base=features56[k][0];let name=base,n=2
+ while(b.decks.some(d=>d.name.toLowerCase()===name.toLowerCase()))name=base+' '+n++
+ editing=b.decks.push({name,cards:ids.slice()})-1;term='';facets={};L.close();go(1)
+}
+function play56(k,r){
+ if(blocked56()||!loaners56[k])return
+ r??=(k+1+Math.floor(Math.random()*5))%6
+ const decks=[loaners56[k].slice(),loaners56[r].slice()]
+ L.close();load34();start(...decks)
+ Object.assign(M,{mode:'practice',sandbox:true,skill:2,chapter:0,opponent:r,featured56:k})
+ match=true;plan=[];exchange=[];selected=-1;msg=''
+ alpha17.begin(decks);cues('ready');go(4)
+}
+
 function modes6(){
  choices6('Game modes',[
- ...(user17?[[ 'cup','Road to GOAT','road18.show()','Ranked AI · Season rewards']]:[]),['cup','Draft Room','openDraft10()','Weekly free entry · AI or head-to-head'],
- ['bolt','Quick Match','arena24()',user17?'Find a rival online':'Sign in for matchmaking'],
+ ...(user17?[[ 'cup','Road to GOAT','road18.show()','Ranked AI · Season rewards']]:[]),['cup','Draft Room','openDraft10()',user17?'Weekly free entry · AI or head-to-head':'Google sign-in required · Weekly free entry'],
+ ['deck','Featured Decks','featured56()','6 free loaners · CPU practice'],['bolt','Quick Match','arena24()',user17?'Find a rival online':'Sign in for matchmaking'],
  ['team','Play a friend','friends22()','Create or join a private room'],
  ['cup','GOAT Circuit','circuit38()','Play solo against rotating rivals']])
 }
@@ -4016,7 +4074,7 @@ function exit7(){if(!M.lesson7||online22())return;match=false;plan=[];selected=-
 function introduce7(){
  if(match||active22())return
  const resume=saved7()?.moves
- show((!user17?'<p>Guest play saves here only. Google starts a separate career.</p>':'')+'<small>Training camp · 8 rounds</small><h2>Learn by playing</h2><p>Try a loaner lineup against the CPU. Practice leaves your cards and record untouched.</p><div class=row>'+(resume?btn('Resume','lesson7(2)','hot'):'')+btn('Coach me','lesson7(0)',resume?'':'hot')+btn('Quick tips','lesson7(1)')+'</div><p>Save and exit from Menu. Replay from Rules.</p>')
+ show((!user17?'<p>Guest cards and progress stay in this browser. They do not transfer to a Google career.</p>':'')+'<small>Training camp · 8 rounds</small><h2>Learn by playing</h2><p>Try a loaner lineup against the CPU. Practice leaves your cards and record untouched.</p><div class=row>'+(resume?btn('Resume','lesson7(2)','hot'):'')+btn('Coach me','lesson7(0)',resume?'':'hot')+btn('Quick tips','lesson7(1)')+'</div><p>Save and exit from Menu. Replay from Rules.</p>')
 }
 function lesson7(mode){
  if(match||active22())return
@@ -4100,7 +4158,7 @@ function result7(online=false){document.querySelectorAll('.glide40').forEach(n=>
  const outcome=M.reason==='Abandoned'?'No contest':M.won?'Victory':'Defeat'
  const line=M.reason!=='points'?escapeName(String(M.reason)):M.won&&(gap>=12||M.history.some(v=>v.r>=6&&v.totals[1]-v.totals[0]>=7))?'Came back from '+gap+' down':Math.abs(margin)+'-point margin'
  const a=online?room22:null,b=a?.draftProgress
- const title=a?.draft10?'Draft Room':a?.friendly9?'Friendly':a?.quick?'Quick Match':a?'Private match':M.mode==='circuit'?'GOAT Circuit':M.mode==='campaign'?'Rookie Season':M.mode==='ladder'?'Solo ladder':'Exhibition'
+ const title=M.featured56!=null?'Practice · '+features56[M.featured56][0]:a?.draft10?'Draft Room':a?.friendly9?'Friendly':a?.quick?'Quick Match':a?'Private match':M.mode==='circuit'?'GOAT Circuit':M.mode==='campaign'?'Rookie Season':M.mode==='ladder'?'Solo ladder':'Exhibition'
  const stat=(v,label)=>v>0?'<span><b>'+v+'</b>'+label+'</span>':''
  let h='<section class="finishC11 '+(M.won?'wonC11':'')+'"><small>'+title+' &nbsp; / &nbsp; '+(M.history.length>8?'Overtime':'Final')+'</small><h1>'+outcome+'</h1><div class=scoreC11><div>You<strong>'+s[0].score+'</strong></div><i>–</i><div>'+rival22()+'<strong>'+s[1].score+'</strong></div></div><p>'+line+'</p>'
  if(best)h+='<div class=mvpC11>'+tile(best.id,'inspect('+best.id+')','',null,'',best.j?rivalArt52(best.id):matchArt52(best.id),best.j?[0,0]:cosmeticStateW2(best.id).slice(1))+'<div><small>Your MVP'+(overall===best?' · Game MVP':'')+'</small><h2>'+escapeName(best.n)+'</h2><div class=statsC11>'+stat(best.pts,'Scored')+stat(best.assist,'Assisted')+stat(best.saved,'Saved')+'</div></div></div>'
@@ -4378,7 +4436,7 @@ function settleC16(d){
  save()
 }
 async function openDraft10(action='read'){
- if(!user17)return account17()
+ if(!user17)return show('<h2>Draft Room</h2><p>Sign in with Google to draft, even against the CPU. Your first entry each week is free.</p><p>Your guest team stays in this browser. Cards and progress do not transfer.</p>'+btn('Account options','account17()','hot'))
  if(locks10||match)return
  if(action==='retire'&&!confirm('Finish this run? Your lineup will be released. Entry fees are final. Only completed games qualify for prizes.'))return
  locks10=true;clearTimeout(timer10)
@@ -4435,7 +4493,7 @@ function rivalArt52(i){
  const choices=issues203.filter(a=>a[0]===i)
  return choices[(v+i)%choices.length]?.[1]||0
 }
-function matchArt52(i){return (match&&online22()&&room22.draft10?loan52(i,room22):0)||P.wear[i]||0}
+function matchArt52(i){if(M?.featured56!=null&&view===4){const a=features56[M.featured56][3].find(x=>x[0]===i);if(a)return a[1]}return (match&&online22()&&room22.draft10?loan52(i,room22):0)||P.wear[i]||0}
 function draw10(){
  const s=run10,d=s.deck||[],a=s.stats,p=s.phase,up=p==='upgrade',selected=p==='pick'||up
  const duo=i=>d.concat(picks10).includes(partner(D[i]))&&partner(D[i])!=null
@@ -5277,7 +5335,7 @@ function celebration203(){return !P.celebrationNew203&&P.career?.celebration203=
 function gift203(){return celebration203()?'<div class="owned34 celebration203">'+wrap34(4)+'<div><small>Thank you for playing</small><h2>Celebration Pack</h2><p>Five cards, plus guaranteed Elite or Immortal artwork.</p>'+btn('Open free pack','sealed181(4)','hot')+'</div></div>':''}
 function packs(){
  let free=P.packs,ok=economy24()
- A.innerHTML='<div class=shop34><div class=line34><h1>Packs</h1><small>Season Zero</small><b>'+P.coins+' coins</b></div><details><summary>Bonus edition odds</summary><p>First Edition and Spotlight each roll once for bonus art. Collector 5%, Premium 2%, Elite 0.8%, Immortal 0.2%. Only owned athletes qualify. A tier without an eligible athlete gives no bonus. Missing editions take priority within the rolled tier. Completed tiers pay 500, 1,500, 3,000, or 6,000 Legacy for repeats. Sprint has no bonus. Guaranteed foils are separate. Premium or better artwork by your fifth eligible pack, and artwork after 25 eligible packs without a bonus. Guarantees can include the base card.</p></details>'+gift203()+
+ A.innerHTML='<div class=shop34><div class=line34><h1>Packs</h1><small>Season Zero</small><b>'+P.coins+' coins</b></div>'+(user17?'':'<p>Guest pulls stay in this browser. Sign in before opening packs to collect cards on your Google account.</p>')+'<details><summary>Bonus edition odds</summary><p>First Edition and Spotlight each roll once for bonus art. Collector 5%, Premium 2%, Elite 0.8%, Immortal 0.2%. Only owned athletes qualify. A tier without an eligible athlete gives no bonus. Missing editions take priority within the rolled tier. Completed tiers pay 500, 1,500, 3,000, or 6,000 Legacy for repeats. Sprint has no bonus. Guaranteed foils are separate. Premium or better artwork by your fifth eligible pack, and artwork after 25 eligible packs without a bonus. Guarantees can include the base card.</p></details>'+gift203()+
  (free?'<div class=owned34>'+wrap34(0)+'<div><small>'+(P.welcome24?'Welcome gift · Build your lineup':'Your packs')+'</small><h2>'+free+' unopened</h2><p>5 cards · Rare or better · 1 foil</p>'+btn('Open pack','sealed181()','hot')+'</div></div>':'')+
  '<div class=line34><h2>Pack shop</h2>'+(openPack.length?btn('Last pull','recap34()','tiny'):'')+'</div>'+
  (!ok?gate24():'')+'<div class=offers34>'+[1,2,3].map(q=>{
@@ -5556,6 +5614,7 @@ function launch(replay=false,mode=dev?'practice':'ladder',chapter=0,ai37=null){
  alpha17.begin([P.deck,ai37==null?opponents11[idx]:clubs37[ai37][1]]);P.arena=mode==="campaign"&&chapter===0?2:shuffle(range(4).filter(i=>i!==P.arena))[0];match=true;plan=[];exchange=[];selected=-1;msg='';cues('ready');go(4)
 }
 function next12(){
+ if(M.featured56!=null)return btn('Rematch','play56('+M.featured56+','+M.opponent+')','hot')+btn('Featured Decks','featured56()')+btn('Build This Deck','detail56('+M.featured56+',true)')
  if(M.lesson7&&P.deck.length!==18)return btn('Complete your deck','go(1)','hot');if(M.lesson7)return btn(rookie15()?'Play Rookie Season':'Play again',rookie15()?"launch()":"introduce7()",'hot',rookie15()&&P.deck.length!==18)
 
  if(M.rank18)return btn('Play ranked AI','go(0);road18.play()','hot')+btn('Season','road18.show()')
@@ -5605,9 +5664,9 @@ function break10(toolbar,field,s,o){
  A.innerHTML='<div id=broadcast class="studio8 break10">'+toolbar+'<section class=swap10><small>Halftime · Bench only</small><h2>'+(limit?'Swap up to '+limit+' '+(limit===1?'card':'cards'):'Ready for round 5')+'</h2><p>'+line+'</p><p>Your field stays in place. Face-up cards stay on your bench. Rest is cleared. Swaps never use substitutions.</p></section><div class=decision10><div role=status><b>'+n+' / '+limit+' selected</b> · '+(limit?status:'No swaps available')+'</div>'+btn(n?'Swap '+n+' & start Round 5':'Keep all & start Round 5','secondHalf()','hot')+'</div>'+hand8(s,o)+'<details><summary>Review the field</summary>'+field+'</details></div>'
 }
 
-function rules(){A.innerHTML='<article><small>Rulebook · C20.2</small><h1>Win on cumulative points</h1><p>Road to GOAT combines ranked AI and Quick Match. Earn stars for rank and XP for free season rewards. Friendly games and training stay unranked. Draft and GOAT Circuit earn seasonal XP without changing rank. See your profile for standings and season history.</p>'+(match?'':btn('Guided match','introduce7()','hot'))+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
+function rules(){A.innerHTML='<article><small>Rulebook · Private beta</small><h1>Win on cumulative points</h1><p>Road to GOAT combines ranked AI and Quick Match. Earn stars for rank and XP for free season rewards. Friendly games and training stay unranked. Draft and GOAT Circuit earn seasonal XP without changing rank. See your profile for standings and season history.</p>'+(match?'':btn('Guided match','introduce7()','hot'))+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
 ['Set your roster','Choose 18 unique cards. Start with five and hold up to seven. Include a 1-energy athlete to guarantee an affordable opening option. The blue number is energy cost and gold is Power. Create decks in My decks. Choose Use this deck to keep it selected. Sort by energy, power, sport or name. Coaches occupy a separate slot. Plays resolve once.'],
-['Deck report','Visit the Locker room and tap Deck report for Energy costs, chemistry, strategy, and suggested cards. Tap a bar to see cards at that cost. '],
+['Scouting report','Visit the Locker Room and tap Scouting report for Energy costs, chemistry, strategy, and suggested cards. Tap a bar to see cards at that cost. '],
 ['Reveal priority','Higher cumulative score reveals first. On ties, a random starting player gets odd rounds and the other gets even rounds. Look for the diamond on the scoreboard. Locking early does not change priority. All queued actions for one team resolve in order before the other team acts. Field scoring follows. A defensive Play can only target a new rival after that athlete enters.'],
 ['Collection Road','Visit Collection to inspect the Binder, pin favorites, and claim rewards. Every 50 Collector XP adds a permanent level. Tap How it works on Journey for reward details.'],
 ['Eight rounds','Start each round with Energy equal to the round number, up to 8, plus any Energy earned for that round. Unused Energy expires. Queue actions in order. Click your bench card and select a field slot, or queue a coach or Play. The leader reveals first. Tied priority alternates from a random start. Targeting depends on the ability. Check the card for restrictions. Bonuses on Plays last one round unless marked permanent.'],
@@ -5870,7 +5929,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopArena20
 function soundPanel12(){return '<div class="row sound12">'+method12()+btn('Test stadium audio','testSound12()','tiny')+'<button class=tiny id=toggle12 onclick="soundSwitch()">'+(P.sound?'Sound on':'Sound off')+'</button><b id=audio12>'+audioLabel()+'</b></div>'+mixPanel203()}
 function tap12(i){if(D[i].k>=9||selected===i||window.matchMedia('(max-width: 900px), (pointer:coarse)').matches)enlarge12(i);else choose(i)}
 function settings8(){
- show('<small>League of GOATs · C21.5.4 · Private beta candidate</small><h2>Match controls</h2>'+btn('Report a bug','alpha17.report()','tiny')+''+(M.mode==='campaign'?btn(get17(namespace17()+'-quiet7')?'Show Rookie tips':'Hide Rookie tips', "put17(namespace17()+'-quiet7',!get17(namespace17()+'-quiet7'));L.close();board()"):'')+(M?.lesson7?btn('Save lesson and leave','exit7()'):'')+(M?.ai37!=null?'<p>'+versus22()+' · AI · '+tiers37[M.ai37%5]+'<br>'+styles37[Math.floor(M.ai37/5)][1]+'</p>':'')+'<div class=row><button onclick="soundSwitch();settings8()">'+(P.sound?'Sound on':'Sound off')+'</button></div>'+mixPanel203()+'<p><label><input type=checkbox '+(P.motion13!==false?'checked':'')+' onchange="P.motion13=this.checked;save()"> Scoring effects</label></p>'+method12()+btn('Test audio','testSound12()')+' <span id=audio12>'+audioLabel()+'</span><div class=row>Arena <select onchange="P.arena=+this.value;save();board()">'+join(arenas.map((v,i)=>'<option value="'+i+'" '+(i===P.arena?'selected':'')+'>'+v+'</option>'))+'</select> Scoring <select onchange="P.speed=+this.value;save()">'+join(['Normal','Fast','Instant'].map((v,i)=>'<option value="'+i+'" '+(i===(P.speed||0)?'selected':'')+'>'+v+'</option>'))+'</select></div><p>Blue is energy. Gold shows Power. Your opponent’s choices can change it. Click a player for details. A gold ∞ gives both partners +1 Power while they share the field. Debut and Activate Power changes last this round unless marked permanent.</p><div class=row>'+btn('How to play','guide()')+btn(online22()?(room22.draft10&&room22.quick?'Leave · clock runs':'Leave & resume later'):'Clubhouse',online22()?'leave22()':'L.close();go()')+(online22()?btn('Concede','concede22()'):match?btn('Concede',"if(confirm('End this match?')){concede19()}"):'')+'</div><p>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).join(' ')+'</p>')
+ show('<small>League of GOATs · C21.5.6 · Private beta</small><h2>Match controls</h2>'+btn('Report a bug','alpha17.report()','tiny')+''+(M.mode==='campaign'?btn(get17(namespace17()+'-quiet7')?'Show Rookie tips':'Hide Rookie tips', "put17(namespace17()+'-quiet7',!get17(namespace17()+'-quiet7'));L.close();board()"):'')+(M?.lesson7?btn('Save lesson and leave','exit7()'):'')+(M?.ai37!=null?'<p>'+versus22()+' · AI · '+tiers37[M.ai37%5]+'<br>'+styles37[Math.floor(M.ai37/5)][1]+'</p>':'')+'<div class=row><button onclick="soundSwitch();settings8()">'+(P.sound?'Sound on':'Sound off')+'</button></div>'+mixPanel203()+'<p><label><input type=checkbox '+(P.motion13!==false?'checked':'')+' onchange="P.motion13=this.checked;save()"> Scoring effects</label></p>'+method12()+btn('Test audio','testSound12()')+' <span id=audio12>'+audioLabel()+'</span><div class=row>Arena <select onchange="P.arena=+this.value;save();board()">'+join(arenas.map((v,i)=>'<option value="'+i+'" '+(i===P.arena?'selected':'')+'>'+v+'</option>'))+'</select> Scoring <select onchange="P.speed=+this.value;save()">'+join(['Normal','Fast','Instant'].map((v,i)=>'<option value="'+i+'" '+(i===(P.speed||0)?'selected':'')+'>'+v+'</option>'))+'</select></div><p>Blue is energy. Gold shows Power. Your opponent’s choices can change it. Click a player for details. A gold ∞ gives both partners +1 Power while they share the field. Debut and Activate Power changes last this round unless marked permanent.</p><div class=row>'+btn('How to play','guide()')+btn(online22()?(room22.draft10&&room22.quick?'Leave · clock runs':'Leave & resume later'):'Clubhouse',online22()?'leave22()':'L.close();go()')+(online22()?btn('Concede','concede22()'):match?btn('Concede',"if(confirm('End this match?')){concede19()}"):'')+'</div><p>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).join(' ')+'</p>')
 }
 function details8(j,p){
  if(!M.s[j]?.f[p])return
@@ -7888,7 +7947,7 @@ function swap181(p){
 let startTimer22=0,reveal22=false,room22=null,task22=0,poll22=0,epoch22=0,owner22='',sending22=false,wait22=false
 const online22=()=>M?.mode==='friend'&&room22&&owner22===user17
 const rival22=()=>online22()?'Rival':'CPU'
-const versus22=()=>online22()?escapeName(room22.names[1]):M.ai37!=null?clubs37[M.ai37][0]:names11[M.opponent??0]
+const versus22=()=>M?.featured56!=null?features56[M.opponent][0]:online22()?escapeName(room22.names[1]):M.ai37!=null?clubs37[M.ai37][0]:names11[M.opponent??0]
 const active22=()=>room22&&owner22===user17
 const entry22=()=>quickHome24()+'<button class=duel22 onclick="friends22()"><span><small>Head to head</small><b>'+(match&&online22()?'Resume friend match':'Play a friend')+'</b></span><em>'+(active22()&&room22.phase!=='final'?room22.code:'Private room')+' &nbsp; ›</em></button>'
 function stop22(){clearTimeout(startTimer22);reveal22=false;clearTimeout(poll22);epoch22++}
@@ -8600,7 +8659,7 @@ const alpha17=(()=>{
  setInterval(()=>{if(!document.hidden&&view===0&&!match)refresh()},45000)
  setInterval(()=>{if(!document.hidden&&session)quiet(()=>push('session',{chapter:P.career?.chapter,played:P.career?.played||0},session))},300000)
  quiet(()=>{let slow=0;new PerformanceObserver(l=>{if(match&&!document.hidden&&l.getEntries().some(e=>e.duration>250)&&++slow>=2){issue('Slow frames');slow=0}}).observe({type:'longtask',buffered:false})})
- function report(){show('<small>Free alpha</small><h2>Reports and privacy</h2><p>Send your build, screen size category, recent game actions, and match reference to the commissioner.</p>'+['Scoring','Card interaction','Display','Connection','Rewards','Other','Account data request','Request account removal'].map((t,i)=>btn(t,'alpha17.send('+i+')')).join(' '))}
+ function report(){show('<small>Private beta</small><h2>Reports and privacy</h2><p>Send your build, screen size category, recent game actions, and match reference to the commissioner.</p>'+['Scoring','Card interaction','Display','Connection','Rewards','Other','Account data request','Request account removal'].map((t,i)=>btn(t,'alpha17.send('+i+')')).join(' '))}
  async function send(i){
  if(i===6||i===7){
  if(i===7&&!confirm('Ask the commissioner to review account removal? Nothing will be deleted automatically.'))return
@@ -9949,4 +10008,13 @@ html body :is(.card,.art51) .effectW2.f1{--tint:#ff806fba;--flash:#fff2be;--text
 .effectW2.f26{--angle:114deg;--tint:#ffae16bb;--flash:#fff6ba;--strength:.67;--texture:repeating-conic-gradient(from 12deg,#f9a30e18,#ffc74199 42deg,#fff097bd 51deg,#f9a30e18 90deg);--grain:19% 15%}
 .effectW2.f27{--tint:#ab83ff66;--texture:linear-gradient(125deg,#00ffd5,#02dfee88 24%,transparent 46%,#8528eeaa 69%,#ff67de);--strength:.62}
 @media(prefers-reduced-motion:reduce){html body :is(.card,.art51) .finish13.effectW2[class]{animation:none!important;background-position:50% 50%,0 0!important}}
+</style>
+
+<style>
+.loans56 .pick56{display:flex;align-items:center;gap:8px;width:100%;margin:8px 0;padding:10px;text-align:left}
+.pick56>span:first-child{flex:1}.pick56 small{display:block;font-size:11px;margin-top:5px;color:#edce93}
+.faces56{display:flex;position:relative}.faces56 .portrait{position:relative!important;inset:auto!important;width:clamp(28px,9vw,45px)!important;height:clamp(38px,12vw,58px)!important;border:1px solid #c39754;border-radius:5px;overflow:hidden;margin-left:-4px}
+.trio56{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:14px 0}
+.trio56 .card{width:100%;max-width:170px;pointer-events:none}
+.loans56 summary{cursor:pointer;padding:9px 0;border-bottom:1px solid #ffffff1f}.loans56 summary small{color:#edd199;float:right}.loans56 .row{flex-wrap:wrap}
 </style>
