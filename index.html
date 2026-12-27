@@ -3510,6 +3510,7 @@ function act202(q,done){
 }
 let family203=31,missing203=false
 function catalogView203(group=family203){
+ route54(catalogView203,arguments)
  family203=group
  const f=group===37||group===38?28:group
  let list=[...[27,98,150,220].flatMap(i=>[[i,28],[i,29],[i,30]]),...prints203].filter(p=>p[1]===f&&(f!==28||(group===38?p[0]>=240:p[0]<240&&archive212(p[0])===(group===37)))),g=gallery202()
@@ -3517,6 +3518,7 @@ function catalogView203(group=family203){
  let price=prices203[levels203[f]]
  let visible=list.filter(([i])=>!missing203||!g.owns(i,f))
  show('<small>Artist series &nbsp; / &nbsp; '+have+' of '+list.length+'</small><h2>'+(group===38?'Coach Archives':group===37?'Archives':skins[f])+'</h2><p>'+(price?price.toLocaleString()+' Legacy each · '+['5%','2%','0.8%','0.2%'][levels203[f]]+' per eligible five-card pack across this tier':'Only earned by completing albums')+'</p><div class=rail202>'+[31,28,37,36,38,32,29,33,34,35,30].map(j=>btn(j===38?'Coach Archives':j===37?'Archives':skins[j],'catalogView203('+j+')',j===group?'hot':'tiny')).join('')+'</div><p>'+btn(missing203?'Show all':'Show missing only','missing203=!missing203;catalogView203()','tiny')+'</p><div class=grid202>'+(visible.map(([i])=>'<div>'+tile(i,'art202('+i+','+f+',-2)','mini31',null,'',f)+'<small>'+(g.owns(i,f)?'✓ Owned':P.own.includes(i)?price?'Craft':'Reward':'Base needed')+'</small></div>').join('')||'<p>Collection complete</p>')+'</div>')
+ routeBar54()
 }
 // W2: wear stores artwork only. layers203 stores independent [mastery border,effect].
 function cosmeticSlotW2(f){return f===0||f===10||f>=28&&f<=36?0:[4,5,6,7,8,9,12,13,14,15].includes(f)?1:[1,2,3,11,16,17,18,19,20,21,22,23,24,25,26,27].includes(f)?2:-1}
@@ -3536,43 +3538,52 @@ function equipCosmeticW2(i,j,v){
  else (P.layers203??={})[i]??=[0,0],P.layers203[i][j-1]=v
  return true
 }
-function setCosmeticW2(i,j,v,k=-1){if(!equipCosmeticW2(i,j,v))return;save();go(view);art202(i,undefined,k);L.querySelectorAll('.cosmeticsW2 select')[j]?.focus()}
+function setCosmeticW2(i,j,v,k=-1){if(!equipCosmeticW2(i,j,v))return;save();refresh54();art202(i,undefined,k);L.querySelectorAll('.cosmeticsW2 select')[j]?.focus()}
 function cosmeticsMenuW2(i,k){const state=cosmeticStateW2(i)
- return '<div class="cosmeticsW2">'+['Artwork','Mastery border','Effect'].map((name,j)=>'<label>'+name+'<select aria-label="'+name+'" onchange="setCosmeticW2('+i+','+j+',+this.value,'+k+')">'+cosmeticChoicesW2(i)[j].map(v=>'<option value="'+v+'" '+(state[j]===v?'selected':'')+'>'+(v?artName21(i,v):['Standard','Default','None'][j])+'</option>').join('')+'</select></label>').join('')+'</div>'
+ return '<div class="cosmeticsW2">'+['Artwork','Mastery border','Finish'].map((name,j)=>'<label>'+name+'<select aria-label="'+name+'" onchange="setCosmeticW2('+i+','+j+',+this.value,'+k+')">'+cosmeticChoicesW2(i)[j].map(v=>'<option value="'+v+'" '+(state[j]===v?'selected':'')+'>'+(v?artName21(i,v):['Standard','Default','None'][j])+'</option>').join('')+'</select></label>').join('')+'</div>'
 }
 function trim203(i,s,b=0,e=0){
  if(!b&&!e)return ''
  return (e?'<span aria-hidden="true" class="finish13 effectW2 f'+e+'" style="--a:'+(metals13[e]||'#f8d78c')+'"></span>':'')+(b?'<span aria-hidden="true" class="trim203 borderW2 rim'+b+'" style="--rim203:'+metals13[b]+'"></span>':'')
 }
 function art202(i,f,k=-1){
+ route54(art202,arguments)
  normalizeCosmeticsW2(P)
  const g=gallery202(),owned=P.own.includes(i),state=cosmeticStateW2(i),slot=cosmeticSlotW2(f),preview=f!=null&&f!==state[slot],has=g.owns(i,f),price=g.cost(i,f)
  const source=g.sets.findIndex(a=>a[2]===i&&(a[3]??30)===f)
  const label=['Collector','Premium','Elite','Immortal'][levels203[f]]
- const back=k===-2?'← All artwork':k<0?'← Card details':'← Album'
- const backAction=k===-2?'catalogView203()':k<0?'inspect('+i+')':'set202('+k+')'
+ 
+ 
  let selected=state.slice();if(preview&&slot>=0)selected[slot]=f
- let info=preview?'<div class=previewW2><small>'+((label?label+' artwork':slot===1?'Mastery border':slot===2?'Effect':'Artwork'))+' · '+(has?'Owned':'Preview')+'</small><h3>'+artName21(i,f)+'</h3>'+(!owned?'Collect the base card first.':has?btn('Equip '+artName21(i,f),'setCosmeticW2('+i+','+slot+','+f+','+k+')','hot'):price?btn('Craft · '+price.toLocaleString()+' Legacy','print202('+i+','+f+','+k+')','hot',!economy24()||P.dust<price):source>=0?btn('View album','set202('+source+')'):'Earn this reward in play.')+btn('Back to equipped','art202('+i+',undefined,'+k+')','tiny')+'</div>':''
- show('<div class="studio202 studioW2">'+btn(back,backAction,'tiny')+'<div class=art202><div class=show>'+tile(i,'void(0)','',null,'',selected[0],selected.slice(1))+'</div><div class=cosmeticInfoW2><small>'+rare(i)+' · '+groups[D[i].k]+'</small><h2>'+escapeName(D[i].n)+'</h2>'+ (owned?cosmeticsMenuW2(i,k):'<p>Collect this base card to customize it.</p>')+info+'<p class=cosmeticNoteW2>Artwork, border, and effect are cosmetic only.</p></div></div>'+(owned?'<div class=cosmeticFootW2>'+btn(i<265?'Craft variants':'Craft cards','L.close();craft20('+(i<265?i:'')+')','hot')+btn('Browse artwork','catalogView203()','tiny')+btn('Career · '+(P.xp[i]||0)+' appearances','record32('+i+')','tiny')+'</div>':'')+'</div>')
+ let info=preview?'<div class=previewW2><small>'+((label?label+' artwork':slot===1?'Mastery border':slot===2?'Finish':'Artwork'))+' · '+(has?'Owned':'Preview')+'</small><h3>'+artName21(i,f)+'</h3>'+(!owned?'Collect the base card first.':has?btn('Equip '+artName21(i,f),'setCosmeticW2('+i+','+slot+','+f+','+k+')','hot'):price?btn('Craft · '+price.toLocaleString()+' Legacy','print202('+i+','+f+','+k+')','hot',!economy24()||P.dust<price):source>=0?btn('View album','set202('+source+')'):'Earn this reward in play.')+btn('Back to equipped','art202('+i+',undefined,'+k+')','tiny')+'</div>':''
+ show('<div class="studio202 studioW2"><h2>Card Studio</h2><div class=art202><div class=show>'+tile(i,'void(0)','',null,'',selected[0],selected.slice(1))+'</div><div class=cosmeticInfoW2><small>'+rare(i)+' · '+groups[D[i].k]+'</small><h2>'+escapeName(D[i].n)+'</h2>'+ (owned?cosmeticsMenuW2(i,k):'<p>Collect this base card to customize it.</p>')+info+'<p class=cosmeticNoteW2>Artwork, mastery border, and finish are independent.</p></div></div>'+(owned?'<div class=cosmeticFootW2>'+btn(i<265?'Craft variants':'Craft cards','craft20('+(i<265?i:'')+')','hot')+btn('Browse artwork','catalogView203()','tiny')+btn('Career · '+(P.xp[i]||0)+' appearances','record32('+i+')','tiny')+'</div>':'')+'</div>')
+ routeBar54()
 }
 let shelf203=0
 function sets202(){
  const g=gallery202(),ready=k=>g.due(k,0)||g.due(k,1)
  const shelf=g.sets.map((a,k)=>k).filter(k=>[true,ready(k),g.sets[k][2]!=null,g.count(k)>0&&g.count(k)<g.sets[k][1].length][shelf203])
- return '<div class=sets202><small>Season Zero &nbsp; / &nbsp; Artist series</small><h2>Edition albums</h2>'+btn('Browse all 530 editions','catalogView203()','hot')+'<p>Collect artwork in five-card packs or craft it with Legacy. Tap any album to preview its rewards.</p><div class=rail202>'+['All '+g.sets.length,'Ready','Exclusive art','In progress'].map((n,j)=>btn(n,'shelf203='+j+';go(7)',j===shelf203?'hot':'tiny')).join('')+'</div>'+
- (shelf.map(k=>{const [title,a,id,f=30]=g.sets[k]
+ const stats=g.sets.map(([name,a],k)=>({name,left:a.length-g.count(k),ratio:g.count(k)/a.length,claim:!!ready(k)}))
+ shelf.sort((i,j)=>{
+ const a=stats[i],b=stats[j]
+ return b.claim-a.claim||(a.claim&&b.claim&&Number(!b.left)-Number(!a.left))||[Number(!a.left)-Number(!b.left)||a.left-b.left,b.ratio-a.ratio,a.ratio-b.ratio,Number(!b.left)-Number(!a.left),a.name.localeCompare(b.name)][album54]||i-j
+ })
+ return '<div class=sets202><small>Season Zero &nbsp; / &nbsp; Artist series</small><h2>Edition albums</h2><div class=filters54>'+select54('Sort albums',['Closest to completion','Most progress','Least progress','Completed first','Name A–Z'],album54,'album54=+this.value;go(7)')+'<label><input type=checkbox '+(hide54?'checked':'')+' onchange="hide54=this.checked;go(7)"> Hide completed</label></div>'+btn('Browse all 530 editions','catalogView203()','hot')+'<p>Collect artwork in five-card packs or craft it with Legacy. Tap any album to preview its rewards.</p><div class=rail202>'+['All '+g.sets.length,'Ready','Exclusive art','In progress'].map((n,j)=>btn(n,'shelf203='+j+';go(7)',j===shelf203?'hot':'tiny')).join('')+'</div>'+
+ (shelf.filter(k=>!hide54||stats[k].left||stats[k].claim).map(k=>{const [title,a,id,f=30]=g.sets[k]
  return '<button class=set202 onclick="set202('+k+')"><span class=cover202>'+portrait(id??a[0][0],true,id!=null?f:a[0][1])+'</span><span>'+title+'<small>'+(ready(k)?'Claim reward':P.career.claims202?.includes(k*2+1)?'Complete':id!=null?skins[f]+' · '+D[id].n:'2 packs')+'</small>'+progress12(g.count(k),a.length)+'</span><b>'+g.count(k)+' / '+a.length+' ›</b></button>'}).join('')||'<p>No matching albums yet.</p>')+'</div>'
 }
 function set202(k){
+ route54(set202,arguments)
  const g=gallery202(),[name,a,id,reward=30]=g.sets[k]
  show('<small>Edition albums · '+g.count(k)+' / '+a.length+'</small><h2>'+name+'</h2><div class=grid202>'+a.map(([i,f])=>'<div>'+tile(i,'art202('+i+','+f+','+k+')','mini31',null,'',f)+'<small>'+(g.owns(i,f)?'✓ ':'')+artName21(i,f)+'</small></div>').join('')+'</div><p>Tap a card to preview or craft it. Your cards stay in your collection.</p>'+[0,1].map(f=>btn((P.career.claims202?.includes(k*2+f)?'✓ ':g.due(k,f)?'Claim · ':'')+(f?a.length:Math.ceil(a.length/2))+' cards · '+(f?id!=null?skins[reward]+' · '+D[id].n:'2 packs':'100 Legacy'),'claim202('+k+','+f+')','hot',!g.due(k,f))).join('')+(id!=null?btn('Preview reward','art202('+id+','+reward+','+k+')','tiny'):''))
+ routeBar54()
 }
 function print202(i,f,k){
  const n=gallery202().cost(i,f)
  if(!n||!confirm('Spend '+n.toLocaleString()+' Legacy on '+D[i].n+' · '+artName21(i,f)+'?'))return
- act202({type:'print',i,f},()=>{go(view);art202(i,f,k)})
+ act202({type:'print',i,f},()=>{refresh54();art202(i,f,k)})
 }
-function claim202(i,f){act202({type:'set',i,f},()=>{go(7);set202(i)})}
+function claim202(i,f){act202({type:'set',i,f},()=>{refresh54();set202(i)})}
 function pick202(play=false){
  const b=book()
  show('<small>Franchise · '+b.decks.length+' decks</small><h2>Choose a lineup</h2>'+b.decks.map((d,i)=>'<button class=set202 onclick="L.close();switchDeck('+i+','+play+')" '+(play&&d.cards.length!==18?'disabled':'')+'><span class=cover202>'+portrait(d.cards.find(i=>i<240)??-1,true,P.wear[d.cards.find(i=>i<240)]||0)+'</span><span>'+escapeName(d.name)+'<small>'+(i===b.active?'Active · ':'')+d.cards.length+'/18</small></span>›</button>').join(''))
@@ -3701,7 +3712,7 @@ function tile(i,f='',cls='',pow,extra='',s,layer){
  return '<button title="'+escapeName(x.n+' • '+x.t)+'" class="card premium13 '+cls+' k'+x.k+' finishType'+s+'" style="'+style13(x,0)+(border?';--borderW2:'+metals13[border]:'')+(s===32&&burstMap52[i]?';--ink52:#'+burstMap52[i]:'')+';--size:'+sz+'cqw" onclick="'+(f||'inspect('+i+')')+'">'+art+trim203(i,s,border,effect)+ (s===10&&dynasty13.includes(i)&&extra.slice(0,6)!=='Round '?'<span class=crest13>'+portrait(i,true,0)+'</span>':'')+'<span class=engrave13></span><span class=top><i>'+x.c+'</i><b>'+(x.k>=9?(x.k===9?'C':'P'):pow??x.p)+'</b></span>'+(partner(x)!=null&&extra.slice(0,6)!=='Round '?'<span class=chem16 title=Chemistry>∞</span>':'')+'<span class=num13>LG / '+String(i+1).padStart(3,'0')+' &nbsp;✦&nbsp; '+rare(i)+'</span><span class=name><span class=first13>'+(play?'PLAYBOOK':given||groups[x.k])+'</span><span class=last13 style="--fit52:'+Math.min(15,132/name.length)+'cqw">'+name+'</span><em>'+(s?artName21(i,s)+' · ':'')+groups[x.k]+'</em></span>'+(extra.slice(0,6)==='Round '||cls==='mini31'?'':tileRules14(x))+(extra?'<span class=flag13>'+extra+'</span>':'')+'</button>'
 }
 
-function go(n=0){alpha17.visit(n);hush28();if(n!==4)stopArena203();
+function go(n=0){if(view===7&&tab31==="Craft"&&n!==7&&origins54.length){tab31=origins54[0].tab31;modes54=origins54[0].modes54;origins54=[]}alpha17.visit(n);hush28();if(n!==4)stopArena203();
  if(view===6&&n!==6){
  search38=null;ending38=false;manual38=false;retry38=0;cancel38=false
  arenaEpoch24++;clearTimeout(queued24);clearTimeout(arenaTimer24);arenaBusy24=false
@@ -4517,17 +4528,94 @@ function home(){
 }
 function can20(){return D.filter(x=>!P.own.includes(x.i)&&eligible15(x.i)&&P.dust>=craft(x.i))}
 let artCraft204=false,query204='',afford204=false
-let focus215=null,origin215=1;function craft20(i=null){origin215=view;focus215=i;artCraft204=i!=null||P.own.length>=300;query204='';afford204=false;tabGo31('Craft')}
+const empty54=()=>({sort:0,type:0,sport:0,collection:'',flat:false,fold:[],q:'',cheap:false})
+let modes54=[empty54(),empty54()],album54=0,hide54=false,origins54=[],path54=[],restoring54=false
+function select54(label,opts,index,change){
+ return '<select aria-label="'+label+'" onchange="'+change+'">'+opts.map((n,i)=>'<option value="'+i+'" '+(i===index?'selected':'')+'>'+n+'</option>').join('')+'</select>'
+}
+function scroll54(){
+ const y=scrollY,els=[...A.querySelectorAll('[id],.rail202,.tabs31,.row,.grid,.pool9')].map(e=>[e.id,e.className,e.scrollTop,e.scrollLeft]).filter(a=>a[2]||a[3])
+ return ()=>{window.scrollTo(0,y);for(let [id,c,t,l] of els){const e=id?$(id):A.getElementsByClassName(c)[0];if(e)e.scrollTo(l,t)}}
+}
+function route54(fn,args){
+ if(restoring54)return
+ if(!L.open||!L.querySelector('[data-route54]'))path54=[]
+ let prev=path54.at(-1)
+ if(prev){prev.top=L.scrollTop;if(prev.fn===fn&&(fn===catalogView203||prev.args[0]===args[0]))path54.pop()}
+ path54.push({fn,args:[...args],top:0})
+}
+function replay54(){
+ let p=path54.at(-1)
+ if(!p){L.close();return}
+ restoring54=true
+ try{p.fn(...p.args);L.scrollTop=p.top}finally{restoring54=false}
+}
+function back54(){path54.pop();replay54()}
+function label54(){
+ const p=path54.at(-2)
+ return '← '+(p?new Map([[inspect,'Card details'],[art202,'Card Studio'],[set202,'Album'],[catalogView203,'All artwork'],[record32,'Career'],[album32,'Album']]).get(p.fn)||'Back':view===1?'Locker Room':view===7?({Craft:'Crafting',Showcase:'Display case',Albums:'Albums',Binder:'Collection'}[tab31]||'Collection'):'Back')
+}
+function routeBar54(){
+ const e=L.querySelector('.x17')
+ if(!e)return
+ if(path54.length>1){const z=L.lastElementChild?.querySelector("button");if(z){z.textContent=label54();z.onclick=back54}}
+ e.insertAdjacentHTML('afterend','<button class="tiny back54" data-route54 onclick="back54()">'+label54()+'</button>')
+}
+L.addEventListener('cancel',e=>{if(L.querySelector('[data-route54]')){e.preventDefault();back54()}})
+function refresh54(){const restore=scroll54();go(view);restore()}
+let focus215=null
+function craft20(i=null){
+ if(view===7&&tab31==='Craft'&&!L.open){if(focus215!=null)reset54();return}
+ if(L.open&&path54.length)path54.at(-1).top=L.scrollTop
+ origins54.push({view,tab31,offset31,focus215,artCraft204,modes54,path:L.open&&L.querySelector('[data-route54]')?path54:[],restore:scroll54()})
+ path54=[];focus215=i;artCraft204=i!=null||P.own.length>=300
+ if(i!=null)modes54=[empty54(),empty54()]
+ tabGo31('Craft')
+}
+function leave54(){
+ const o=origins54.pop()
+ if(!o)return tabGo31('Journey')
+ ;({tab31,offset31,focus215,artCraft204,modes54}=o)
+ path54=o.path;go(o.view);o.restore();if(path54.length)replay54()
+}
+function opts54(){return modes54[+artCraft204]}
+function reset54(){focus215=null;modes54[+artCraft204]=empty54();go(7)}
 function craftHub204(){
- return '<div class=forge204>'+(focus215==null?'':btn('← '+D[focus215].n,'go('+origin215+');art202('+focus215+')','tiny')+btn('Clear filter','focus215=null;query204=String();afford204=false;go(7)','tiny'))+'<div class=spread><h2>Craft</h2><b>'+P.dust.toLocaleString()+' Legacy</b></div><div class=row>'+['Cards','Variants'].map((t,j)=>btn(t,'focus215=null;artCraft204='+!!j+';query204=String();go(7)',artCraft204===!!j?'hot':'')).join('')+'</div><p>'+(artCraft204?'Collect the base card first. Album and season exclusives stay reward-only.':'Missing athletes, coaches, and Plays in your unlocked series.')+'</p>'+(economy24()?'':gate24())+'<div class=row><input type=search id=find204 placeholder="Search by name or edition" aria-label="Search crafting" oninput="query204=this.value;craftList204()"><label><input type=checkbox '+(afford204?'checked':'')+' onchange="afford204=this.checked;craftList204()"> Affordable only</label></div><div id=list204></div></div>'
+ const a=opts54(),series=['All collections',...new Set(issues203.map(([i,f])=>artName21(i,f)).sort())]
+ query204=a.q;afford204=a.cheap
+ return '<div class=forge204>'+btn('← Back','leave54()','tiny')+(focus215==null?'':' <b>'+escapeName(D[focus215].n)+'</b> '+btn('All variants','reset54()','tiny'))+'<div class=spread><h2>Craft</h2><b>'+P.dust.toLocaleString()+' Legacy</b></div><div class=row>'+['Cards','Variants'].map((t,j)=>btn(t,'focus215=null;artCraft204='+!!j+';go(7)',artCraft204===!!j?'hot':'')).join('')+'</div><p>'+(artCraft204?'Collect the base card first. Exclusive artwork is earned through rewards.':'Missing cards in your unlocked series.')+'</p>'+(economy24()?'':gate24())+
+ '<div class=filters54><input type=search id=find204 placeholder="Search" aria-label="Search crafting" oninput="query204=opts54().q=this.value;craftList204()">'+
+ select54('Sort',['Price ↑','Price ↓','Name A–Z','Name Z–A','Energy ↑','Power ↓','Rarity ↓'],a.sort,'opts54().sort=+this.value;craftList204()')+
+ select54('Card type',artCraft204?['All types','Athletes','Coaches']:['All types','Athletes','Coaches','Plays'],a.type,'opts54().type=+this.value;craftList204()')+
+ select54('Sport',['All sports',...groups.slice(0,9)],a.sport,'opts54().sport=+this.value;craftList204()')+
+ (artCraft204?select54('Collection',series,Math.max(0,series.indexOf(a.collection)),'opts54().collection=this.selectedIndex?this.selectedOptions[0].textContent:String();craftList204()')+'<label><input type=checkbox '+(a.flat?'checked':'')+' onchange="opts54().flat=this.checked;craftList204()"> Flat view</label>':'')+
+ '<label><input type=checkbox '+(a.cheap?'checked':'')+' onchange="afford204=opts54().cheap=this.checked;craftList204()"> Affordable only</label>'+btn('Clear filters','reset54()','tiny')+'</div><div id=list204></div></div>'
+}
+function fold54(el){
+ const a=opts54(),k=el.dataset.family
+ a.fold=a.fold.filter(x=>x!==k);if(!el.open)a.fold.push(k)
 }
 function craftList204(){
  const g=gallery202(),items=focus215!=null?[...prints203,...g.stars.flatMap(i=>[28,29,30].map(f=>[i,f]))].filter(a=>a[0]===focus215):artCraft204?issues203.filter(([i,f])=>!g.owns(i,f)):D.filter(x=>!P.own.includes(x.i)&&series15(x.i)<=stage15()&&(!rookie15()||series15(x.i)!==1)).map(x=>[x.i,0])
- const list=items.map(([i,f])=>[i,f,f?g.cost(i,f):craft(i),!f||P.own.includes(i)]).filter(([i,f,n,ok])=>(!afford204||ok&&n>0&&!g.owns(i,f)&&n<=P.dust&&economy24())&&(D[i].n+' '+artName21(i,f)+' '+groups[D[i].k]).toLowerCase().includes(query204.trim().toLowerCase())).sort((a,b)=>b[3]-a[3]||a[2]-b[2])
- $('list204').innerHTML=list.map(([i,f,n,ok])=>'<section>'+tile(i,f?'art202('+i+','+f+')':'inspect('+i+')','',null,'',f)+'<strong>'+escapeName(D[i].n)+'</strong><small>'+(f?artName21(i,f):rare(i))+' · '+(f&&g.owns(i,f)?'Owned':!n&&f?'Album exclusive':n.toLocaleString()+' Legacy')+'</small>'+(f&&(g.owns(i,f)||!n)?btn('View','art202('+i+','+f+')','tiny'):!ok?btn('View base card','inspect('+i+')','tiny'):btn(n>P.dust?'Need '+(n-P.dust).toLocaleString()+' more':'Craft',f?'print202('+i+','+f+',-1)':'make('+i+')','hot',!economy24()||n>P.dust))+'</section>').join('')||'<p>'+(query204||afford204?'No matches. Try clearing your filters.':artCraft204?'All craftable variants collected.':P.own.length>=300?'All 300 cards collected. Select Variants to craft artwork.':'No missing cards in your unlocked series.')+'</p>'
+ const cfg=opts54(),type=i=>Math.max(0,D[i].k-8),norm=v=>v.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()
+ const list=items.map(([i,f])=>[i,f,f?g.cost(i,f):craft(i),!f||P.own.includes(i)]).filter(([i,f,n,ok])=>
+ (!cfg.type||type(i)===cfg.type-1)&&(!cfg.sport||D[i].k===cfg.sport-1)&&(!cfg.collection||artName21(i,f)===cfg.collection)&&
+ (!afford204||ok&&n>0&&(!f||!g.owns(i,f))&&n<=P.dust&&economy24())&&norm(D[i].n+' '+artName21(i,f)+' '+groups[D[i].k]).includes(norm(query204.trim())))
+ list.sort(([i,f,n],[j,h,m])=>{
+ const a=D[i],b=D[j],name=a.n.localeCompare(b.n)
+ return (!artCraft204&&type(i)-type(j))||[n-m,m-n,name,-name,a.c-b.c,b.p-a.p,tier(j)-tier(i)][cfg.sort]||name
+ })
+ const render=([i,f,n,ok])=>'<section>'+tile(i,f?'art202('+i+','+f+')':'inspect('+i+')','',null,'',f)+'<strong>'+escapeName(D[i].n)+'</strong><small>'+(f?artName21(i,f):rare(i))+' · '+(f&&g.owns(i,f)?'Owned':!n&&f?'Album exclusive':n.toLocaleString()+' Legacy')+'</small>'+(f&&(g.owns(i,f)||!n)?btn('View','art202('+i+','+f+')','tiny'):!ok?btn('View base card','inspect('+i+')','tiny'):btn(n>P.dust?'Need '+(n-P.dust).toLocaleString()+' more':'Craft',f?'print202('+i+','+f+',-1)':'make('+i+')','hot',!economy24()||n>P.dust))+'</section>'
+ const families=new Map()
+ if(artCraft204&&!cfg.flat)for(let item of list){
+  const name=artName21(item[0],item[1])
+  if(!families.has(name))families.set(name,[])
+  families.get(name).push(item)
+ }
+ $('list204').innerHTML=(families.size?[...families].map(([name,rows])=>'<details class=family54 data-family="'+name+'" ontoggle="if(this.isConnected)fold54(this)" '+(cfg.fold.includes(name)?'':'open')+'><summary>'+name+' · '+rows.length+'</summary><div>'+rows.map(render).join('')+'</div></details>').join(''):list.map(render).join(''))||'<p>No matching cards. Try clearing your filters or switching tabs.</p>' 
 }
 function favorite20(i){
- let a=stars20();P.stars20=a.includes(i)?a.filter(k=>k!==i):a.concat(i);go(view);inspect(i)
+ let a=stars20();P.stars20=a.includes(i)?a.filter(k=>k!==i):a.concat(i);refresh54();inspect(i)
 }
 function stars20(){return Array.isArray(P.stars20)?P.stars20.filter(i=>P.own.includes(i)):[]}
 function recent20(){return P.own.filter(i=>!first18.includes(i)).slice(-10).reverse()}
@@ -5154,16 +5242,18 @@ function trade24(i,j){
 }
 function edit(i){if(match||!D[i]||(!dev&&!P.own.includes(i)))return;let a=draft().cards;if(a.includes(i))a.splice(a.indexOf(i),1);else if(a.length<18)a.push(i);L.close();go(1)}
 function inspect(i,notice=''){
- let back32=L.open?L.querySelector('[data-volume]')?.dataset.volume:null
+ route54(inspect,arguments)
+ let back32=L.open&&!L.querySelector('[data-route54]')?L.querySelector('[data-volume]')?.dataset.volume:null
  let scout33=L.open&&L.querySelector('.scout33')
  let link32=scout33?'<div class=scout33>'+btn('← Scouting report','strategy33()','tiny')+'</div>':back32!=null&&albums32[+back32]?'<div data-volume="'+Number(back32)+'">'+btn('← '+albums32[+back32][0],'album32('+Number(back32)+')','tiny')+'</div>':''
  let x=D[i],j=partner(x),owned=P.own.includes(i),xp=P.xp[i]||0,s=match?matchArt52(i):P.wear[i]||0,av=editions(i)
- show((notice?'<div class=notice20 role=status>'+notice+'</div>':'')+link32+'<div class=actions32>'+btn('Artwork & mastery','art202('+i+')','hot')+(owned?btn('Career · '+xp+' games','record32('+i+')','tiny')+(P.fav.indexOf(i)>0?btn('Set centerpiece','move32('+P.fav.indexOf(i)+',0)','tiny'):''):'')+'</div><div class=inspect13><div class=show>'+tile(i,'void(0)')+'</div><div><small>'+groups[x.k]+' · '+rare(i)+' · '+paths15[series15(i)]+'</small><h2>'+x.n+'</h2><b class=editionTitle13>'+artName21(i,s)+' edition</b><p>'+rulesText(x)+'</p>'+trophyPath201(i)+tip20(x)+chemistry16(i)+(!owned?btn(wish31().includes(i)?'★ Remove from wishlist':'☆ Add to wishlist','toggle31('+i+')'):'')+(owned||dev?'<div class=row>'+(draft().cards.length===18&&!draft().cards.includes(i)?btn('Swap into deck','trade24('+i+')','hot',match):btn(draft().cards.includes(i)?'Remove':'Add to deck','edit('+i+')','hot',match))+(owned?btn(stars20().includes(i)?'★ Favorited':'☆ Favorite','favorite20('+i+')')+btn(P.fav.includes(i)?'Unpin':'Showcase','pin('+i+')','',!P.fav.includes(i)&&P.fav.length>=5):'')+'</div>'+path19(i)+'<small>Owned appearances · '+av.length+'</small>'+btn('Open artwork studio','art202('+i+','+s+')','tiny'):!eligible15(i)?'<p>'+(i===115?'Win Bronx October':rewards15.includes(i)?'Win Rookie game '+(rewards15.indexOf(i)+1):!economy24()?'Finish three matches to unlock crafting.':'Complete '+paths15[series15(i)-1]+' to unlock this card.')+'</p>':'<p>Balance · '+P.dust.toLocaleString()+' Legacy · '+(P.dust<craft(i)?(craft(i)-P.dust)+' more needed':(P.dust-craft(i))+' after crafting')+'</p>'+btn('Craft · '+craft(i)+' Legacy','make('+i+')','hot',P.dust<craft(i)))+'</div></div>')
+ show((notice?'<div class=notice20 role=status>'+notice+'</div>':'')+link32+'<div class=actions32>'+btn('Customize Card','art202('+i+')','hot')+(owned?btn('Career · '+xp+' games','record32('+i+')','tiny')+(P.fav.indexOf(i)>0?btn('Set centerpiece','move32('+P.fav.indexOf(i)+',0)','tiny'):''):'')+'</div><div class=inspect13><div class=show>'+tile(i,'void(0)')+'</div><div><small>'+groups[x.k]+' · '+rare(i)+' · '+paths15[series15(i)]+'</small><h2>'+x.n+'</h2><b class=editionTitle13>'+artName21(i,s)+' edition</b><p>'+rulesText(x)+'</p>'+trophyPath201(i)+tip20(x)+chemistry16(i)+(!owned?btn(wish31().includes(i)?'★ Remove from wishlist':'☆ Add to wishlist','toggle31('+i+')'):'')+(owned||dev?'<div class=row>'+(draft().cards.length===18&&!draft().cards.includes(i)?btn('Swap into deck','trade24('+i+')','hot',match):btn(draft().cards.includes(i)?'Remove':'Add to deck','edit('+i+')','hot',match))+(owned?btn(stars20().includes(i)?'★ Favorited':'☆ Favorite','favorite20('+i+')')+btn(P.fav.includes(i)?'Unpin':'Showcase','pin('+i+')','',!P.fav.includes(i)&&P.fav.length>=5):'')+'</div>'+path19(i)+'<small>Owned appearances · '+av.length+'</small>':!eligible15(i)?'<p>'+(i===115?'Win Bronx October':rewards15.includes(i)?'Win Rookie game '+(rewards15.indexOf(i)+1):!economy24()?'Finish three matches to unlock crafting.':'Complete '+paths15[series15(i)-1]+' to unlock this card.')+'</p>':'<p>Balance · '+P.dust.toLocaleString()+' Legacy · '+(P.dust<craft(i)?(craft(i)-P.dust)+' more needed':(P.dust-craft(i))+' after crafting')+'</p>'+btn('Craft · '+craft(i)+' Legacy','make('+i+')','hot',P.dust<craft(i)))+'</div></div>')
+ routeBar54()
 }
 
-function pin(i){P.fav=P.fav.includes(i)?P.fav.filter(j=>j!==i):[...P.fav,i];go(view);inspect(i)}
+function pin(i){P.fav=P.fav.includes(i)?P.fav.filter(j=>j!==i):[...P.fav,i];refresh54();inspect(i)}
 function wear(i,k){if(!equipCosmeticW2(i,cosmeticSlotW2(k),k))return;let studio=!!L.querySelector(".studio202");go(view);if(studio)art202(i);else inspect(i)}
-function make(i){if(!D[i]||!eligible15(i)||P.own.includes(i)||P.dust<craft(i))return;if(!confirm('Craft '+D[i].n+' for '+craft(i)+' Legacy?'))return;if(user17)return command12('craft',i,()=>{go(view);inspect(i,'✓ Crafted '+D[i].n+' · '+P.dust.toLocaleString()+' Legacy left')});let before=crests20(),stage=stage15();P.own.push(i);P.dust-=craft(i);let note=[collect12(),stage15()>stage?paths15[stage15()]+' unlocked':'',...crests20().filter(g=>!before.includes(g)).map(g=>'♛ '+g+' complete')].filter(Boolean).join(' · ');go(view);inspect(i,'✓ Crafted '+D[i].n+' · '+P.dust.toLocaleString()+' Legacy left'+(note?'<br>'+note:''))}
+function make(i){if(!D[i]||!eligible15(i)||P.own.includes(i)||P.dust<craft(i))return;if(!confirm('Craft '+D[i].n+' for '+craft(i)+' Legacy?'))return;if(user17)return command12('craft',i,()=>{refresh54();inspect(i,'✓ Crafted '+D[i].n+' · '+P.dust.toLocaleString()+' Legacy left')});let before=crests20(),stage=stage15();P.own.push(i);P.dust-=craft(i);let note=[collect12(),stage15()>stage?paths15[stage15()]+' unlocked':'',...crests20().filter(g=>!before.includes(g)).map(g=>'♛ '+g+' complete')].filter(Boolean).join(' · ');refresh54();inspect(i,'✓ Crafted '+D[i].n+' · '+P.dust.toLocaleString()+' Legacy left'+(note?'<br>'+note:''))}
 function squad34(ids,swap=null){
  let a=sortedDeck(ids)
  let links=a.filter(i=>ids.includes(partner(D[i]))).length/2
@@ -5780,7 +5870,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopArena20
 function soundPanel12(){return '<div class="row sound12">'+method12()+btn('Test stadium audio','testSound12()','tiny')+'<button class=tiny id=toggle12 onclick="soundSwitch()">'+(P.sound?'Sound on':'Sound off')+'</button><b id=audio12>'+audioLabel()+'</b></div>'+mixPanel203()}
 function tap12(i){if(D[i].k>=9||selected===i||window.matchMedia('(max-width: 900px), (pointer:coarse)').matches)enlarge12(i);else choose(i)}
 function settings8(){
- show('<small>League of GOATs · C21.5.3 · Private beta candidate</small><h2>Match controls</h2>'+btn('Report a bug','alpha17.report()','tiny')+''+(M.mode==='campaign'?btn(get17(namespace17()+'-quiet7')?'Show Rookie tips':'Hide Rookie tips', "put17(namespace17()+'-quiet7',!get17(namespace17()+'-quiet7'));L.close();board()"):'')+(M?.lesson7?btn('Save lesson and leave','exit7()'):'')+(M?.ai37!=null?'<p>'+versus22()+' · AI · '+tiers37[M.ai37%5]+'<br>'+styles37[Math.floor(M.ai37/5)][1]+'</p>':'')+'<div class=row><button onclick="soundSwitch();settings8()">'+(P.sound?'Sound on':'Sound off')+'</button></div>'+mixPanel203()+'<p><label><input type=checkbox '+(P.motion13!==false?'checked':'')+' onchange="P.motion13=this.checked;save()"> Scoring effects</label></p>'+method12()+btn('Test audio','testSound12()')+' <span id=audio12>'+audioLabel()+'</span><div class=row>Arena <select onchange="P.arena=+this.value;save();board()">'+join(arenas.map((v,i)=>'<option value="'+i+'" '+(i===P.arena?'selected':'')+'>'+v+'</option>'))+'</select> Scoring <select onchange="P.speed=+this.value;save()">'+join(['Normal','Fast','Instant'].map((v,i)=>'<option value="'+i+'" '+(i===(P.speed||0)?'selected':'')+'>'+v+'</option>'))+'</select></div><p>Blue is energy. Gold shows Power. Your opponent’s choices can change it. Click a player for details. A gold ∞ gives both partners +1 Power while they share the field. Debut and Activate Power changes last this round unless marked permanent.</p><div class=row>'+btn('How to play','guide()')+btn(online22()?(room22.draft10&&room22.quick?'Leave · clock runs':'Leave & resume later'):'Clubhouse',online22()?'leave22()':'L.close();go()')+(online22()?btn('Concede','concede22()'):match?btn('Concede',"if(confirm('End this match?')){concede19()}"):'')+'</div><p>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).join(' ')+'</p>')
+ show('<small>League of GOATs · C21.5.4 · Private beta candidate</small><h2>Match controls</h2>'+btn('Report a bug','alpha17.report()','tiny')+''+(M.mode==='campaign'?btn(get17(namespace17()+'-quiet7')?'Show Rookie tips':'Hide Rookie tips', "put17(namespace17()+'-quiet7',!get17(namespace17()+'-quiet7'));L.close();board()"):'')+(M?.lesson7?btn('Save lesson and leave','exit7()'):'')+(M?.ai37!=null?'<p>'+versus22()+' · AI · '+tiers37[M.ai37%5]+'<br>'+styles37[Math.floor(M.ai37/5)][1]+'</p>':'')+'<div class=row><button onclick="soundSwitch();settings8()">'+(P.sound?'Sound on':'Sound off')+'</button></div>'+mixPanel203()+'<p><label><input type=checkbox '+(P.motion13!==false?'checked':'')+' onchange="P.motion13=this.checked;save()"> Scoring effects</label></p>'+method12()+btn('Test audio','testSound12()')+' <span id=audio12>'+audioLabel()+'</span><div class=row>Arena <select onchange="P.arena=+this.value;save();board()">'+join(arenas.map((v,i)=>'<option value="'+i+'" '+(i===P.arena?'selected':'')+'>'+v+'</option>'))+'</select> Scoring <select onchange="P.speed=+this.value;save()">'+join(['Normal','Fast','Instant'].map((v,i)=>'<option value="'+i+'" '+(i===(P.speed||0)?'selected':'')+'>'+v+'</option>'))+'</select></div><p>Blue is energy. Gold shows Power. Your opponent’s choices can change it. Click a player for details. A gold ∞ gives both partners +1 Power while they share the field. Debut and Activate Power changes last this round unless marked permanent.</p><div class=row>'+btn('How to play','guide()')+btn(online22()?(room22.draft10&&room22.quick?'Leave · clock runs':'Leave & resume later'):'Clubhouse',online22()?'leave22()':'L.close();go()')+(online22()?btn('Concede','concede22()'):match?btn('Concede',"if(confirm('End this match?')){concede19()}"):'')+'</div><p>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).join(' ')+'</p>')
 }
 function details8(j,p){
  if(!M.s[j]?.f[p])return
@@ -7501,6 +7591,7 @@ function post32(){
 }
 function metric32(v,t){return '<div><b>'+v+'</b>'+t+'</div>'}
 function record32(i){
+ route54(record32,arguments)
  const x=D[i],z=P.career.collection32?.records[i],n=P.xp[i]||0,k=steps12.findIndex(v=>v>n),j=partner(x)
  let face=k<0?9:foils12[k]
  show('<section class=record32><div class=banner32>'+tile(i,'inspect('+i+')','mini31')+'<div><small>Career file / '+String(i+1).padStart(3,'0')+'</small><h2>'+x.n+'</h2><b>'+n+' appearances</b><p>'+groups[x.k]+'</p></div></div>'+
@@ -7509,6 +7600,7 @@ function record32(i){
  (z.m?'<h3>Recent MVPs</h3>'+z.h.map(([d,p,a,b,w])=>'<div class=line31><span>'+escapeName(d)+'</span><b>'+(w?'W':'L')+' · '+Number(a)+'–'+Number(b)+'</b>'+Number(p)+' pts</div>').join(''):''):'<p>Play this card in a full career or online match to start its record.</p>')+
  '<p class=pill31>Detailed stats start in .32. Earlier appearances still count toward mastery. Practice and unfinished games are excluded.</p>'+
  '<div class=line31><h3>Mastery</h3>'+btn(k<0?'Immortal earned':'Preview '+skins[face],'preview32('+i+','+face+')','tiny')+'</div>'+(k<0?'':progress12(n,steps12[k]))+path19(i)+'</section>')
+ routeBar54()
 }
 function preview32(i,f){
  show('<div class=reward32><small>Mastery preview</small><h2>'+skins[f]+'</h2>'+tile(i,'void(0)','',null,'',f)+'<p>'+steps12[foils12.indexOf(f)]+' appearances · Cosmetic only</p>'+btn('Back to career','record32('+i+')','hot')+'</div>')
@@ -7524,10 +7616,12 @@ function albumsView32(){
  }).join('')+'</div>'
 }
 function album32(k){
+ route54(album32,arguments)
  const [title,finish,ids,color]=albums32[k],n=count32(albums32[k])
  show('<section class=albumDetail32 data-volume='+k+' style="--tone:'+color+'"><div class=banner32>'+tile(ids[0],'inspect('+ids[0]+')','mini31',null,'',16+k)+'<div><small>Vol. '+(k+1)+' · '+n+' / '+ids.length+'</small><h2>'+title+'</h2><b>'+finish+' · '+D[ids[0]].n+'</b>'+progress12(n,ids.length)+'</div></div>'+
  (completed32(k)?'<p>✓ Finish collected</p>'+btn('View cover card','inspect('+ids[0]+')','tiny'):due32(k)?btn('Claim '+finish+' finish','claimAlbum32('+k+')','hot wide31'):'<p>Tap a missing card to see how to get it or add it to your wishlist.</p>')+
  '<div class=pages31>'+ids.map(i=>'<div class="pocket31 '+(P.own.includes(i)?'':'missing31')+'">'+tile(i)+'<span>'+(P.own.includes(i)?'Owned':wish31().includes(i)?'★ Wishlist':'Missing')+'</span></div>').join('')+'</div>'+extended39(k)+'</section>')
+ routeBar54()
 }
 function claimAlbum32(k){
  if(loading17||paused17||conflict17)return show('<h2>Resume save sync before claiming.</h2>')
@@ -7631,7 +7725,7 @@ function art31(k){
  let sym={coin:'G',legacy:'✦',pack:'LG',card:'?',foil:'✧',choice:'III',legend:'♛'}[k]
  return '<span aria-hidden=true class="art31 '+k+'31"><i>'+sym+'</i></span>'
 }
-function tabGo31(t){if(t==='Duos'){t='Albums';album7=1}tab31=t;offset31=0;L.close();go(7);window.scrollTo(0,0)}
+function tabGo31(t){if(t!=="Craft"&&origins54.length){modes54=origins54[0].modes54;origins54=[];focus215=null}if(t==='Duos'){t='Albums';album7=1}tab31=t;offset31=0;L.close();go(7);window.scrollTo(0,0)}
 function milestones181(){tabGo31('Journey')}
 function road181(post=false){
  const v=roadValue19(),l=level31(),n=ready31(),xp=post&&M?.earned31
@@ -9720,22 +9814,22 @@ html body .effectW2::before,html body .effectW2::after{display:none!important}
 @keyframes shine215{from{background-position:0% 15%}to{background-position:100% 85%}}
 @media(prefers-reduced-motion:reduce){html body .finish13.effectW2[class]{animation:none!important}}
 
-.effectW2.f1{--film:linear-gradient(116deg,transparent 35%,#ff94ba 44%,white 47%,transparent 54%)}
-.effectW2.f2{--film:repeating-linear-gradient(18deg,#22ffac99 0 1px,transparent 1px 9px)}
-.effectW2.f3{--film:conic-gradient(from 155deg at 43% 0%,transparent,white 15deg,#ffda81 30deg,transparent 48deg)}
-.effectW2.f11{--film:linear-gradient(122deg,transparent 20%,cyan,magenta,gold,transparent 78%)}
-.effectW2.f16{--film:linear-gradient(115deg,transparent 34%,#83acff 47%,white 49%,transparent 54%)}
-.effectW2.f17{--film:radial-gradient(ellipse at 42% 22%,#ff2838,transparent 34%)}
-.effectW2.f18{--film:repeating-linear-gradient(162deg,#42bfff99 0 1px,transparent 1px 9px)}
-.effectW2.f19{--film:repeating-conic-gradient(from 27deg at 50% 85%,#ff7ddd88,transparent 6deg 17deg)}
-.effectW2.f20{--film:linear-gradient(115deg,transparent 34%,#86fa69 47%,white 49%,transparent 54%)}
-.effectW2.f21{--film:radial-gradient(ellipse at 42% 22%,#a7edff,transparent 34%)}
-.effectW2.f22{--film:repeating-linear-gradient(198deg,#ff725499 0 1px,transparent 1px 9px)}
-.effectW2.f23{--film:repeating-conic-gradient(from 27deg at 50% 85%,#cb77ff88,transparent 6deg 17deg)}
-.effectW2.f24{--film:linear-gradient(115deg,transparent 34%,#ffe883 47%,white 49%,transparent 54%)}
-.effectW2.f25{--film:radial-gradient(ellipse at 42% 22%,#d3ffff,transparent 34%)}
-.effectW2.f26{--film:repeating-linear-gradient(234deg,#ffcb4899 0 1px,transparent 1px 9px)}
-.effectW2.f27{--film:linear-gradient(140deg,#00efff,transparent 45%,#ff63cb)}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 html body .scene21>span[style*="editions/p"]{top:0;transform:translateX(-50%);width:max(100cqw,113cqh)}
 html body .scene21>span[style*="212cqw"]{top:0;transform:translateX(-50%)}
 .rim4{--metal:repeating-linear-gradient(135deg,#12141a 0 8px,#b58b37 8px 10px,#ffe9a2 10px 11px,#131721 11px 17px)}
@@ -9744,14 +9838,14 @@ html body .scene21>span[style*="212cqw"]{top:0;transform:translateX(-50%)}
 .rim9{--metal:conic-gradient(#fff2a7,#795027,#fff9be,#a77539,#523680,#fff0ac,#976531,#fff2a7)}
 .rim14{--metal:repeating-conic-gradient(#cbfaff 0deg,#66c4ed 5deg,#ffffff 6deg,#dfbaff 11deg)}
 .rim15{--metal:conic-gradient(#191331,#8f44fa,#ff9532,#ffe798,#231447,#131027,#512ca4,#191331)}
-.effectW2.f16{--film:repeating-linear-gradient(90deg,transparent 0 8px,#bccfff 8px 9px)}
-.effectW2.f17{--film:linear-gradient(155deg,transparent 35%,#ff2c32 36% 37%,transparent 38% 42%,#fd5357 43%,transparent 54%)}
-.effectW2.f19{--film:repeating-conic-gradient(from 24deg at 50% 80%,#ec4089aa,transparent 9deg,#ffd54f88 12deg,transparent 20deg)}
-.effectW2.f20{--film:repeating-linear-gradient(90deg,#bbffca88 0 2px,transparent 2px 28px),repeating-linear-gradient(0deg,#ddffee77 0 1px,transparent 1px 14px)}
-.effectW2.f21{--film:radial-gradient(ellipse,transparent 32%,#96e3fe88 55%,white),repeating-conic-gradient(#d6f9ff55,transparent 2deg 9deg)}
-.effectW2.f22{--film:repeating-linear-gradient(174deg,transparent 0 24px,#ff5135 25px,#fff 26px,transparent 27px 55px)}
-.effectW2.f24{--film:repeating-radial-gradient(circle at 50% 100%,#ffe08d 0 1px,transparent 2px 14px)}
-.effectW2.f26{--film:repeating-linear-gradient(45deg,#ffd78088 0 1px,transparent 1px 11px),repeating-linear-gradient(-45deg,#ffedaf 0 1px,transparent 1px 11px)}
+
+
+
+
+
+
+
+
 </style><style>html body #app .studio8 .field.pitch8:has(.mid42) .lane8>.coach.rail51{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:7px!important;width:97%!important;max-width:590px!important;padding:0 6px!important;height:32px!important;max-height:none!important;white-space:normal!important;overflow:visible!important;border:1px solid #947955!important;border-radius:7px!important;background:linear-gradient(100deg,#242a32,#0a1422 55%,#111d29)!important;box-shadow:0 3px 7px #0007!important;opacity:1!important;z-index:3}
 html body #app .studio8 .field.pitch8:has(.mid42) .lane8>.coach.rail51 .art51{position:relative;flex:none;width:37px;height:42px;overflow:hidden;border-radius:5px;background:#142030;box-shadow:0 2px 4px black,0 0 0 1px #e3c28a;transform:rotate(-3deg);isolation:isolate}
 html body #app .studio8 .field.pitch8:has(.mid42) .lane8>.coach.rail51 .art51>.portrait{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;transform:none!important;opacity:1!important;mask:none!important}
@@ -9786,12 +9880,12 @@ html body #app .studio8 .pitch8 .mid42 .scorestrip .club.team0{padding-left:clam
 html body #app .studio8 .pitch8 .mid42 .scorestrip .club .cue52{position:absolute!important;display:grid!important;place-content:center;pointer-events:auto!important;right:1px;top:55%;z-index:8;color:#191722;background:#f8e3b5;border-radius:8px 8px 8px 1px;border:1px solid #25192f;box-shadow:0 1px 3px #000;width:18px;height:14px;padding:0;min-width:0;min-height:0;font:900 9px/1 system-ui;letter-spacing:-1px}
 .cue52:before{content:"";position:absolute;inset:-6px}
 html body :is(.card,.art51) .finish13.effectW2[class]{display:block!important;opacity:.39!important;pointer-events:none}
-html body :is(.card,.art51) .finish13.effectW2.f1{--film:linear-gradient(118deg,#f59a8970 3%,transparent 19%,#f7979550 30%,#ff978b 42%,#fff2d8 46%,#f5a5ae 49%,transparent 59%,#fa8f8466 72%,#ffb7ac 88%,transparent);opacity:.63!important;box-shadow:inset 0 0 7px #ff9789!important;background-size:158% 128%!important}
-html body .art51 .finish13.effectW2.f1{opacity:.74!important}
+
+
 .forge204>.spread>b,#wallet button{white-space:nowrap!important;font-variant-numeric:tabular-nums}
 html body .scene21>span[style*="--burst52"]:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 41%,transparent 33%,var(--burst52) 78%),repeating-conic-gradient(from 45deg,#10133166 0deg,transparent 1deg 11deg);mask-image:radial-gradient(ellipse at 50% 45%,transparent 30%,black 69%);mix-blend-mode:multiply;opacity:.94}
 </style><style>#draft10 .loan52{color:#ffd697;letter-spacing:.04em;font-weight:800}</style><style>
-html body :is(.card,.art51) .finish13.effectW2.f1{--film:linear-gradient(118deg,#fcab8b99,transparent 20%,#fc899452 33%,#ff928c 42%,#ffe4b9 45%,#fd8498 48%,transparent 55%,#f79ba86b 72%,#ffb7ac 88%,transparent);mask-image:radial-gradient(ellipse at 50% 23%,#0006,black 39%,black 55%,transparent 78%)!important}
+
 html body .card.finishType32[style*="--ink52"]>.scene21:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 40%,transparent 25%,var(--ink52) 74%);mix-blend-mode:multiply}
 </style></html>
 <style>
@@ -9806,4 +9900,53 @@ html body .borderW2[class*=rim]{filter:saturate(1.12) contrast(1.08)}
 #app .studio8 .pitch8 .info8:has(.count53){min-width:0!important;width:100%!important;box-sizing:border-box}
 #app .studio8 .pitch8 .info8:has(.count53) #hint8{flex:1 1 0%!important;width:0!important;text-align:center}
 #app .studio8 .pitch8 .info8.status23:has(.count53) b{font-size:11px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+</style>
+
+<style>
+.filters54,.family54>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(145px,100%),1fr));gap:9px;align-items:center;margin:12px 0}
+.filters54>*{min-width:0;width:100%;font-size:14px}.filters54 label{display:flex;align-items:center;gap:5px}.filters54 input[type=checkbox]{width:18px!important;height:18px;flex:none;accent-color:#f5cb78}
+#list204 .family54{grid-column:1/-1;min-width:0;padding:0;border:0;background:transparent}
+.family54 summary{cursor:pointer;padding:12px 8px;color:#ffdb94;font-weight:800;border-block:1px solid #e4c58340;background:#121d2a}
+.family54>div{grid-template-columns:repeat(auto-fill,minmax(min(142px,45%),1fr));align-items:stretch;gap:18px 10px}
+#modal .back54{margin:0 32px 8px 0}.forge204 .spread b{white-space:nowrap}
+@media(max-width:650px){
+html body #app .studio8 .pitch8 .mid42 .scorestrip .club .head191{width:clamp(34px,9.4vw,53px);max-width:44%}
+html body #app .studio8 .pitch8 .mid42 .scorestrip .club.team1{padding-right:clamp(37px,10vw,56px)!important}
+html body #app .studio8 .pitch8 .mid42 .scorestrip .club.team0{padding-left:clamp(37px,10vw,56px)!important}
+html body #app .studio8 .pitch8 .mid42 .scorestrip .club .cue52:before{inset:-10px}
+}
+</style>
+
+<style>
+.forge204 .filters54 input[type=search]{min-width:0}
+.sets202 .filters54{display:flex;flex-wrap:wrap}.sets202 .filters54>*{width:auto;max-width:100%}
+@media(max-width:450px){.filters54{grid-template-columns:repeat(2,minmax(0,1fr))}.filters54 select{padding-inline:5px;font-size:13px}}
+</style>
+<style>
+/* C21.5.4 – surface only. First layer travels, second stays registered to the card. */
+html body :is(.card,.art51) .finish13.effectW2[class]{
+ --film:linear-gradient(var(--angle,122deg),transparent 12%,var(--tint) 25%,transparent 34%,transparent 41%,var(--tint) 46%,var(--flash,#fff) 48%,var(--tint) 50%,transparent 59%,var(--tint) 79%,transparent 90%),var(--texture);
+ background:var(--film)!important;background-size:166% 130%,var(--grain,100% 100%)!important;
+ opacity:var(--strength,.53)!important;mix-blend-mode:screen!important;
+ mask-image:radial-gradient(ellipse 54% 45% at 50% 30%,#0004,black 90%),linear-gradient(black 0 45%,#0007 63%,transparent 80%)!important;mask-composite:intersect!important;
+ animation:glint54 8s ease-in-out infinite alternate!important;pointer-events:none!important
+}
+@keyframes glint54{from{background-position:0% 18%,0 0}to{background-position:100% 82%,0 0}}
+html body :is(.card,.art51) .effectW2.f1{--tint:#ff806fba;--flash:#fff2be;--texture:linear-gradient(45deg,#dc5733,transparent 44%,#fb6d9870 74%,#ffa474);--strength:.69}
+.effectW2.f2{--tint:#00ce8299;--angle:51deg;--texture:conic-gradient(from 12deg at 85% 27%,#00ffb3,transparent 14%,#13836955 56%,#66ff9099 68%,transparent 71%,#00ffb3)}
+.effectW2.f3{--angle:162deg;--tint:#ffe6a068;--texture:conic-gradient(from 140deg at 13% 0%,transparent,#ffedb7 8%,transparent 16% 89%,#fff7dd99 96%,transparent)}
+.effectW2.f11{--tint:#86fcff77;--texture:linear-gradient(128deg,#ffb650,#ff78bd 13%,#8853f4 21%,#50dfea 30%,transparent 44% 56%,#6af192 65%,#fff15d 75%,#fa6682 85%,#6994ff)}
+.effectW2.f16{--tint:#aacaff98;--angle:101deg;--texture:repeating-linear-gradient(173deg,#bddbff55,transparent 1px,#fff2 2px,transparent 4px);--flash:#ebfaff}
+.effectW2.f17{--tint:#ff263caa;--angle:149deg;--texture:linear-gradient(24deg,#ff173a,transparent 48% 74%,#ff334ba8 80%,#ffb288 81%,transparent 85%)}
+.effectW2.f18{--angle:65deg;--tint:#159cf8aa;--texture:conic-gradient(at 110% 60%,transparent 55%,#208eff 66%,transparent 67%,#54fdee 70%,transparent 74%,#558bff99 82%,transparent 86%)}
+.effectW2.f19{--angle:33deg;--tint:#ffb32f99;--texture:conic-gradient(from 45deg at 45% 35%,#fa4987,transparent,#09deb2,transparent,#f6cc49,#fa4987)}
+.effectW2.f20{--angle:76deg;--tint:#bde98199;--texture:linear-gradient(47deg,#0cae52,transparent 40%,#7dc53577 77%,#f0dd48)}
+.effectW2.f21{--tint:#9bdeff99;--texture:conic-gradient(from 75deg at 17% 43%,#a8eaff55,transparent 19%,#c3e5ff 20%,#64dbff88 35%,transparent 36% 51%,#acbaffaa 52%,#fff 59%,transparent 60% 73%,#77aaff88 74%,#a8eaff55);--grain:36% 29%}
+.effectW2.f22{--tint:#ff602699;--angle:23deg;--texture:radial-gradient(ellipse at 87% 55%,#ff981f,transparent 31%,#ef243788 62%,transparent 80%)}
+.effectW2.f23{--tint:#b967fb99;--angle:134deg;--texture:conic-gradient(from 34deg at 24% 17%,#ffb4fa,transparent 21%,#6519be 35%,transparent 42% 67%,#9878ff 89%,#ffb4fa)}
+.effectW2.f24{--tint:#ffd65999;--texture:radial-gradient(ellipse at 50% 77%,transparent 39%,#ffb929 55%,transparent 60%,#ffef96aa 70%,transparent 79%)}
+.effectW2.f25{--angle:42deg;--tint:#e7faff88;--texture:linear-gradient(65deg,#c7f5ff,transparent 36%,#5395d566 59%,#fff 93%)}
+.effectW2.f26{--angle:114deg;--tint:#ffae16bb;--flash:#fff6ba;--strength:.67;--texture:repeating-conic-gradient(from 12deg,#f9a30e18,#ffc74199 42deg,#fff097bd 51deg,#f9a30e18 90deg);--grain:19% 15%}
+.effectW2.f27{--tint:#ab83ff66;--texture:linear-gradient(125deg,#00ffd5,#02dfee88 24%,transparent 46%,#8528eeaa 69%,#ff67de);--strength:.62}
+@media(prefers-reduced-motion:reduce){html body :is(.card,.art51) .finish13.effectW2[class]{animation:none!important;background-position:50% 50%,0 0!important}}
 </style>
