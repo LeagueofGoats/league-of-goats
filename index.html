@@ -2661,7 +2661,7 @@ function raw5(game=M){
 function start(a,b){M=hydrate5(R5.fresh([a,b],crypto.getRandomValues(new Uint32Array(1))[0]))}
 function turn(a,b){let learn=M.lesson7,half=M.half;M=hydrate5(R5.report(raw5(),[a,b]));if(learn){if(half)M.s.forEach((s,j)=>{let order=j?[24,96,8]:[28,27];s.deck.sort((a,b)=>(order.indexOf(a.i)+4)%4-(order.indexOf(b.i)+4)%4)});M.lesson7=learn;learn.moves.push(a.slice());store7(M.done?{skip:true}:learn)}}
 function resume(ids){turn(ids,think12())}
-function think12(){if(M.lesson7)return opponent7()
+function think12(){if(M.puzzle57!=null)return cpu57(M);if(M.lesson7)return opponent7()
  if(M.mode==='campaign'&&M.chapter<2)return R5.opening14(raw5(),1,2,32)
  const level=M.ai37!=null?M.ai37%5:Math.min(4,Math.floor((M.skill||0)/2)+1)
  return R5.decide(raw5(),1,[1,2,3,4,6][level],[16,32,62,92,140][level])
@@ -4036,10 +4036,53 @@ function play56(k,r){
  alpha17.begin(decks);cues('ready');go(4)
 }
 
+const scenarios57=[
+ ['The Last Dance',8,107,121,[65,120,null,125,186,18],[27,29,177,24,26],[127,103,125,213,18,null],[[24,5]],'Win from 14 down. Your rival adds Durant to the far right.','Gretzky needs two neighbors. A Power bonus is worth twice as much to Jordan this round.'],
+ ['Defensive Stand',8,114,111,[112,65,125,186,18,138],[274,24,40,271,155],[120,125,103,18,65,null],[[27,5]],'Protect a three-point lead. Jordan is coming off the bench.','Activate the pitcher, stop the top scorer, and spend your leftover Energy on a team boost.'],
+ ['The Comeback',5,38,63,[18,127,186,null,null,null],[297,11,120,27,138,18,267,26],[65,127,186,null,null,null],[[125,3],[24,4],[18,5],[271,0]],'Start the second half down 25. Your rival fills three slots, then plays Home Field Advantage.','Permanent boosts pay out every round. Build around Base athletes, then leave a place next to Gretzky for the finish.'],
+ ['The Perfect Sub',8,106,111,[65,138,125,18,103,24],[277,200,76,177,40],[65,127,125,18,103,24],[[267,0]],'Win with a full field. Your rival plays Buzzer Beater. You have one sub plus your bonus sub.','Next Man Up makes a second move affordable. Substitute once before Schumacher arrives for his extra points.'],
+ ['David vs. Goliath',7,106,94,[138,65,127,234,null,null],[16,182,41,271,87,3],[18,125,186,65,null,null],[[177,4],[24,5]],'Beat a superstar lineup in two rounds. André enters first, then Durant.','Build up several cheap athletes at once. Save a team boost for the last round.'],
+ ['Buzzer Beater',8,113,127,[65,127,234,138,null,null],[41,267,58,24,177],[65,127,234,138,186,null],[[125,5]],'Win at the horn. Your rival will put Howe in the last slot.','Queue your low-cost finisher before Peterson so the new arrival also gets boosted. Spend the remaining Energy on a Play.']
+]
+function puzzleState57(k){
+ const [,r,a,b,field,hand,other,moves]=scenarios57[k]
+ const ids=(f,h)=>[...new Set([...f.filter(Number.isInteger),...h, ...[40,73,91,181,155,24,177,18,103,222,213,125,186,234,127,65,138,29,27,26]])].slice(0,18)
+ const cpu=moves.map(m=>m[0]),g=R5.fresh([ids(field,hand),ids(other,cpu)],57100+k)
+ g.r=r;g.puzzle57=k
+ for(let [j,s] of g.s.entries()){
+ const f=j?other:field,h=j?cpu:hand,all=[...s.h,...s.deck],get=i=>all.find(t=>t.i===i)
+ s.f=f.map(i=>i==null?null:Object.assign(get(i),{in:1,age:r-1}))
+ s.score=j?b:a
+ const order=[...h,...all.map(x=>x.i).filter(i=>!f.includes(i)&&!h.includes(i))]
+ const n=j?0:4
+ s.h=order.slice(0,n).map(get);s.deck=order.slice(n).map(get)
+ }
+ R5.begin(g);return g
+}
+function cpu57(g){const a=scenarios57[g.puzzle57],m=a[7][g.r-a[1]];return m?[[...m,false]]:[]}
+function menu57(){
+ if(blocked56())return show('<h2>Situational Challenges</h2><p>Finish your active match or leave your room before starting a challenge.</p>')
+ show('<section class="loans56"><small>Practice · No rewards</small><h2>Situational Challenges</h2><p>Finish Round 8 ahead. A tie means retry. Both lineups are supplied, and the CPU repeats the same moves every time.</p>'+scenarios57.map(([name,r,a,b],k)=>'<button class="pick56" onclick="brief57('+k+')"><span><b>'+name+'</b><small>Round '+r+' · '+(r===8?'Final round':(9-r)+' rounds left')+'</small></span><strong>'+a+' – '+b+'</strong> ›</button>').join('')+'</section>')
+}
+function brief57(k,live=false){
+ const [name,r,a,b,,,,,task,hint]=scenarios57[k]
+ show('<small>Challenge '+(k+1)+' / 6 · '+(live?'Round '+M.r:'Start in round '+r)+'</small><h2>'+name+'</h2><p>'+task+'</p><p>Finish Round 8 ahead. Ties do not count.</p><details class=results17><summary>Show hint</summary><p>'+hint+'</p></details><div class=row>'+(live?btn('Retry from start','play57('+k+',true)'):btn('Play challenge','play57('+k+')','hot')+btn('All challenges','menu57()'))+'</div>')
+}
+function play57(k,retry=false){
+ if(!scenarios57[k]||playback||active22()||busyWallet12||loading17||match&&(!retry||M?.puzzle57!==k))return
+ L.close();clearC9();load34()
+ M=hydrate5(puzzleState57(k));Object.assign(M,{mode:'practice',sandbox:true,skill:2,chapter:0,opponent:0})
+ match=true;plan=[];exchange=[];selected=-1;msg='';cues('ready');go(4)
+}
+function result57(){
+ const k=M.puzzle57,[name,,a,b]=scenarios57[k],x=M.s[0].score,y=M.s[1].score
+ return '<section class="recap11 final7"><section class=finishC11><small>'+name+' · Practice</small><h1>'+(M.won?'Challenge won':M.reason==='Concession'?'Challenge ended':x===y?'Tied at the horn':'Try again')+'</h1><div class=scoreC11><div>You<strong>'+x+'</strong></div><i>–</i><div>CPU<strong>'+y+'</strong></div></div><p>Started '+a+' – '+b+' · No rewards or rank changes</p></section><div class="row actions7">'+btn('Retry','play57('+k+')','hot')+(M.won&&k<5?btn('Next challenge','brief57('+(k+1)+')'):'')+btn('Challenges','menu57()')+btn('Clubhouse','go()')+'</div><details class=results17><summary>Hint</summary><p>'+scenarios57[k][9]+'</p></details>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join(' – '),'review('+i+')','tiny')).join('')+'</section>'
+}
+
 function modes6(){
  choices6('Game modes',[
  ...(user17?[[ 'cup','Road to GOAT','road18.show()','Ranked AI · Season rewards']]:[]),['cup','Draft Room','openDraft10()',user17?'Weekly free entry · AI or head-to-head':'Google sign-in required · Weekly free entry'],
- ['deck','Featured Decks','featured56()','6 free loaners · CPU practice'],['bolt','Quick Match','arena24()',user17?'Find a rival online':'Sign in for matchmaking'],
+ ['target','Situational Challenges','menu57()','Six puzzles · Fixed opponents'],['deck','Featured Decks','featured56()','6 free loaners · CPU practice'],['bolt','Quick Match','arena24()',user17?'Find a rival online':'Sign in for matchmaking'],
  ['team','Play a friend','friends22()','Create or join a private room'],
  ['cup','GOAT Circuit','circuit38()','Play solo against rotating rivals']])
 }
@@ -5447,7 +5490,8 @@ function totals32(){
  let best=rows[0],def=rows.slice().sort((a,b)=>b.saved-a.saved)[0],top=big.sort((a,b)=>b.d-a.d)[0]
  return {rows,big,q,best,def,top}
 }
-function recap11(){
+function recap11(){if(M.puzzle57!=null)return result57()
+
  const {rows,big,q,best,def,top}=totals32()
  let who=x=>x?(x.j?rival22():'You')+' · '+x.n:'—'
  let stat=(title,t)=>'<div><small>'+title+'</small><b>'+t+'</b></div>'
@@ -5628,7 +5672,10 @@ function next12(){
 // filling the entire beam with six placements of the same opening athlete.
 function oldLock(){
  if(M.done||M.half)return
- let [s,o]=M.s;turn(plan,think12(o,s));alpha17.update();plan=[];selected=-1;msg=''
+ let [s,o]=M.s;turn(plan,think12(o,s));
+ if(M.puzzle57==null)alpha17.update()
+ else if(M.r===9&&!M.done){Object.assign(M,{r:8,done:true,won:false,reason:'Tie'})}
+ plan=[];selected=-1;msg=''
  if(M.done){match=false;settle12()}
  go(4)
 }
@@ -5929,7 +5976,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopArena20
 function soundPanel12(){return '<div class="row sound12">'+method12()+btn('Test stadium audio','testSound12()','tiny')+'<button class=tiny id=toggle12 onclick="soundSwitch()">'+(P.sound?'Sound on':'Sound off')+'</button><b id=audio12>'+audioLabel()+'</b></div>'+mixPanel203()}
 function tap12(i){if(D[i].k>=9||selected===i||window.matchMedia('(max-width: 900px), (pointer:coarse)').matches)enlarge12(i);else choose(i)}
 function settings8(){
- show('<small>League of GOATs · C21.5.6 · Private beta</small><h2>Match controls</h2>'+btn('Report a bug','alpha17.report()','tiny')+''+(M.mode==='campaign'?btn(get17(namespace17()+'-quiet7')?'Show Rookie tips':'Hide Rookie tips', "put17(namespace17()+'-quiet7',!get17(namespace17()+'-quiet7'));L.close();board()"):'')+(M?.lesson7?btn('Save lesson and leave','exit7()'):'')+(M?.ai37!=null?'<p>'+versus22()+' · AI · '+tiers37[M.ai37%5]+'<br>'+styles37[Math.floor(M.ai37/5)][1]+'</p>':'')+'<div class=row><button onclick="soundSwitch();settings8()">'+(P.sound?'Sound on':'Sound off')+'</button></div>'+mixPanel203()+'<p><label><input type=checkbox '+(P.motion13!==false?'checked':'')+' onchange="P.motion13=this.checked;save()"> Scoring effects</label></p>'+method12()+btn('Test audio','testSound12()')+' <span id=audio12>'+audioLabel()+'</span><div class=row>Arena <select onchange="P.arena=+this.value;save();board()">'+join(arenas.map((v,i)=>'<option value="'+i+'" '+(i===P.arena?'selected':'')+'>'+v+'</option>'))+'</select> Scoring <select onchange="P.speed=+this.value;save()">'+join(['Normal','Fast','Instant'].map((v,i)=>'<option value="'+i+'" '+(i===(P.speed||0)?'selected':'')+'>'+v+'</option>'))+'</select></div><p>Blue is energy. Gold shows Power. Your opponent’s choices can change it. Click a player for details. A gold ∞ gives both partners +1 Power while they share the field. Debut and Activate Power changes last this round unless marked permanent.</p><div class=row>'+btn('How to play','guide()')+btn(online22()?(room22.draft10&&room22.quick?'Leave · clock runs':'Leave & resume later'):'Clubhouse',online22()?'leave22()':'L.close();go()')+(online22()?btn('Concede','concede22()'):match?btn('Concede',"if(confirm('End this match?')){concede19()}"):'')+'</div><p>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).join(' ')+'</p>')
+ show('<small>League of GOATs · C21.5.7 · Private beta</small><h2>Match controls</h2>'+btn('Report a bug','alpha17.report()','tiny')+''+(M.mode==='campaign'?btn(get17(namespace17()+'-quiet7')?'Show Rookie tips':'Hide Rookie tips', "put17(namespace17()+'-quiet7',!get17(namespace17()+'-quiet7'));L.close();board()"):'')+(M?.lesson7?btn('Save lesson and leave','exit7()'):'')+(M?.ai37!=null?'<p>'+versus22()+' · AI · '+tiers37[M.ai37%5]+'<br>'+styles37[Math.floor(M.ai37/5)][1]+'</p>':'')+'<div class=row><button onclick="soundSwitch();settings8()">'+(P.sound?'Sound on':'Sound off')+'</button></div>'+mixPanel203()+'<p><label><input type=checkbox '+(P.motion13!==false?'checked':'')+' onchange="P.motion13=this.checked;save()"> Scoring effects</label></p>'+method12()+btn('Test audio','testSound12()')+' <span id=audio12>'+audioLabel()+'</span><div class=row>Arena <select onchange="P.arena=+this.value;save();board()">'+join(arenas.map((v,i)=>'<option value="'+i+'" '+(i===P.arena?'selected':'')+'>'+v+'</option>'))+'</select> Scoring <select onchange="P.speed=+this.value;save()">'+join(['Normal','Fast','Instant'].map((v,i)=>'<option value="'+i+'" '+(i===(P.speed||0)?'selected':'')+'>'+v+'</option>'))+'</select></div><p>Blue is energy. Gold shows Power. Your opponent’s choices can change it. Click a player for details. A gold ∞ gives both partners +1 Power while they share the field. Debut and Activate Power changes last this round unless marked permanent.</p><div class=row>'+btn('How to play','guide()')+btn(online22()?(room22.draft10&&room22.quick?'Leave · clock runs':'Leave & resume later'):'Clubhouse',online22()?'leave22()':'L.close();go()')+(online22()?btn('Concede','concede22()'):match?btn('Concede',"if(confirm('End this match?')){concede19()}"):'')+'</div><p>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).join(' ')+'</p>')
 }
 function details8(j,p){
  if(!M.s[j]?.f[p])return
@@ -6374,7 +6421,7 @@ function board(){hush28();load191();arena203();
  else if(!s.coach&&s.h.some(c=>c.k===9))baseHint='Drop a coach on your coach bar'
  }
  }
- let controls='<div class=tools8>'+btn('Menu','settings8()','tiny')+react10()+'<button id=toggle12 class=tiny onclick="soundSwitch()">'+(!P.sound?'Sound off':soundFailure?'Retry audio':'Sound on')+'</button>'+(h?btn('Review round '+h.r,'review(0)','tiny'):'')+'</div>';
+ let controls='<div class=tools8>'+btn('Menu','settings8()','tiny')+(M.puzzle57!=null?btn('Hint','brief57('+M.puzzle57+',true)','tiny'):'')+react10()+'<button id=toggle12 class=tiny onclick="soundSwitch()">'+(!P.sound?'Sound off':soundFailure?'Retry audio':'Sound on')+'</button>'+(h?btn('Review round '+h.r,'review(0)','tiny'):'')+'</div>';
  let toolbar=phone17()?tools17(h,s,o,r,stageText):'<div class=bar8>'+controls+scorestrip([s.score,o.score],stageText,h?.scores)+'<div class=order8>'+(closed?stageText:priority31())+'<small>'+versus22()+' <span id=peer22>'+(online22()&&room22.ready[1]?'Locked':'')+'</span></small></div></div>';
  let visible=o.h.filter(y=>y.up).map(chip8);
  let line='<div class=info8>'+zones53(o,true)+'<div id=hint8 aria-live=polite>'+baseHint+'</div>'+zones53(s,false,pr?.a.h.length)+'</div>';
@@ -7292,7 +7339,7 @@ function action17(pr){
  return '<section class=control17><div>'+energy6(pr)+btn((subFull()?'No subs':subCount()?'Extra sub':'Sub 1/rd')+(!M.s[0].spentSub&&!subCount()?' ★':''),'subHelp11()','tiny')+'</div>'+btn('Undo','plan.pop();choose(-1)','tiny',!plan.length)+btn(plan.length?'Lock in':'Pass','lock()','hot')+'</section>'
 }
 function tools17(h,s,o,r,stageText){
- return '<div class=mobiletop17>'+scorestrip([s.score,o.score],stageText,h?.scores)+'<div class=mbar17>'+btn('Menu','settings8()','tiny')+react10()+(M.done||M.half?'<span>'+versus22()+'</span>':priority31()+'<span id=peer22>'+(online22()&&room22.ready[1]?'Locked':versus22())+'</span>')+btn(h?'R'+h.r+' recap':'Guide',h?'review(0)':'guide()','tiny')+'</div></div>'
+ return '<div class=mobiletop17>'+scorestrip([s.score,o.score],stageText,h?.scores)+'<div class=mbar17>'+btn('Menu','settings8()','tiny')+react10()+(M.done||M.half?'<span>'+versus22()+'</span>':priority31()+'<span id=peer22>'+(online22()&&room22.ready[1]?'Locked':versus22())+'</span>')+(M.puzzle57!=null?btn('Hint','brief57('+M.puzzle57+',true)','tiny'):btn(h?'R'+h.r+' recap':'Guide',h?'review(0)':'guide()','tiny'))+'</div></div>'
 }
 function jersey17(){
  if(!M)return
@@ -7947,7 +7994,7 @@ function swap181(p){
 let startTimer22=0,reveal22=false,room22=null,task22=0,poll22=0,epoch22=0,owner22='',sending22=false,wait22=false
 const online22=()=>M?.mode==='friend'&&room22&&owner22===user17
 const rival22=()=>online22()?'Rival':'CPU'
-const versus22=()=>M?.featured56!=null?features56[M.opponent][0]:online22()?escapeName(room22.names[1]):M.ai37!=null?clubs37[M.ai37][0]:names11[M.opponent??0]
+const versus22=()=>M?.puzzle57!=null?'Challenge':M?.featured56!=null?features56[M.opponent][0]:online22()?escapeName(room22.names[1]):M.ai37!=null?clubs37[M.ai37][0]:names11[M.opponent??0]
 const active22=()=>room22&&owner22===user17
 const entry22=()=>quickHome24()+'<button class=duel22 onclick="friends22()"><span><small>Head to head</small><b>'+(match&&online22()?'Resume friend match':'Play a friend')+'</b></span><em>'+(active22()&&room22.phase!=='final'?room22.code:'Private room')+' &nbsp; ›</em></button>'
 function stop22(){clearTimeout(startTimer22);reveal22=false;clearTimeout(poll22);epoch22++}
