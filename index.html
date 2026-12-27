@@ -221,7 +221,7 @@ button.mini34,.blank34{padding:0;margin:0;position:relative;isolation:isolate;as
 #net22{position:fixed;bottom:12px;left:4%;width:92%;padding:12px;background:#192530;border:1px solid #efad82;border-radius:12px;z-index:80;display:flex;gap:8px;align-items:center}#net22 span{flex:1}
 .end22{max-height:96dvh;overflow:auto}.end22 .grid{grid-template-columns:1fr}.end22 .club small,.invite22 .club small{letter-spacing:0}
 </style><header><b class=logo  style="user-select:none"><svg viewBox="0 0 40 44" fill="currentColor" aria-hidden="true"><path d="M2 3 14 11 20 2 26 11 38 3 34 16H6ZM4 18 16 23 20 32 24 23 36 18 29 31 20 42 11 31ZM13 18H27L20 22Z"/></svg>League of GOATs</b><nav id=nav aria-label="Game navigation"></nav><div id=wallet></div><button id=signin17 onclick="user17&&!conflict17?openC9():account17()">Sign in</button><button class=help6 aria-label="Settings and help" onclick="help6()"><svg viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2"><path d="M3 7h18M3 17h18"/><circle fill="#090e14" cx="8" cy="7" r="3"/><circle fill="#090e14" cx="16" cy="17" r="3"/></svg></button></header>
-<main id=app></main><dialog id=modal></dialog><style>.goldbar,.margin{background:linear-gradient(110deg,#422e17,#191b1e);border-left:4px solid #ebbf70;padding:8px 13px;margin:5px 0;color:#ffdf9e;border-radius:5px}.margin{background:#1b3443;color:#dcf1ff;border-color:#90cef1}.coach:disabled{opacity:1;cursor:default}.coach.available,.coach.queued,.goldbench.card{border:2px solid #ffd36a;box-shadow:inset 0 0 19px #bb813b55,0 0 10px #ffcc7255;background:linear-gradient(140deg,#583c1f,#18130c)}.coach.active em,.coach.queued em{color:#ffde8e;font-size:12px}.coach.available em{background:#ffe1a2;color:#24170b;padding:3px 7px;border-radius:4px}.goldbench.card small{color:#ffe3a8}.event.goldbar{padding:18px}dialog .grid{gap:8px}dialog article{padding:12px}.coach{overflow-wrap:anywhere}.bench button.card{min-width:0}.coach.active{background:linear-gradient(135deg,#4d3311,#17120d)}@media(max-height:870px) and (min-width:831px){.lanes .card,.lanes .empty{height:112px}.field .line{margin:2px auto}.score{font-size:25px}header{padding:7px 3vw}.bench{margin:5px auto}.bench button.card{padding:7px}.projection{margin:5px 0}.goldbar{padding:5px 10px}}</style><style>
+<style>#app .studio8 .rackhead17 span.learn22{min-width:0;flex:1;white-space:normal!important;text-align:center;color:#adf3e2;line-height:1.12;font-size:11px;cursor:pointer;text-wrap:balance}#app .studio8 .help7{cursor:pointer}#app .studio8 .vacant.focus7{background:#51d5bb30;color:white}</style><main id=app></main><dialog id=modal></dialog><style>.goldbar,.margin{background:linear-gradient(110deg,#422e17,#191b1e);border-left:4px solid #ebbf70;padding:8px 13px;margin:5px 0;color:#ffdf9e;border-radius:5px}.margin{background:#1b3443;color:#dcf1ff;border-color:#90cef1}.coach:disabled{opacity:1;cursor:default}.coach.available,.coach.queued,.goldbench.card{border:2px solid #ffd36a;box-shadow:inset 0 0 19px #bb813b55,0 0 10px #ffcc7255;background:linear-gradient(140deg,#583c1f,#18130c)}.coach.active em,.coach.queued em{color:#ffde8e;font-size:12px}.coach.available em{background:#ffe1a2;color:#24170b;padding:3px 7px;border-radius:4px}.goldbench.card small{color:#ffe3a8}.event.goldbar{padding:18px}dialog .grid{gap:8px}dialog article{padding:12px}.coach{overflow-wrap:anywhere}.bench button.card{min-width:0}.coach.active{background:linear-gradient(135deg,#4d3311,#17120d)}@media(max-height:870px) and (min-width:831px){.lanes .card,.lanes .empty{height:112px}.field .line{margin:2px auto}.score{font-size:25px}header{padding:7px 3vw}.bench{margin:5px auto}.bench button.card{padding:7px}.projection{margin:5px 0}.goldbar{padding:5px 10px}}</style><style>
 .portrait{display:block;background-size:400% 400%;background-repeat:no-repeat;aspect-ratio:1;width:42px;border-radius:5px;flex:none;box-shadow:inset 0 0 0 1px #fce1a944}
 .card>.portrait{position:absolute;width:96%;top:2%;left:2%}
 .card>.portrait~.seal{display:none}
@@ -3069,24 +3069,32 @@ function teach16(s){
  if(M.mode==='campaign'&&get17(namespace17()+'-quiet7'))return ''
 
  if(M.mode!=='campaign'||M.done||M.half)return ''
- if(M.r===1&&M.chapter===0)return 'Play early. Your starters score every round.'
+ if(plan.length||selected>=0)return ''
+ if(M.r===1&&!s.h.some(x=>range(6).some(k=>legal5([x.i,k,false]))))return 'Pass · Energy refreshes next round.'
+ if(M.r===1)return ['Starters score every round.','Check who boosts a neighbor.','Look for a matching ∞ partner.','Watch for a defensive ability.','A coach uses a separate slot.','Subs return a starter to your hand.','Compare Projected before locking.','Save room for a finisher.'][M.chapter]
+ if(M.r===2&&M.chapter===0)return 'Blue is Energy cost. Gold is Power.'
+ if(M.r===3&&M.chapter===0)return 'A Play works once. A coach stays.'
+ if(M.r===2&&M.chapter===1)return 'Neighbors are one slot left or right.'
+ if(M.r===2&&M.chapter===2)return '∞ partners can play in any two slots.'
+ if(M.r===2&&M.chapter===4)return 'Hiring a coach uses no substitution.'
+ if(M.r===2&&M.chapter===5)return 'Replace a starter for one sub.'
  if(M.chapter===3){
  const big=s.f.find(t=>t?.i===13)
- if(big&&!big.used&&big.in<M.r&&M.s[1].f.some(Boolean))return 'Tap Mutombo to block their strongest scorer.'
- if(!big&&s.h.some(t=>t.i===13&&!rest5(t)&&price(t,...M.s)<=left())&&M.r<8)return 'Field Mutombo now to unlock his block.'
+ if(big&&!big.used&&big.in<M.r&&M.s[1].f.some(Boolean))return 'Tap Mutombo to block a scorer.'
+ if(!big&&s.h.some(t=>t.i===13&&!rest5(t)&&range(6).some(k=>legal5([13,k,false])))&&M.r<8)return 'Field Mutombo now to unlock his block.'
  }
- if(M.r===1&&!s.h.some(t=>price(t,...M.s)<=left()))return 'No low-cost opener? Try more 1-Energy cards.'
- if(M.r>=5&&M.r<8&&s.f.every(Boolean)&&s.h.some(t=>t.k<9&&t.p>Math.min(...s.f.map(v=>v.p))&&!rest5(t)&&price(t,...M.s)<=left()))return 'Compare a sub’s projected points before locking in.'
+ 
+ if(M.r>=5&&M.r<8&&s.f.every(Boolean)&&s.h.some(t=>t.k<9&&t.p>Math.min(...s.f.map(v=>v.p))&&!rest5(t)&&price(t,...M.s)<=left()))return 'Compare Projected before a sub.'
  const f=all(s),mate=f.find(x=>s.h.some(y=>partner(x)===y.i))
  if(mate)return chip8(D[partner(mate)])+' + '+chip8(mate)+' · +1 Power each'
- if(f.some(x=>act(x)&&!x.used&&x.in<M.r))return 'Tap a purple Ready card to activate.'
- if(M.r===2)return 'Your field scores again. Tap Projected.'
- if(M.r===3&&f.length)return 'Replace a starter. They rest next round.'
+ if(f.some(x=>act(x)&&!x.used&&x.in<M.r))return 'Tap ACTIVATE for a one-time ability.'
+ if(M.r===2)return 'Power scores again. Points add up.'
+ if(M.r===3&&f.length)return 'Subbed starters normally rest a round.'
  if(M.r===4)return 'Halftime swaps change your hand only.'
  if(M.r>=7)return 'Check Clutch timing before you lock in.'
  if(f.length===6)return 'Full field? Drag onto a starter to sub.'
  if(s.h.some(t=>t.kind==='Debut'&&t.c<=left()))return 'Debut triggers when the athlete enters.'
- if(!s.coach&&s.h.some(t=>t.k===9))return 'Drag a coach to your coach slot.'
+ if(!s.coach&&s.h.some(t=>t.k===9&&legal5([t.i,0,false])))return 'Tap a coach to hire them.'
  if(s.h.some(t=>t.k===10))return 'Plays work once and use no slot.'
  return 'Highest total after 8 rounds wins.'
 }
@@ -3175,7 +3183,7 @@ function rookieHome15(){
 function prize15(){
  let i=M.prize13,k=rewards15.indexOf(i);if(k===1)return duoCard16()
  if(i==null)return ''
- return '<article class=hero15><div>'+tile(i,'void(0)')+'</div><div><small>Rookie reward · '+(k+1)+' / 8</small><h2>'+D[i].n+'</h2><p>'+tips15[k]+'</p><div class=row>'+(P.deck.includes(i)?'<b>✓ In your deck</b>':M.kept15?'<b>✓ Saved in collection</b>':btn('Add to deck','swap15('+i+')','hot')+btn('Keep in collection','M.kept15=true;board()'))+'</div>'+(k===7?'<p>Three packs earned · Ladder unlocked</p>'+btn('Open packs','go(2)','hot'):'')+'</div></article>'
+ return '<article class=hero15><div>'+tile(i,'void(0)')+'</div><div><small>Rookie reward · '+(k+1)+' / 8</small><h2>'+D[i].n+'</h2><p>'+tips15[k]+'</p><div class=row>'+(P.deck.includes(i)?'<b>✓ In your deck</b>':M.kept15?'<b>✓ Saved in collection</b>':btn('Add to deck','swap15('+i+')','hot')+btn('Keep in collection','M.kept15=true;board()'))+'</div>'+(k===7?'<p>Three packs earned · Ladder unlocked. Play the CPU ladder on your own, or try Featured Decks and Situational Challenges in Game modes for practice.</p>'+btn('Open packs','go(2)','hot'):'')+'</div></article>'
 }
 function swap15(i){
  if(match||!P.own.includes(i)||P.deck.includes(i))return
@@ -3892,7 +3900,7 @@ function grade12(c,notes){
 function settle12(){
  if(M.paid||!M.done)return
  M.paid=true
- if(M.lesson7){msg='Training complete · MVP includes points, assists, and stops. Biggest play highlights a single contribution.';return}
+ if(M.lesson7){msg='Training complete · Play Rookie Season with your own deck. Try Auto Build in the Locker Room or practice in Game modes.';return}
  if(M.mode==='circuit')return award38()
  if(M.ai37!=null){msg=finish37();return}
  if(M.sandbox||M.mode==='practice'){msg='Practice complete · No career rewards';return}
@@ -4039,8 +4047,8 @@ function play56(k,r){
 const scenarios57=[
  ['The Last Dance',8,107,121,[65,120,null,125,186,18],[27,29,177,24,26],[127,103,125,213,18,null],[[24,5]],'Win from 14 down. Your rival adds Durant to the far right.','Gretzky needs two neighbors. A Power bonus is worth twice as much to Jordan this round.'],
  ['Defensive Stand',8,114,111,[112,65,125,186,18,138],[274,24,40,271,155],[120,125,103,18,65,null],[[27,5]],'Protect a three-point lead. Jordan is coming off the bench.','Activate the pitcher, stop the top scorer, and spend your leftover Energy on a team boost.'],
- ['The Comeback',5,38,63,[18,127,186,null,null,null],[297,11,120,27,138,18,267,26],[65,127,186,null,null,null],[[125,3],[24,4],[18,5],[271,0]],'Start the second half down 25. Your rival fills three slots, then plays Home Field Advantage.','Permanent boosts pay out every round. Build around Base athletes, then leave a place next to Gretzky for the finish.'],
- ['The Perfect Sub',8,106,111,[65,138,125,18,103,24],[277,200,76,177,40],[65,127,125,18,103,24],[[267,0]],'Win with a full field. Your rival plays Buzzer Beater. You have one sub plus your bonus sub.','Next Man Up makes a second move affordable. Substitute once before Schumacher arrives for his extra points.'],
+ ['The Comeback',5,38,63,[18,127,186,null,null,null],[297,11,120,27,138,40,267,26],[65,127,186,null,null,null],[[125,3],[24,4],[18,5],[271,0]],'Start the second half down 25. Your rival fills three slots, then plays Home Field Advantage.','Permanent boosts pay out every round. Build around Base athletes, then leave a place next to Gretzky for the finish.'],
+ ['The Perfect Sub',8,106,111,[65,138,125,18,103,24],[277,200,76,177,40],[65,127,125,18,103,24],[[267,0]],'Win with a full field. Your rival plays Buzzer Beater. You have one sub plus your bonus sub.','Queue the Next Man Up Play first. Its discount leaves Energy for a second move. Substitute once before Schumacher arrives for his extra points.'],
  ['David vs. Goliath',7,106,94,[138,65,127,234,null,null],[16,182,41,271,87,3],[18,125,186,65,null,null],[[177,4],[24,5]],'Beat a superstar lineup in two rounds. André enters first, then Durant.','Build up several cheap athletes at once. Save a team boost for the last round.'],
  ['Buzzer Beater',8,113,127,[65,127,234,138,null,null],[41,267,58,24,177],[65,127,234,138,186,null],[[125,5]],'Win at the horn. Your rival will put Howe in the last slot.','Queue your low-cost finisher before Peterson so the new arrival also gets boosted. Spend the remaining Energy on a Play.']
 ]
@@ -4117,7 +4125,7 @@ function exit7(){if(!M.lesson7||online22())return;match=false;plan=[];selected=-
 function introduce7(){
  if(match||active22())return
  const resume=saved7()?.moves
- show((!user17?'<p>Guest cards and progress stay in this browser. They do not transfer to a Google career.</p>':'')+'<small>Training camp · 8 rounds</small><h2>Learn by playing</h2><p>Try a loaner lineup against the CPU. Practice leaves your cards and record untouched.</p><div class=row>'+(resume?btn('Resume','lesson7(2)','hot'):'')+btn('Coach me','lesson7(0)',resume?'':'hot')+btn('Quick tips','lesson7(1)')+'</div><p>Save and exit from Menu. Replay from Rules.</p>')
+ show((!user17?'<p>Guest cards and progress stay in this browser. They do not transfer to a Google career.</p>':'')+'<small>Training camp · 8 rounds</small><h2>Learn by playing</h2><p>Score more points over eight rounds. Each quarter lasts two rounds. Athletes stay on the field and score again. Tap a highlighted card to start, or the gold hint for help. This practice lineup is borrowed.</p><div class=row>'+(resume?btn('Resume','lesson7(2)','hot'):'')+btn('Coach me','lesson7(0)',resume?'':'hot')+btn('Quick tips','lesson7(1)')+'</div><p>Save and exit from Menu. Replay from Rules.</p>')
 }
 function lesson7(mode){
  if(match||active22())return
@@ -4140,34 +4148,75 @@ function opponent7(){
  try{R5.validate(raw5(),1,a);return a}catch{return []}
 }
 function coach7(pr){
- const s=M.s[0],r=M.r
- const steps=[[],[79,'Play Pulisic for 1 Energy','Drag Pulisic onto an empty +. His Power scores each round he stays.'],[71,'Place Messi next to Pulisic','Messi gives each neighbor +1 Power. This round adds to your previous total.'],[88,'Play Morgan for her Debut','Debut happens on entry. Direct points go straight to your score.'],[87,'Pair Hamm with Morgan','Both gain +1 Power while fielded. The gold ∞ marks active chemistry.'],[243,'Hire Kerr as Coach','Select Kerr and hire him. Coaches use a separate slot and help each round.'],[277,'Queue Next Man Up','Watch the green Energy costs immediately change. Your next substitution costs 2 less this round, minimum 1.'],[null,'Your call · try a substitution','Drag onto a starter to replace them. The outgoing athlete normally rests one round.'],[27,'Finish strong with Jordan','Clutch adds Power in Round 8. MVP counts impact across the entire game.'],[null,'Overtime · make your last play','A tied overtime goes to the game tiebreak.']]
- let [id,cue,why]=steps[r]
- const placed=i=>plan.some(a=>a[0]===i),can=i=>s.h.some(t=>t.i===i&&!rest5(t)&&price(t,...M.s)<=left())
- if(r===4&&(placed(87)||s.f.some(t=>t?.i===87))&&can(12)){id=12;cue='Now field Iverson';why='Leave him in play. Activate becomes available after his entry round.'}
- if(r===6&&(!can(277)||placed(277))&&s.f.some(t=>t?.i===12&&!t.used&&t.in<r)&&!placed(12)){id=12;cue='Tap Iverson on the field to Activate';why='Activate is optional. Use it once after the entry round.'}
- else if(id!=null&&!placed(id)&&!can(id)){id=null
- const avail=s.h.filter(t=>can(t.i)&&!placed(t.i)),ready=s.f.find(t=>t&&act(t)&&!t.used&&t.in<r&&!placed(t.i))
- if(ready){id=ready.i;cue='Tap '+chip8(ready)+' to Activate';why='This one-time ability is ready. You decide when to use it.'}
- else if(!avail.length){cue=plan.length?'Lock in your lineup':'Pass to keep scoring';why='Your starters score again even when you play nothing.'}
- else if(!s.coach&&can(243)&&!placed(243)){id=243;cue='Hire Kerr as Coach';why='Your coach helps every round without using an athlete slot.'}
- else if(can(266)&&!placed(266)){id=266;cue='Queue Fast Break';why='Fast Break scores 3 at resolution. Some Plays work as soon as you queue them. Next Man Up immediately lowers substitution costs. Look for the green arrow.'}
- else {cue=r<4?'Build around your starters':r<7?'Compare your projected points':'Check your final lineup';why=r<4?'Neighbors of Messi gain +1 Power. Leave space for another teammate.':'Tap Projected before and after a change. Undo lets you try another lineup.'}}
- if(id===71&&!s.f.some(t=>t?.i===79)){cue='Give Messi room on both sides';why='Choose a middle slot so two teammates can benefit.'}
- if(id===87&&!s.f.some(t=>t?.i===88)){cue='Boost your starters with Hamm';why='She boosts your two weakest other starters this round.'}
- if(r===6&&placed(277)&&!subQueued()&&s.f.some(Boolean)){id=null;cue='Try a discounted substitution';why='Choose a green-priced athlete, then replace a starter. Undo restores the original costs.'}
- if(id!=null&&placed(id)){cue='Lock in · estimated '+pr.sum+' points';why='This estimate assumes your rival passes. Their play can change the score.';id=null}
- if(selected>=0)cue=selected===243?'Tap Hire coach':D[selected].k===10?'Tap Queue play':D[selected].k<9?'Pick a + or replace a starter':'Choose your action'
- const meter=A.querySelector('.project6')
- if(!meter)return
- if(id!=null)A.querySelectorAll('[data-card="'+id+'"]').forEach(el=>el.classList.add('focus7'))
- let hint=A.querySelector('#hint8')
- if(!hint||!hint.offsetHeight||!hint.parentElement.offsetHeight){hint=A.querySelector('.rackhead17 span')||meter;hint.onclick=tips7}
- hint.classList.add('help7');hint.textContent=cue+'  ›';hint.onclick=tips7;hint.setAttribute('role','button');hint.tabIndex=0
- if(hint!==meter)hint.onkeydown=e=>{if(e.key==='Enter')tips7()}
- function tips7(){show('<small>Round '+r+' · Coach</small><h2>'+cue+'</h2><p>'+why+'</p>'+btn('See projection','forecast()')+btn('Save and exit','exit7()'))}
- const board7=M;queueMicrotask(()=>{if(M===board7&&view===4&&!M.lesson7.quick&&!selected7()&&r<=6&&M.lesson7.tip!==r){M.lesson7.tip=r;tips7()}})
- function selected7(){return selected>=0||plan.length>0||L.open||playback}
+ const s=M.s[0],r=M.r,placed=i=>plan.some(a=>a[0]===i)
+ const slots=i=>range(D[i].k<9?6:1).filter(k=>legal5([i,k,false]))
+ const hand=s.h.filter(x=>!placed(x.i)&&!rest5(x)),available=i=>hand.some(x=>x.i===i)&&slots(i).length
+ const subs=i=>slots(i).filter(k=>s.f[k]),live=i=>pr.a.f.some(x=>x?.i===i)
+ const discount=x=>x.k<9&&x.c>1&&subs(x.i).length&&price(x,...M.s)<x.c
+ const ready=s.f.find(x=>x&&live(x.i)&&act(x)&&!x.used&&x.in<r&&!placed(x.i)&&legal5([x.i,0,true]))
+ const lessons=[[],[79,'Tap Pulisic','Blue · 1 Energy. Gold · 1 Power.','Tap the highlighted bench card, then choose an empty +. Athletes stay and score again each round. The higher total after eight rounds wins.'],
+ [71,'Tap Messi','Neighbors get +1 Power while he stays.','Ongoing means the bonus lasts while he is on the field. Put him beside a teammate. Your total carries over, and you draw if your bench has room.'],
+ [88,'Tap Morgan','Debut scores on entry. Behind? +3, else +1.','Direct points add to the score separately from Power. Check Projected before you lock in.'],
+ [87,'Tap Hamm','Debut boosts two teammates this round.','A gold ∞ marks chemistry. Both partners gain +1 Power anywhere on your field.'],
+ [243,'Tap Coach Kerr','A coach helps from a separate slot.','Hire him to boost athletes costing 1 or less. A coach uses Energy but no athlete slot.'],
+ [277,'Tap Next Man Up','Play · One use, no field slot.','Tap Queue play. Spend 1 Energy now to cut your next replacement cost by 2 this round, minimum 1. Empty slots still cost full price.'],
+ [null,'Your call','Compare a replacement with an empty slot.','Replacing a starter uses a sub. They normally rest through the next round. You have one sub each round and one extra per game.'],
+ [27,'Check Jordan','Round 8 doubles his points, not Power.','Printed Power is the number on the original card. Bonuses and penalties give effective Power. Jordan scores twice that amount this round.'],
+ [null,'Overtime','A tie here goes to the tiebreak.','Compare individual field scores from highest to lowest, then the preassigned coin flip.']]
+ let [id,cue,note,why]=lessons[r]||lessons[9],targets=[],lockNow=false
+ const cut=placed(277)&&hand.find(discount)
+ if(r===4&&placed(87)&&available(12)){id=12;cue='Tap Iverson';note='Field now to activate in a later round.';why='An Activate ability works once per game. Wait until after his entry round, then tap ACTIVATE to defend.'}
+ if(r===4&&live(88)&&!placed(87))note='Pair with Morgan for +1 Power each.'
+ if(id===277&&!s.f.some(Boolean))id=null
+ function afterPlay(x){
+  return x.k<9&&x.c>1&&s.f.some((starter,k)=>{
+   if(!starter)return false
+   try{left5([...plan,[277,0,false],[x.i,k,false]]);return true}catch{return false}
+  })
+ }
+ if(id===277&&available(277)&&!hand.some(afterPlay))id=null
+ if(id==null||!available(id)){
+  id=null
+  if(plan.length){
+   lockNow=true;cue='Lock in · ~'+pr.sum;note='Projected assumes your rival passes.';why='Lock in to reveal both plans. Rival abilities can change your points. Undo reverses your last choice.'
+   if(placed(12))note='Activate next round · one use.'
+   if(placed(79))note='Starters stay and score every round.'
+   if(placed(71))note=pr.a.f.some((x,k,f)=>x?.i===71&&(f[k-1]||f[k+1]))?'Neighbor bonus active · +1 Power':'No neighbor yet. Undo to reposition.'
+   if(placed(88))note='Debut adds direct points on entry.'
+   if(placed(87)&&live(88)&&!placed(12))note='∞ Active · +1 Power per partner.'
+   if(placed(243))note='Coach queued · All six slots stay yours.'
+   if(placed(12)&&plan.some(m=>m[0]===12&&m[2]))note='Queued · +1 point, −3 rival Power.'
+   if(placed(277)){
+    const after=plan.slice(plan.findIndex(a=>a[0]===277)+1).find(([i,k,a])=>!a&&i<240&&s.f[k])
+    if(after)note='Sub queued · '+left()+' Energy left. Undo to compare.'
+    else if(cut){id=cut.i;cue='Tap '+chip8(cut);note='Sub cost '+cut.c+' → '+price(cut,...M.s)+' Energy · Replace a starter.';why=lessons[6][3];lockNow=false}
+    else note='No discounted sub available. Try Undo.'
+   }
+  }else if(ready&&r<8){id=ready.i;cue='Tap ACTIVATE';note='Once only · −3 rival Power this round.';why='Iverson scores 1 point and cuts the strongest rival’s Power by 3 this round.'}
+  else if(!hand.some(x=>available(x.i))&&!ready){cue='Pass this round';note='No legal move. Starters still score.';why='Energy refreshes next round. Your total carries forward.';lockNow=true}
+  else if(r<7||r===8){cue='Your call';note='Try an affordable card or pass.';why='Tap a card to read its ability. Check Projected to compare your options.'}
+ }
+ if(placed(277)&&cut&&!lockNow&&selected<0){id=cut.i;cue='Tap '+chip8(cut);note='Sub cost '+cut.c+' → '+price(cut,...M.s)+' Energy · Replace a starter.';why=lessons[6][3]}
+ if(id===277&&available(277))note='Play · Queue first. Save 2 on a sub.'
+ if(selected>=0){
+  id=null;lockNow=false;const x=D[selected],ok=slots(selected)
+  targets=ok.filter(k=>!s.f[k])
+  if(selected===71){const adj=targets.filter(k=>s.f[k-1]||s.f[k+1]);if(adj.length)targets=adj}
+  if(!targets.length||placed(277)&&discount(x))targets=subs(selected);if(x.k>=9)targets=[]
+  cue=!ok.length?'Choose another':x.k===9?'Hire coach':x.k===10?'Queue play':targets.some(k=>s.f[k])?'Replace a starter':'Tap a lit +'
+  note=!ok.length?'Check Energy and available slots.':x.k>=9?'Confirm to queue this card.':targets.some(k=>s.f[k])?'Sub costs '+price(x,...M.s)+' Energy. Outgoing card rests.':'Fill a slot without using a substitution.'
+  why=x.body
+ }
+ const hint=A.querySelector('#hint8'),rack=A.querySelector('.rackhead17 span')
+ if(!hint||!rack)return
+ const tip=()=>show('<small>Training · Round '+r+'</small><h2>'+cue+'</h2><p>'+note+'</p><p>'+why+'</p>'+btn('Back to field','L.close()','hot')+btn('See projection','forecast()')+btn('Save and exit','exit7()'))
+ baseHint=cue+' ›';hint.textContent=baseHint;hint.classList.add('help7')
+ rack.textContent=M.lesson7.quick?'Tap the gold hint for help':note;rack.classList.add('learn22')
+ for(const el of [hint,rack]){el.onclick=tip;el.tabIndex=0;el.setAttribute('role','button');el.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tip()}}}
+ if(id!=null)A.querySelectorAll('[data-card="'+id+'"],.lane8:last-child .can11').forEach(el=>{if(+el.dataset.card===id||ready?.i===id&&el.classList.contains('can11'))el.classList.add('focus7')})
+ const lane=[...A.querySelectorAll('.lane8')].at(-1)
+ for(const k of targets)lane?.children[k]?.classList.add('focus7')
+ if(lockNow)A.querySelector('[onclick="lock()"]')?.classList.add('focus7')
 }
 let album7=3,order7=0
 function albums7(){
@@ -4620,7 +4669,7 @@ function home(){
  let field=[...new Set([id,...P.fav,...P.deck.slice().sort((a,b)=>(P.xp[b]||0)-(P.xp[a]||0)||D[b].c-D[a].c),...P.own])]
  .filter(j=>j!=null&&D[j]&&(j===id||D[j].k<9)).slice(0,3)
  let title=guide?(saved7()?.moves?'Back to training':'Your first match'):match?'Game in progress':r?chapters[i][0]:done?'GOAT Circuit':'Solo ladder'
- let reward=guide?'Learn on the field · Loaner deck':r?'Win to recruit <strong>'+rewardName16(i)+'</strong>':done?'Tour '+(1+Math.floor(record38().w/5))+' · '+record38().w%5+'/5 wins · Bonus at five':'Next up · <strong>'+names11[rankDeck12(n)]+'</strong>'
+ let reward=guide?'Borrow a lineup · Keep your own deck':r?'Win to recruit <strong>'+rewardName16(i)+'</strong>':done?'Tour '+(1+Math.floor(record38().w/5))+' · '+record38().w%5+'/5 wins · Bonus at five':'Next up · <strong>'+names11[rankDeck12(n)]+'</strong>'
  let modes25=match?'':'<div class=modes6>'+btn(icon25('team')+'Game modes','modes6()')+'<em id=availability24>Online &amp; solo</em></div>'
  let hero='<section class=stad25><button id=alphaNews hidden onclick="alpha17.read()"></button><div class=display25>'+field.map(j=>tile(j)).join('')+'</div><div class=copy25><div class=eyebrow25>'+icon25('cup')+(match?'Resume':r?'Rookie season &nbsp; / &nbsp; '+(i+1)+' of 8':'Solo ladder &nbsp; / &nbsp; '+division())+'</div><h1>'+title+'</h1><p>'+(match?'Return to your match':reward)+'</p><div class=dash25>'+range(r?8:5).map(k=>'<i class="'+(k<(r?i:done?record38().w%5:step)?'lit25':'')+'"></i>').join('')+'</div><div class=cta25>'+btn((guide?(saved7()?.moves?'Resume lesson':'Learn to play'):match?'Resume match':r?'Play game '+(i+1):done?'Play Circuit':'Play ladder')+icon25('arrow'),guide?'introduce7()':match?'go(4)':done?"circuit38()":'launch()','hot',!guide&&!match&&P.deck.length!==18)+btn(guide?'Skip':r?'Rewards':'Ranks',guide?'skip7()':r?'tour12()':'ladder12()','tour25')+'</div>'+modes25+'</div></section>'
  let next=level31(),left25=50-roadValue19()%50
@@ -4886,7 +4935,8 @@ function build36(pool,keep,base=[],improve=false,manual=-1,prev=[]){
  const aim=[quick?5:3,quick?4:2,spell?3:5,ramp?2:3,ramp?3:2]
  const pc=spell?4:quick?2:1
  const importance=(list,i)=>list.includes(i)?1-list.indexOf(i)/list.length*.48:0
- const identity=[...must].sort((a,b)=>a-b).reduce((h,i)=>Math.imul(h^i,16777619),index+371)
+ // Only rerolls mix in the previous suggestion to avoid a two-deck cycle.
+ const identity=[...[...must].sort((a,b)=>a-b),...prev].reduce((h,i)=>Math.imul(h^i,16777619),index+371)
  const traits=D.map(x=>{
  let i=x.i,bucket=x.c<=1?0:x.c<=2?1:x.c<=4?2:x.c<=6?3:4
  let strength=(x.p-x.c)*.38+([120,123,38,71,134,135,13,26,36,209,3,78,228,29,152,27,60,9,164,97,141].includes(i)?.4:0)
@@ -5379,7 +5429,7 @@ function gift203(){return celebration203()?'<div class="owned34 celebration203">
 function packs(){
  let free=P.packs,ok=economy24()
  A.innerHTML='<div class=shop34><div class=line34><h1>Packs</h1><small>Season Zero</small><b>'+P.coins+' coins</b></div>'+(user17?'':'<p>Guest pulls stay in this browser. Sign in before opening packs to collect cards on your Google account.</p>')+'<details><summary>Bonus edition odds</summary><p>First Edition and Spotlight each roll once for bonus art. Collector 5%, Premium 2%, Elite 0.8%, Immortal 0.2%. Only owned athletes qualify. A tier without an eligible athlete gives no bonus. Missing editions take priority within the rolled tier. Completed tiers pay 500, 1,500, 3,000, or 6,000 Legacy for repeats. Sprint has no bonus. Guaranteed foils are separate. Premium or better artwork by your fifth eligible pack, and artwork after 25 eligible packs without a bonus. Guarantees can include the base card.</p></details>'+gift203()+
- (free?'<div class=owned34>'+wrap34(0)+'<div><small>'+(P.welcome24?'Welcome gift · Build your lineup':'Your packs')+'</small><h2>'+free+' unopened</h2><p>5 cards · Rare or better · 1 foil</p>'+btn('Open pack','sealed181()','hot')+'</div></div>':'')+
+ (free?'<div class=owned34>'+wrap34(0)+'<div><small>'+(P.welcome24?'Welcome · Your starter deck is ready':'Your packs')+'</small><h2>'+free+' unopened</h2><p>5 cards · Rare or better · 1 foil</p>'+btn('Open pack','sealed181()','hot')+'</div></div>':'')+
  '<div class=line34><h2>Pack shop</h2>'+(openPack.length?btn('Last pull','recap34()','tiny'):'')+'</div>'+
  (!ok?gate24():'')+'<div class=offers34>'+[1,2,3].map(q=>{
  let [name,cost,n,desc,i,ink]=offers34[q]
@@ -5707,24 +5757,27 @@ function secondHalf(){if(M.solo19)return M.half&&play19();if(online22())return M
 function break10(toolbar,field,s,o){
  let limit=swapLimit(),n=exchange.length
  let line=limit?'Choose Swap on up to '+limit+' hidden bench '+(limit===1?'card':'cards')+' for random replacements from your deck. Tap again to undo.':!s.deck.length?'Your deck is empty. No replacements available.':'No hidden bench cards available to swap.'
- if(M.lesson7){const keep=s.h.filter(t=>[243,266].includes(t.i)&&!t.up&&!exchange.includes(t.i)).map(t=>D[t.i].n);if(limit&&keep.length)line='Consider keeping '+keep.join(' and ')+'. '+line;}let status=n?exchange.map(i=>D[i].n).join(' + '):'Keep your bench or choose Swap below'
+ if(M.lesson7){const keep=s.h.filter(t=>[243,277].includes(t.i)&&!t.up&&!exchange.includes(t.i)).map(t=>D[t.i].n);if(limit&&keep.length)line='Keep for training if you like · '+keep.join(' and ')+'. '+line;}let status=n?exchange.map(i=>D[i].n).join(' + '):'Keep your bench or choose Swap below'
  A.innerHTML='<div id=broadcast class="studio8 break10">'+toolbar+'<section class=swap10><small>Halftime · Bench only</small><h2>'+(limit?'Swap up to '+limit+' '+(limit===1?'card':'cards'):'Ready for round 5')+'</h2><p>'+line+'</p><p>Your field stays in place. Face-up cards stay on your bench. Rest is cleared. Swaps never use substitutions.</p></section><div class=decision10><div role=status><b>'+n+' / '+limit+' selected</b> · '+(limit?status:'No swaps available')+'</div>'+btn(n?'Swap '+n+' & start Round 5':'Keep all & start Round 5','secondHalf()','hot')+'</div>'+hand8(s,o)+'<details><summary>Review the field</summary>'+field+'</details></div>'
 }
 
 function rules(){A.innerHTML='<article><small>Rulebook · Private beta</small><h1>Win on cumulative points</h1><p>Road to GOAT combines ranked AI and Quick Match. Earn stars for rank and XP for free season rewards. Friendly games and training stay unranked. Draft and GOAT Circuit earn seasonal XP without changing rank. See your profile for standings and season history.</p>'+(match?'':btn('Guided match','introduce7()','hot'))+btn('How scoring works','scoring41()','tiny')+'<details><summary>Arena audio credits</summary>Race audio by Charles Bonnet, <a href="https://commons.wikimedia.org/wiki/File:How_the_Formula_1_Blown_Exhausts_Sound_Like_-_F1_2011(480p_H.264-AAC).ogg">F1 2011</a>. Edited and faded excerpt under <a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>. Stadium ambience and cheers adapted from <a href="https://commons.wikimedia.org/wiki/File:WWS_FootballAustriavs.Sweden.ogg">Football Austria vs. Sweden</a> by Work With Sounds / Torsten Nilsson, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Edited, filtered and mixed.</details>'+join([
-['Set your roster','Choose 18 unique cards. Start with five and hold up to seven. Include a 1-energy athlete to guarantee an affordable opening option. The blue number is energy cost and gold is Power. Create decks in My decks. Choose Use this deck to keep it selected. Sort by energy, power, sport or name. Coaches occupy a separate slot. Plays resolve once.'],
+['Practice without rewards','In Game modes, try six Featured Decks with borrowed artwork or replay six Situational Challenges. Win by leading at the end of Round 8. A tied challenge is a retry. Choose The Last Dance, Defensive Stand, The Comeback, The Perfect Sub, David vs. Goliath, or Buzzer Beater. Only save a loaner copy once you own all 18 cards.'],
+['Training and Rookie Season','Training uses a borrowed deck. Win eight Rookie games with your own lineup to graduate. In the Locker Room, use Auto Build to fill a deck. In Card Studio, choose artwork, a mastery border, and a finish independently.'],
+['Play cards','A Play is a one-use action. Queue Next Man Up for 1 Energy before replacing a starter. A 4-Energy replacement now costs 2. An empty slot still costs 4.'],
+['Set your roster','Choose 18 unique cards. Start with five and hold up to seven. Include a 1-energy athlete to guarantee an affordable opening option. The blue number is energy cost and gold is Power. Create decks in My decks. Choose Use this deck to keep it selected. Sort by energy, Power, sport, or name. Coaches occupy a separate slot. Plays resolve once.'],
 ['Scouting report','Visit the Locker Room and tap Scouting report for Energy costs, chemistry, strategy, and suggested cards. Tap a bar to see cards at that cost. '],
 ['Reveal priority','Higher cumulative score reveals first. On ties, a random starting player gets odd rounds and the other gets even rounds. Look for the diamond on the scoreboard. Locking early does not change priority. All queued actions for one team resolve in order before the other team acts. Field scoring follows. A defensive Play can only target a new rival after that athlete enters.'],
 ['Collection Road','Visit Collection to inspect the Binder, pin favorites, and claim rewards. Every 50 Collector XP adds a permanent level. Tap How it works on Journey for reward details.'],
-['Eight rounds','Start each round with Energy equal to the round number, up to 8, plus any Energy earned for that round. Unused Energy expires. Queue actions in order. Click your bench card and select a field slot, or queue a coach or Play. The leader reveals first. Tied priority alternates from a random start. Targeting depends on the ability. Check the card for restrictions. Bonuses on Plays last one round unless marked permanent.'],
+['Eight rounds','Two rounds make a quarter. Start each round with Energy equal to the round number, up to 8, plus any Energy earned for that round. Unused Energy expires. Queue actions in order. Click your bench card and select a field slot, or queue a coach or Play. The leader reveals first. Tied priority alternates from a random start. Targeting depends on the ability. Check the card for restrictions. Bonuses on Plays last one round unless marked permanent.'],
 ['One substitution per round','Replace one athlete each round. Once per match, both teams may each make a second substitution in a single round. Unused regular subs expire. Filling empty slots and changing coaches do not count. The replaced athlete returns face up and normally rests through the next round. Use Undo before locking in to change your plan.'],
 ['Halftime after Round 4','Rest clears and you draw a bonus card if there is room. Select up to two hidden bench cards to trade for random draws. Those cards shuffle back into your deck after the exchange. This costs no energy or substitutions. You also draw each round after the first if you have fewer than seven cards.'],
 ['Signature moves','Click a Ready athlete to queue a once-per-match activation. Newly played athletes must wait a round. Partners gain +1 each while active. View partners in the Locker room.'],
 ['Reading the cards','Debut triggers each time an athlete enters. Activate once per match after the entry round. Ongoing effects follow the field. Resolve actions in queue order. Power changes from Debut and Activate last this round unless marked permanent. Stronger means higher printed Power. Teammates exclude the card itself. Neighbors are the slots immediately beside the athlete.'],
 ['Final whistle','Field Power plus instant points and coach effects accumulate. Equal scores trigger one overtime at 8 Energy plus earned bonuses. Then compare individual field totals from highest down, then a preassigned coin flip.'],
 ['GOAT Circuit','Pick a difficulty in the Clubhouse. Win five games to earn 20 bonus coins and start a new tour. Progress carries across months. The fifth opponent moves up a tier, capped at Legend. Finished matches with at least one fielded athlete earn coins, mastery and Collector XP. Choose AI Rivals inside the Circuit to practice against specific teams without rewards.'],
-['Rewards','Wins earn 25 coins on the monthly CPU ladder. Each division ends with a boss. Campaign prizes are permanent. Clear each division for packs. Each first win earns a recruit. Bronx October earns two. Bring both into Game 3 to learn chemistry. Open three welcome packs immediately. Finish three Rookie or multiplayer games to buy packs, craft and start earning solo mission rewards. Finish all eight to earn three packs and open the ladder. Rookie games guarantee an affordable opening card on new careers. Complete each series to unlock the next. Returning saves keep pack access. Mastery starts at five appearances. Practice earns no rewards. Progress saves locally between games. Export regularly.'],
-['Prototype limits','Names include real moves and original game nicknames. Stats and prices are provisional. One copy per card, automatic targeting for most effects, no opening mulligan. Sign in to sync your collection. Stronger and weaker comparisons use base Power. Field age counts rounds played across substitutions. Solo matches do not persist after reload.']
+['Rewards','Wins earn 25 coins on the monthly CPU ladder. Each division ends with a boss. Campaign prizes are permanent. Clear each division for packs. Each first win earns a recruit. Bronx October earns two. Bring both into Game 3 to learn chemistry. Open three welcome packs immediately. Finish three eligible Rookie, Circuit, or multiplayer games to buy packs, craft, and start earning solo mission rewards. Win all eight Rookie games to earn three packs and open the ladder. Include a 1-Energy athlete for a playable opener. Complete each series to unlock the next. Returning saves keep pack access. Mastery starts at five appearances. Practice earns no rewards. Guest progress stays in this browser. Sign in for a separate cloud career.'],
+['Private beta','Names include real moves and original game nicknames. Stats and prices are provisional. One copy per card, automatic targeting for most effects, no opening mulligan. Sign in to sync your collection. Stronger and weaker comparisons use base Power. Field age counts rounds played across substitutions. Solo matches do not persist after reload.']
 ].map(([h,t])=>'<h3>'+h+'</h3><p>'+t+'</p>'))+'</article>'}
 function signed(n){return n>0?'+'+n:String(n)}
 function trace(s,o,qs,j,events){
@@ -5976,7 +6029,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)stopArena20
 function soundPanel12(){return '<div class="row sound12">'+method12()+btn('Test stadium audio','testSound12()','tiny')+'<button class=tiny id=toggle12 onclick="soundSwitch()">'+(P.sound?'Sound on':'Sound off')+'</button><b id=audio12>'+audioLabel()+'</b></div>'+mixPanel203()}
 function tap12(i){if(D[i].k>=9||selected===i||window.matchMedia('(max-width: 900px), (pointer:coarse)').matches)enlarge12(i);else choose(i)}
 function settings8(){
- show('<small>League of GOATs · C21.5.7 · Private beta</small><h2>Match controls</h2>'+btn('Report a bug','alpha17.report()','tiny')+''+(M.mode==='campaign'?btn(get17(namespace17()+'-quiet7')?'Show Rookie tips':'Hide Rookie tips', "put17(namespace17()+'-quiet7',!get17(namespace17()+'-quiet7'));L.close();board()"):'')+(M?.lesson7?btn('Save lesson and leave','exit7()'):'')+(M?.ai37!=null?'<p>'+versus22()+' · AI · '+tiers37[M.ai37%5]+'<br>'+styles37[Math.floor(M.ai37/5)][1]+'</p>':'')+'<div class=row><button onclick="soundSwitch();settings8()">'+(P.sound?'Sound on':'Sound off')+'</button></div>'+mixPanel203()+'<p><label><input type=checkbox '+(P.motion13!==false?'checked':'')+' onchange="P.motion13=this.checked;save()"> Scoring effects</label></p>'+method12()+btn('Test audio','testSound12()')+' <span id=audio12>'+audioLabel()+'</span><div class=row>Arena <select onchange="P.arena=+this.value;save();board()">'+join(arenas.map((v,i)=>'<option value="'+i+'" '+(i===P.arena?'selected':'')+'>'+v+'</option>'))+'</select> Scoring <select onchange="P.speed=+this.value;save()">'+join(['Normal','Fast','Instant'].map((v,i)=>'<option value="'+i+'" '+(i===(P.speed||0)?'selected':'')+'>'+v+'</option>'))+'</select></div><p>Blue is energy. Gold shows Power. Your opponent’s choices can change it. Click a player for details. A gold ∞ gives both partners +1 Power while they share the field. Debut and Activate Power changes last this round unless marked permanent.</p><div class=row>'+btn('How to play','guide()')+btn(online22()?(room22.draft10&&room22.quick?'Leave · clock runs':'Leave & resume later'):'Clubhouse',online22()?'leave22()':'L.close();go()')+(online22()?btn('Concede','concede22()'):match?btn('Concede',"if(confirm('End this match?')){concede19()}"):'')+'</div><p>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).join(' ')+'</p>')
+ show('<small>League of GOATs · C22 · Private beta</small><h2>Match controls</h2>'+btn('Report a bug','alpha17.report()','tiny')+''+(M.mode==='campaign'?btn(get17(namespace17()+'-quiet7')?'Show Rookie tips':'Hide Rookie tips', "put17(namespace17()+'-quiet7',!get17(namespace17()+'-quiet7'));L.close();board()"):'')+(M?.lesson7?btn('Save lesson and leave','exit7()'):'')+(M?.ai37!=null?'<p>'+versus22()+' · AI · '+tiers37[M.ai37%5]+'<br>'+styles37[Math.floor(M.ai37/5)][1]+'</p>':'')+'<div class=row><button onclick="soundSwitch();settings8()">'+(P.sound?'Sound on':'Sound off')+'</button></div>'+mixPanel203()+'<p><label><input type=checkbox '+(P.motion13!==false?'checked':'')+' onchange="P.motion13=this.checked;save()"> Scoring effects</label></p>'+method12()+btn('Test audio','testSound12()')+' <span id=audio12>'+audioLabel()+'</span><div class=row>Arena <select onchange="P.arena=+this.value;save();board()">'+join(arenas.map((v,i)=>'<option value="'+i+'" '+(i===P.arena?'selected':'')+'>'+v+'</option>'))+'</select> Scoring <select onchange="P.speed=+this.value;save()">'+join(['Normal','Fast','Instant'].map((v,i)=>'<option value="'+i+'" '+(i===(P.speed||0)?'selected':'')+'>'+v+'</option>'))+'</select></div><p>Blue is energy. Gold shows Power. Your opponent’s choices can change it. Click a player for details. A gold ∞ gives both partners +1 Power while they share the field. Debut and Activate Power changes last this round unless marked permanent.</p><div class=row>'+btn('How to play','guide()')+btn(online22()?(room22.draft10&&room22.quick?'Leave · clock runs':'Leave & resume later'):'Clubhouse',online22()?'leave22()':'L.close();go()')+(online22()?btn('Concede','concede22()'):match?btn('Concede',"if(confirm('End this match?')){concede19()}"):'')+'</div><p>'+M.history.map((h,i)=>btn('Round '+h.r+' · '+h.scores.join('–'),'review('+i+')','tiny')).join(' ')+'</p>')
 }
 function details8(j,p){
  if(!M.s[j]?.f[p])return
@@ -6433,6 +6486,17 @@ function board(){hush28();load191();arena203();
  A.innerHTML='<div id=broadcast class=studio8>'+toolbar+field+(M.done?'<div class=finish8><h2>'+(M.won?'Victory':'Defeat')+' · '+(s.score===o.score?M.reason:Math.abs(s.score-o.score)+' point margin')+'</h2>'+btn('Clubhouse','go()')+btn('Play again','launch()','hot')+btn('Box score',"show(box())")+'</div>':phone17()?action17(pr)+bench17(s):'<div class=actions8>'+buttons+'</div>'+bench17(s))+'</div>'
  if(P.motion13===false)A.querySelector('.studio8')?.classList.add('still26')
  open26();watch27(pr);mark31();mark36(pr);guide36(pr);if(M.lesson7)coach7(pr)
+ else if(M.mode==='campaign'&&!get17(namespace17()+'-quiet7')){
+  const rack=A.querySelector('.rackhead17 span'),hint=A.querySelector('#hint8')
+  if(rack&&hint&&!msg&&!x&&!plan.length&&M.chapter<6){
+   const tip=teach16(s)
+   if(tip){
+    rack.textContent=tip;rack.classList.add('learn22')
+    baseHint=['Keep scoring','Positioning','Chemistry','Defense','Coaches','Rotation'][M.chapter]+' · R'+r
+    hint.textContent=baseHint
+   }
+  }
+ }
 }
 
 function zones53(side,rival,hand=side.h.length){
@@ -7331,6 +7395,7 @@ function enlarge12(i){
 function tip23(x,full){
  if(x.k<9&&price(x,...M.s)<x.c&&plan.some(m=>m[0]===277))return 'Replace a starter for the green cost. Next Man Up does not discount an empty slot.'
  if(x.k===9)return 'Coach · Uses the separate coach bar. No sub needed.'
+ if(x.i===277)return 'Play · One use, no slot. Queue first, then tap a green cost and choose a starter to replace.'
  if(x.k===10)return 'One-time play · No slot or sub needed.'+([272,275].includes(x.i)?' Pick a rival.':x.i===273?' Targets the strongest rival at reveal.':'')
  return full?'Replace a starter. They usually rest next round.':'Tap + to enter or replace a starter.'
 }
